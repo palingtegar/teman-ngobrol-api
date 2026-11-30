@@ -19,7 +19,7 @@
  *   post:
  *     tags: [Checkout]
  *     summary: createCheckout
- *     description: Buat Order INITIAL berstatus PENDING dengan satu OrderItem (bayar paling lama 1 jam) dan Payment attempt 1 beserta tautan bayar. Identitas pemesan (nama, email, nomor HP) wajib dan disalin ke Order. Voucher dipesan (RESERVED) dan kuotanya ditahan sampai lunas atau Order kedaluwarsa. Total Rp 0: Order langsung PAID dan Invoice Rp 0 terbit, tanpa Payment.
+ *     description: "Buat Order INITIAL berstatus PENDING dengan satu OrderItem (bayar paling lama 1 jam) dan Payment attempt 1 beserta tautan bayar. Identitas pemesan (nama, email, nomor HP) wajib dan disalin ke Order. Voucher dipesan (RESERVED) dan kuotanya ditahan sampai lunas atau Order kedaluwarsa. Total Rp 0: Order langsung PAID dan Invoice Rp 0 terbit, tanpa Payment."
  *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CheckoutCreateBody' } } } }
  *     responses:
  *       201: { description: Order dibuat, content: { application/json: { schema: { $ref: '#/components/schemas/CheckoutOrder' } } } }
@@ -30,7 +30,7 @@
  *   get:
  *     tags: [Checkout]
  *     summary: getMyOrders
- *     description: Pesanan milik pengguna, terbaru dulu: yang ia buat sebagai pembeli, atau milik merchant yang ia OWNER (termasuk perpanjangan buatan sistem). `canPay` dan `canClaim` dihitung di API.
+ *     description: "Pesanan milik pengguna, terbaru dulu: yang ia buat sebagai pembeli. canPay dan canClaim dihitung di API."
  *     parameters:
  *       - { name: status, in: query, description: "Daftar dipisah koma: PENDING, PAID, EXPIRED, CANCELED", schema: { type: string } }
  *       - { name: orderType, in: query, description: "Daftar dipisah koma: SUBSCRIPTION, PRODUCT, TICKET", schema: { type: string } }

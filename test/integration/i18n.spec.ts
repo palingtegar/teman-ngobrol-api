@@ -48,9 +48,9 @@ describe("i18n: Accept-Language", () => {
       .set({ "Accept-Language": "en" })
       .send({ email: "i18n-ok@example.com" });
     expect(res.status).toBe(200);
-    // Subjek memuat kode (6 digit), mis. "219033 is your Revisitly login code".
+    // Subjek memuat kode (6 digit), mis. "219033 is your Teman Ngobrol login code".
     expect(mailbox.calls[0].subject).toMatch(
-      /^\d{6} is your Revisitly login code$/,
+      /^\d{6} is your Teman Ngobrol login code$/,
     );
   });
 

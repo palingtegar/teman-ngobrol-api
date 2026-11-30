@@ -172,7 +172,6 @@ describe("User & account management", () => {
       expect(res.body).not.toHaveProperty("passwordHash");
       expect(res.body).toMatchObject({
         hasPassword: expect.any(Boolean),
-        merchantMemberships: [],
       });
       expect(
         (await request(app).get(`${API}/users/abc`).set(bearer(superToken)))
@@ -180,29 +179,10 @@ describe("User & account management", () => {
       ).toBe(400);
     });
 
-    it("GET /users/:id → hasPassword mengikuti password_hash, keanggotaan merchant memuat peran, nama, dan outlet", async () => {
-      const merchant = await prisma.merchant.create({
-        data: {
-          slug: `anggota-${Date.now()}`,
-          translations: { create: [{ locale: "id", name: "Toko Anggota" }] },
-          outlets: { create: [{ name: "Cabang Satu" }] },
-        },
-        include: { outlets: true },
-      });
+    it("GET /users/:id → hasPassword mengikuti password_hash", async () => {
       await prisma.user.update({
         where: { id: target.id },
         data: { passwordHash: "argon2-hash-uji" },
-      });
-      await prisma.merchantMember.createMany({
-        data: [
-          { userId: target.id, merchantId: merchant.id, role: "OWNER" },
-          {
-            userId: target.id,
-            merchantId: merchant.id,
-            outletId: merchant.outlets[0].id,
-            role: "STAFF",
-          },
-        ],
       });
 
       const res = await request(app)
@@ -212,32 +192,9 @@ describe("User & account management", () => {
       expect(res.status).toBe(200);
       expect(res.body.hasPassword).toBe(true);
       expect(res.body).not.toHaveProperty("passwordHash");
-      expect(res.body.merchantIds).toEqual([merchant.id]);
-      expect(res.body.merchantMemberships).toEqual([
-        {
-          id: expect.any(Number),
-          role: "OWNER",
-          merchant: {
-            id: merchant.id,
-            slug: merchant.slug,
-            name: "Toko Anggota",
-          },
-          outlet: null,
-        },
-        {
-          id: expect.any(Number),
-          role: "STAFF",
-          merchant: {
-            id: merchant.id,
-            slug: merchant.slug,
-            name: "Toko Anggota",
-          },
-          outlet: { id: merchant.outlets[0].id, name: "Cabang Satu" },
-        },
-      ]);
     });
 
-    it("ADMIN tidak boleh menaikkan peran (403); SUPERADMIN menaikkan USER → ADMIN tanpa merchant dan sesinya dicabut", async () => {
+    it("ADMIN tidak boleh menaikkan peran (403); SUPERADMIN menaikkan USER → ADMIN dan sesinya dicabut", async () => {
       expect(
         (
           await request(app)
@@ -253,9 +210,6 @@ describe("User & account management", () => {
         .send({ role: "ADMIN" });
       expect(ok.status).toBe(200);
       expect(ok.body.role).toBe("ADMIN");
-      expect(
-        await prisma.merchantMember.count({ where: { userId: target.id } }),
-      ).toBe(0);
     });
 
     it("PATCH /users/:id role/status null → 400, bukan 500; data tidak berubah", async () => {

@@ -85,12 +85,23 @@ describe("AddressService (UserAddress)", () => {
     });
   });
 
-  it("throws 400 when user already has 5 active addresses", async () => {
+  it("throws 400 when user already has 1 active DOMICILE address", async () => {
     mockCtx.prisma.subdistrict.findUnique.mockResolvedValueOnce({ id: 100 } as any);
-    mockCtx.prisma.userAddress.count.mockResolvedValueOnce(5);
+    mockCtx.prisma.userAddress.count.mockResolvedValueOnce(1);
     await expect(service.createAddress(1, baseDto)).rejects.toMatchObject({
       status: 400,
-      code: "address.limitReached",
+      code: "address.domicileLimitReached",
+    });
+  });
+
+  it("throws 400 when user already has 5 active SHIPPING addresses", async () => {
+    mockCtx.prisma.subdistrict.findUnique.mockResolvedValueOnce({ id: 100 } as any);
+    mockCtx.prisma.userAddress.count.mockResolvedValueOnce(5);
+    await expect(
+      service.createAddress(1, { ...baseDto, purpose: "SHIPPING" }),
+    ).rejects.toMatchObject({
+      status: 400,
+      code: "address.shippingLimitReached",
     });
   });
 
