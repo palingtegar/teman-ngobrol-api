@@ -197,6 +197,16 @@ export class CreateEventDTO {
   readonly meetingUrl?: string;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  readonly meetingId?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  readonly meetingPasscode?: string;
+
+  @IsOptional()
   @IsDateString()
   readonly registrationCloseAt?: string;
 

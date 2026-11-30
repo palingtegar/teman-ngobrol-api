@@ -79,6 +79,16 @@ export class UpdateEventDTO {
   readonly meetingUrl?: string | null;
 
   @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  readonly meetingId?: string | null;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  readonly meetingPasscode?: string | null;
+
+  @IsOptional()
   @IsDateString()
   readonly registrationCloseAt?: string | null;
 

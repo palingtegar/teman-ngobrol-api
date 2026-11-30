@@ -41,6 +41,8 @@ export type EventDetailMinAggregateOutputType = {
   endAt: Date | null
   timezone: string | null
   meetingUrl: string | null
+  meetingId: string | null
+  meetingPasscode: string | null
   registrationCloseAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,6 +55,8 @@ export type EventDetailMaxAggregateOutputType = {
   endAt: Date | null
   timezone: string | null
   meetingUrl: string | null
+  meetingId: string | null
+  meetingPasscode: string | null
   registrationCloseAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,6 +69,8 @@ export type EventDetailCountAggregateOutputType = {
   endAt: number
   timezone: number
   meetingUrl: number
+  meetingId: number
+  meetingPasscode: number
   registrationCloseAt: number
   createdAt: number
   updatedAt: number
@@ -87,6 +93,8 @@ export type EventDetailMinAggregateInputType = {
   endAt?: true
   timezone?: true
   meetingUrl?: true
+  meetingId?: true
+  meetingPasscode?: true
   registrationCloseAt?: true
   createdAt?: true
   updatedAt?: true
@@ -99,6 +107,8 @@ export type EventDetailMaxAggregateInputType = {
   endAt?: true
   timezone?: true
   meetingUrl?: true
+  meetingId?: true
+  meetingPasscode?: true
   registrationCloseAt?: true
   createdAt?: true
   updatedAt?: true
@@ -111,6 +121,8 @@ export type EventDetailCountAggregateInputType = {
   endAt?: true
   timezone?: true
   meetingUrl?: true
+  meetingId?: true
+  meetingPasscode?: true
   registrationCloseAt?: true
   createdAt?: true
   updatedAt?: true
@@ -210,6 +222,8 @@ export type EventDetailGroupByOutputType = {
   endAt: Date
   timezone: string
   meetingUrl: string | null
+  meetingId: string | null
+  meetingPasscode: string | null
   registrationCloseAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -245,6 +259,8 @@ export type EventDetailWhereInput = {
   endAt?: Prisma.DateTimeFilter<"EventDetail"> | Date | string
   timezone?: Prisma.StringFilter<"EventDetail"> | string
   meetingUrl?: Prisma.StringNullableFilter<"EventDetail"> | string | null
+  meetingId?: Prisma.StringNullableFilter<"EventDetail"> | string | null
+  meetingPasscode?: Prisma.StringNullableFilter<"EventDetail"> | string | null
   registrationCloseAt?: Prisma.DateTimeNullableFilter<"EventDetail"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"EventDetail"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EventDetail"> | Date | string
@@ -260,6 +276,8 @@ export type EventDetailOrderByWithRelationInput = {
   endAt?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   meetingUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  meetingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  meetingPasscode?: Prisma.SortOrderInput | Prisma.SortOrder
   registrationCloseAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -278,6 +296,8 @@ export type EventDetailWhereUniqueInput = Prisma.AtLeast<{
   endAt?: Prisma.DateTimeFilter<"EventDetail"> | Date | string
   timezone?: Prisma.StringFilter<"EventDetail"> | string
   meetingUrl?: Prisma.StringNullableFilter<"EventDetail"> | string | null
+  meetingId?: Prisma.StringNullableFilter<"EventDetail"> | string | null
+  meetingPasscode?: Prisma.StringNullableFilter<"EventDetail"> | string | null
   registrationCloseAt?: Prisma.DateTimeNullableFilter<"EventDetail"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"EventDetail"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EventDetail"> | Date | string
@@ -293,6 +313,8 @@ export type EventDetailOrderByWithAggregationInput = {
   endAt?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   meetingUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  meetingId?: Prisma.SortOrderInput | Prisma.SortOrder
+  meetingPasscode?: Prisma.SortOrderInput | Prisma.SortOrder
   registrationCloseAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -313,6 +335,8 @@ export type EventDetailScalarWhereWithAggregatesInput = {
   endAt?: Prisma.DateTimeWithAggregatesFilter<"EventDetail"> | Date | string
   timezone?: Prisma.StringWithAggregatesFilter<"EventDetail"> | string
   meetingUrl?: Prisma.StringNullableWithAggregatesFilter<"EventDetail"> | string | null
+  meetingId?: Prisma.StringNullableWithAggregatesFilter<"EventDetail"> | string | null
+  meetingPasscode?: Prisma.StringNullableWithAggregatesFilter<"EventDetail"> | string | null
   registrationCloseAt?: Prisma.DateTimeNullableWithAggregatesFilter<"EventDetail"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"EventDetail"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"EventDetail"> | Date | string
@@ -324,6 +348,8 @@ export type EventDetailCreateInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -339,6 +365,8 @@ export type EventDetailUncheckedCreateInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -352,6 +380,8 @@ export type EventDetailUpdateInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -367,6 +397,8 @@ export type EventDetailUncheckedUpdateInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -381,6 +413,8 @@ export type EventDetailCreateManyInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -392,6 +426,8 @@ export type EventDetailUpdateManyMutationInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -404,6 +440,8 @@ export type EventDetailUncheckedUpdateManyInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -426,6 +464,8 @@ export type EventDetailCountOrderByAggregateInput = {
   endAt?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   meetingUrl?: Prisma.SortOrder
+  meetingId?: Prisma.SortOrder
+  meetingPasscode?: Prisma.SortOrder
   registrationCloseAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -442,6 +482,8 @@ export type EventDetailMaxOrderByAggregateInput = {
   endAt?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   meetingUrl?: Prisma.SortOrder
+  meetingId?: Prisma.SortOrder
+  meetingPasscode?: Prisma.SortOrder
   registrationCloseAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -454,6 +496,8 @@ export type EventDetailMinOrderByAggregateInput = {
   endAt?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   meetingUrl?: Prisma.SortOrder
+  meetingId?: Prisma.SortOrder
+  meetingPasscode?: Prisma.SortOrder
   registrationCloseAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -533,6 +577,8 @@ export type EventDetailCreateWithoutAddressesInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -547,6 +593,8 @@ export type EventDetailUncheckedCreateWithoutAddressesInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -575,6 +623,8 @@ export type EventDetailUpdateWithoutAddressesInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -589,6 +639,8 @@ export type EventDetailUncheckedUpdateWithoutAddressesInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -601,6 +653,8 @@ export type EventDetailCreateWithoutProductInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -614,6 +668,8 @@ export type EventDetailUncheckedCreateWithoutProductInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -643,6 +699,8 @@ export type EventDetailUpdateWithoutProductInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -656,6 +714,8 @@ export type EventDetailUncheckedUpdateWithoutProductInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -669,6 +729,8 @@ export type EventDetailCreateWithoutSpeakersInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -683,6 +745,8 @@ export type EventDetailUncheckedCreateWithoutSpeakersInput = {
   endAt: Date | string
   timezone?: string
   meetingUrl?: string | null
+  meetingId?: string | null
+  meetingPasscode?: string | null
   registrationCloseAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -711,6 +775,8 @@ export type EventDetailUpdateWithoutSpeakersInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -725,6 +791,8 @@ export type EventDetailUncheckedUpdateWithoutSpeakersInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   meetingUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  meetingPasscode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   registrationCloseAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -778,6 +846,8 @@ export type EventDetailSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   endAt?: boolean
   timezone?: boolean
   meetingUrl?: boolean
+  meetingId?: boolean
+  meetingPasscode?: boolean
   registrationCloseAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -794,6 +864,8 @@ export type EventDetailSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   endAt?: boolean
   timezone?: boolean
   meetingUrl?: boolean
+  meetingId?: boolean
+  meetingPasscode?: boolean
   registrationCloseAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -807,6 +879,8 @@ export type EventDetailSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   endAt?: boolean
   timezone?: boolean
   meetingUrl?: boolean
+  meetingId?: boolean
+  meetingPasscode?: boolean
   registrationCloseAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -820,12 +894,14 @@ export type EventDetailSelectScalar = {
   endAt?: boolean
   timezone?: boolean
   meetingUrl?: boolean
+  meetingId?: boolean
+  meetingPasscode?: boolean
   registrationCloseAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EventDetailOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"productId" | "format" | "startAt" | "endAt" | "timezone" | "meetingUrl" | "registrationCloseAt" | "createdAt" | "updatedAt", ExtArgs["result"]["eventDetail"]>
+export type EventDetailOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"productId" | "format" | "startAt" | "endAt" | "timezone" | "meetingUrl" | "meetingId" | "meetingPasscode" | "registrationCloseAt" | "createdAt" | "updatedAt", ExtArgs["result"]["eventDetail"]>
 export type EventDetailInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
   speakers?: boolean | Prisma.EventDetail$speakersArgs<ExtArgs>
@@ -856,6 +932,8 @@ export type $EventDetailPayload<ExtArgs extends runtime.Types.Extensions.Interna
      * Untuk ONLINE / HYBRID; dikirim ke peserta setelah Order PAID.
      */
     meetingUrl: string | null
+    meetingId: string | null
+    meetingPasscode: string | null
     /**
      * Batas tutup pendaftaran; null = tutup saat startAt.
      */
@@ -1294,6 +1372,8 @@ export interface EventDetailFieldRefs {
   readonly endAt: Prisma.FieldRef<"EventDetail", 'DateTime'>
   readonly timezone: Prisma.FieldRef<"EventDetail", 'String'>
   readonly meetingUrl: Prisma.FieldRef<"EventDetail", 'String'>
+  readonly meetingId: Prisma.FieldRef<"EventDetail", 'String'>
+  readonly meetingPasscode: Prisma.FieldRef<"EventDetail", 'String'>
   readonly registrationCloseAt: Prisma.FieldRef<"EventDetail", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"EventDetail", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"EventDetail", 'DateTime'>

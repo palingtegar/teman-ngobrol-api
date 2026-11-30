@@ -231,7 +231,11 @@ export const toEventView = (
     timezone: detail?.timezone ?? "Asia/Jakarta",
     registrationCloseAt: detail?.registrationCloseAt ?? null,
     ...(options.includeMeetingUrl
-      ? { meetingUrl: detail?.meetingUrl ?? null }
+      ? {
+          meetingUrl: detail?.meetingUrl ?? null,
+          meetingId: detail?.meetingId ?? null,
+          meetingPasscode: detail?.meetingPasscode ?? null,
+        }
       : {}),
     isPast,
     registrationClosed,
@@ -890,6 +894,8 @@ export class EventService {
               endAt,
               timezone: body.timezone?.trim() || "Asia/Jakarta",
               meetingUrl: body.meetingUrl?.trim() || null,
+              meetingId: body.meetingId?.trim() || null,
+              meetingPasscode: body.meetingPasscode?.trim() || null,
               registrationCloseAt: body.registrationCloseAt
                 ? new Date(body.registrationCloseAt)
                 : null,
@@ -1002,6 +1008,10 @@ export class EventService {
           ...(body.endAt !== undefined && { endAt: nextEnd }),
           ...(body.timezone !== undefined && { timezone: body.timezone }),
           ...(body.meetingUrl !== undefined && { meetingUrl: body.meetingUrl }),
+          ...(body.meetingId !== undefined && { meetingId: body.meetingId }),
+          ...(body.meetingPasscode !== undefined && {
+            meetingPasscode: body.meetingPasscode,
+          }),
           ...(body.registrationCloseAt !== undefined && {
             registrationCloseAt: body.registrationCloseAt
               ? new Date(body.registrationCloseAt)

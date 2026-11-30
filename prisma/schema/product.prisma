@@ -155,6 +155,8 @@ model EventDetail {
   timezone            String      @default("Asia/Jakarta") @db.VarChar(64)
   /// Untuk ONLINE / HYBRID; dikirim ke peserta setelah Order PAID.
   meetingUrl          String?     @map("meeting_url") @db.VarChar(500)
+  meetingId           String?     @map("meeting_id") @db.VarChar(100)
+  meetingPasscode     String?     @map("meeting_passcode") @db.VarChar(100)
   /// Batas tutup pendaftaran; null = tutup saat startAt.
   registrationCloseAt DateTime?   @map("registration_close_at")
   createdAt           DateTime    @default(now()) @map("created_at")

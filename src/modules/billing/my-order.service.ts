@@ -24,6 +24,57 @@ const include = {
       itemType: true,
       itemName: true,
       quantity: true,
+      product: {
+        select: {
+          slug: true,
+          title: true,
+          eventDetail: {
+            select: {
+              startAt: true,
+              endAt: true,
+              timezone: true,
+              format: true,
+              meetingUrl: true,
+              meetingId: true,
+              meetingPasscode: true,
+              addresses: {
+                where: { isPrimary: true },
+                take: 1,
+                select: {
+                  label: true,
+                  address: {
+                    select: {
+                      subdistrict: {
+                        select: {
+                          district: {
+                            select: { city: { select: { name: true } } },
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          _count: { select: { assets: true } },
+        },
+      },
+      variant: {
+        select: {
+          name: true,
+          weightGram: true,
+        },
+      },
+      entitlements: {
+        take: 5,
+        orderBy: { id: "asc" },
+        select: {
+          ticketCode: true,
+          status: true,
+          checkedInAt: true,
+        },
+      },
     },
   },
   invoices: {
@@ -48,6 +99,79 @@ const detailInclude = {
       unitPrice: true,
       discountAmount: true,
       lineTotal: true,
+      product: {
+        select: {
+          slug: true,
+          title: true,
+          eventDetail: {
+            select: {
+              startAt: true,
+              endAt: true,
+              timezone: true,
+              format: true,
+              meetingUrl: true,
+              meetingId: true,
+              meetingPasscode: true,
+              addresses: {
+                orderBy: [{ isPrimary: "desc" }, { id: "asc" }],
+                select: {
+                  id: true,
+                  label: true,
+                  isPrimary: true,
+                  address: {
+                    select: {
+                      street: true,
+                      postalCode: true,
+                      latitude: true,
+                      longitude: true,
+                      subdistrict: {
+                        select: {
+                          name: true,
+                          district: {
+                            select: {
+                              name: true,
+                              city: {
+                                select: {
+                                  name: true,
+                                  province: { select: { name: true } },
+                                },
+                              },
+                            },
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          assets: {
+            orderBy: { order: "asc" },
+            select: {
+              id: true,
+              kind: true,
+              title: true,
+              externalUrl: true,
+              fileKey: true,
+              mimeType: true,
+              sizeBytes: true,
+            },
+          },
+          _count: { select: { assets: true } },
+        },
+      },
+      variant: include.items.select.variant,
+      entitlements: {
+        orderBy: { id: "asc" },
+        select: {
+          publicId: true,
+          ticketCode: true,
+          status: true,
+          checkedInAt: true,
+          expiresAt: true,
+        },
+      },
     },
   },
   payments: {
@@ -104,8 +228,42 @@ export class MyOrderService {
     private readonly paginationService: PaginationService,
   ) {}
 
+  private extractShipping = (
+    snapshot: Prisma.JsonValue | null,
+    weightGram: number | null,
+  ) => {
+    const raw =
+      snapshot && typeof snapshot === "object" && !Array.isArray(snapshot)
+        ? (snapshot as Record<string, unknown>)
+        : null;
+    const str = (v: unknown) =>
+      typeof v === "string" && v.trim() ? v.trim() : null;
+    const nestedName = (v: unknown) =>
+      v && typeof v === "object" && !Array.isArray(v)
+        ? str((v as Record<string, unknown>).name)
+        : str(v);
+    return {
+      label: raw ? str(raw.label) : null,
+      recipientName: raw ? str(raw.recipientName) : null,
+      city: raw ? nestedName(raw.city) : null,
+      province: raw ? nestedName(raw.province) : null,
+      weightGram,
+    };
+  };
+
   private view = (o: Row, now = new Date()) => {
     const item = o.items[0];
+    const eventDetail = item?.product?.eventDetail ?? null;
+    const primaryVenue = eventDetail?.addresses[0] ?? null;
+    const entitlements = item?.entitlements ?? [];
+    const ticketCodes = entitlements
+      .map((e) => e.ticketCode)
+      .filter((c): c is string => Boolean(c));
+    const totalWeightGram =
+      item?.variant?.weightGram != null
+        ? item.variant.weightGram * item.quantity
+        : null;
+
     return {
       publicId: o.publicId,
       orderNo: o.orderNo,
@@ -116,8 +274,41 @@ export class MyOrderService {
             type: item.itemType,
             name: item.itemName,
             quantity: item.quantity,
+            productSlug: item.product?.slug ?? null,
+            productTitle: item.product?.title ?? null,
+            variantName: item.variant?.name ?? null,
           }
         : null,
+      ticket:
+        o.orderType === "TICKET"
+          ? {
+              startAt: eventDetail?.startAt ?? null,
+              endAt: eventDetail?.endAt ?? null,
+              timezone: eventDetail?.timezone ?? "Asia/Jakarta",
+              format: eventDetail?.format ?? null,
+              meetingUrl:
+                o.status === "PAID" ? (eventDetail?.meetingUrl ?? null) : null,
+              venueLabel: primaryVenue?.label ?? null,
+              venueCity:
+                primaryVenue?.address?.subdistrict?.district?.city?.name ??
+                null,
+              ticketCodes,
+              checkedIn: entitlements.some((e) => e.checkedInAt !== null),
+            }
+          : null,
+      digital:
+        o.orderType === "DIGITAL_PRODUCT"
+          ? {
+              assetCount: item?.product?._count?.assets ?? 0,
+              accessActive:
+                o.status === "PAID" &&
+                entitlements.some((e) => e.status === "ACTIVE"),
+            }
+          : null,
+      shipping:
+        o.orderType === "MERCH"
+          ? this.extractShipping(o.shippingAddressSnapshot, totalWeightGram)
+          : null,
       total: o.total,
       currency: o.currency,
       createdAt: o.createdAt,
@@ -154,37 +345,127 @@ export class MyOrderService {
     return this.detailView(o);
   };
 
-  private detailView = (o: DetailRow) => ({
-    ...this.view(o),
-    subtotal: o.subtotal,
-    discountAmount: o.discountAmount,
-    voucherAmount: o.voucherAmount,
-    taxAmount: o.taxAmount,
-    voucher: o.voucher
-      ? {
-          code: o.voucher.code,
-          status: o.redemption?.status ?? null,
-          amount: o.redemption?.discountAmount ?? o.voucherAmount,
-        }
-      : null,
-    buyer: { name: o.buyerName, email: o.buyerEmail, phone: o.buyerPhone },
-    items: o.items.map((i) => ({
-      id: i.id,
-      itemType: i.itemType,
-      name: i.itemName,
-      quantity: i.quantity,
-      unitPrice: i.unitPrice,
-      discountAmount: i.discountAmount,
-      lineTotal: i.lineTotal,
-    })),
-    payments: o.payments,
-    invoices: o.invoices,
-    events: o.events.map((e) => ({
-      id: e.id,
-      type: e.eventType,
-      createdAt: e.createdAt,
-    })),
-  });
+  private extractShippingAddress = (snapshot: Prisma.JsonValue | null) => {
+    const raw =
+      snapshot && typeof snapshot === "object" && !Array.isArray(snapshot)
+        ? (snapshot as Record<string, unknown>)
+        : null;
+    if (!raw) return null;
+    const str = (v: unknown) =>
+      typeof v === "string" && v.trim() ? v.trim() : null;
+    const nestedName = (v: unknown) =>
+      v && typeof v === "object" && !Array.isArray(v)
+        ? str((v as Record<string, unknown>).name)
+        : str(v);
+    return {
+      label: str(raw.label),
+      recipientName: str(raw.recipientName),
+      phone: str(raw.phone) ?? str(raw.recipientPhone),
+      addressLine: str(raw.street) ?? str(raw.addressLine),
+      subdistrict: nestedName(raw.subdistrict),
+      district: nestedName(raw.district),
+      city: nestedName(raw.city),
+      province: nestedName(raw.province),
+      postalCode: str(raw.postalCode),
+    };
+  };
+
+  private detailView = (o: DetailRow) => {
+    const firstItem = o.items[0];
+    const eventDetail = firstItem?.product?.eventDetail ?? null;
+    const isPaid = o.status === "PAID";
+
+    return {
+      ...this.view(o),
+      subtotal: o.subtotal,
+      discountAmount: o.discountAmount,
+      voucherAmount: o.voucherAmount,
+      shippingAmount: o.shippingAmount,
+      taxAmount: o.taxAmount,
+      shippingAddress:
+        o.orderType === "MERCH"
+          ? this.extractShippingAddress(o.shippingAddressSnapshot)
+          : null,
+      ticketDetail:
+        o.orderType === "TICKET"
+          ? {
+              productSlug: firstItem?.product?.slug ?? null,
+              productTitle:
+                firstItem?.product?.title ?? firstItem?.itemName ?? null,
+              startAt: eventDetail?.startAt ?? null,
+              endAt: eventDetail?.endAt ?? null,
+              timezone: eventDetail?.timezone ?? "Asia/Jakarta",
+              format: eventDetail?.format ?? null,
+              meetingUrl: isPaid ? (eventDetail?.meetingUrl ?? null) : null,
+              meetingId: isPaid ? (eventDetail?.meetingId ?? null) : null,
+              meetingPasscode: isPaid
+                ? (eventDetail?.meetingPasscode ?? null)
+                : null,
+              venues: (eventDetail?.addresses ?? []).map((a) => ({
+                id: a.id,
+                label: a.label,
+                isPrimary: a.isPrimary,
+                addressLine: a.address.street,
+                postalCode: a.address.postalCode,
+                subdistrict: a.address.subdistrict?.name ?? null,
+                district: a.address.subdistrict?.district?.name ?? null,
+                city: a.address.subdistrict?.district?.city?.name ?? null,
+                province:
+                  a.address.subdistrict?.district?.city?.province?.name ?? null,
+                latitude: a.address.latitude ? Number(a.address.latitude) : null,
+                longitude: a.address.longitude
+                  ? Number(a.address.longitude)
+                  : null,
+              })),
+              entitlements: o.items.flatMap((i) =>
+                i.entitlements.map((e) => ({
+                  publicId: e.publicId,
+                  ticketCode: e.ticketCode,
+                  status: e.status,
+                  checkedInAt: e.checkedInAt,
+                  variantName: i.variant?.name ?? null,
+                })),
+              ),
+            }
+          : null,
+      digitalAssets:
+        o.orderType === "DIGITAL_PRODUCT"
+          ? (firstItem?.product?.assets ?? []).map((a) => ({
+              id: a.id,
+              kind: a.kind,
+              title: a.title,
+              mimeType: a.mimeType,
+              sizeBytes: a.sizeBytes,
+              externalUrl: isPaid ? a.externalUrl : null,
+              fileKey: isPaid ? a.fileKey : null,
+            }))
+          : [],
+      voucher: o.voucher
+        ? {
+            code: o.voucher.code,
+            status: o.redemption?.status ?? null,
+            amount: o.redemption?.discountAmount ?? o.voucherAmount,
+          }
+        : null,
+      buyer: { name: o.buyerName, email: o.buyerEmail, phone: o.buyerPhone },
+      items: o.items.map((i) => ({
+        id: i.id,
+        itemType: i.itemType,
+        name: i.itemName,
+        quantity: i.quantity,
+        unitPrice: i.unitPrice,
+        discountAmount: i.discountAmount,
+        lineTotal: i.lineTotal,
+      })),
+      payments: o.payments,
+      invoices: o.invoices,
+      events: o.events.map((e) => ({
+        id: e.id,
+        type: e.eventType,
+        createdAt: e.createdAt,
+      })),
+    };
+  };
 
   getMyOrders = async (userId: number, dto: GetMyOrdersDTO) => {
     const { page, take, sortBy, sortOrder, status, orderType } = dto;

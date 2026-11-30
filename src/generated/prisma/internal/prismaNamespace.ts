@@ -3408,6 +3408,8 @@ export const EventDetailScalarFieldEnum = {
   endAt: 'endAt',
   timezone: 'timezone',
   meetingUrl: 'meetingUrl',
+  meetingId: 'meetingId',
+  meetingPasscode: 'meetingPasscode',
   registrationCloseAt: 'registrationCloseAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
