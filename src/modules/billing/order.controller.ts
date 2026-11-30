@@ -16,6 +16,11 @@ export class OrderController {
     res.status(200).send(result);
   });
 
+  getOrderStats = asyncHandler(async (_req: Request, res: Response) => {
+    const result = await this.orderService.getOrderStats();
+    res.status(200).send(result);
+  });
+
   getOrder = asyncHandler(async (req: Request, res: Response) => {
     const result = await this.orderService.getOrder(Number(req.params.id));
     res.status(200).send(result);

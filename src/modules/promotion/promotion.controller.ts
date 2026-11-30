@@ -12,6 +12,7 @@ import { GetDiscountsDTO } from "./dto/get-discounts.dto";
 import { GetVoucherRedemptionsDTO } from "./dto/get-voucher-redemptions.dto";
 import { GetVouchersDTO } from "./dto/get-vouchers.dto";
 import { CreateVoucherDTO, UpdateVoucherDTO } from "./dto/voucher.dto";
+import { PromotionOverviewService } from "./promotion-overview.service";
 import { VoucherService } from "./voucher.service";
 
 @injectable()
@@ -117,6 +118,18 @@ export class VoucherController {
     const result = await this.voucherService.deleteVoucher(
       Number(req.params.id),
     );
+    res.status(200).send(result);
+  });
+}
+
+@injectable()
+export class PromotionController {
+  constructor(
+    private readonly promotionOverviewService: PromotionOverviewService,
+  ) {}
+
+  getOverview = asyncHandler(async (_req: Request, res: Response) => {
+    const result = await this.promotionOverviewService.getOverview();
     res.status(200).send(result);
   });
 }

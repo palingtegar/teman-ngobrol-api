@@ -1,18 +1,17 @@
 // Modul PROMOTION: diskon dan voucher. Satu modul (src/modules/promotion/),
 // satu file skema.
 //
-// Voucher = kode promo terbuka untuk pembelian pertama plan berbayar; tidak punya
-// cakupan per harga. Pemakaian dicatat per akun pembeli (VoucherRedemption, dibuat
-// bersama modul pembayaran).
+// Voucher = kode promo yang dimasukkan pembeli saat membeli satu jenis produk
+// (`target`), opsional dibatasi ke produk tertentu (VoucherProduct). Pemakaian
+// dicatat per akun pembeli (VoucherRedemption, dibuat bersama modul pembayaran).
 //
 // Prinsip yang masih berlaku:
 //   - Rupiah dalam Int. Persen dibulatkan ke terdekat.
 //   - Hapus = soft delete (deletedAt).
 
 // ============================================================================
-// DISKON: master potongan harga. Sasarannya menurut `target`: PLAN = menempel pada harga
-// paket (PlanPrice.discountId). Jenis sasaran lain (mis. PRODUCT) ditambah ke enum
-// DiscountTarget bersama relasinya saat dibutuhkan.
+// DISKON: master potongan harga per unit. Menempel pada varian produk
+// (ProductVariant.discountId) yang jenisnya sama dengan `target`.
 // ============================================================================
 
 enum DiscountTarget {
@@ -100,7 +99,7 @@ model Voucher {
   // PERCENT: persen 1..100; FIXED: Rupiah.
   value       Int           @default(0)
   maxAmount   Int?          @map("max_amount")
-  // Subtotal tagihan minimum (harga plan setelah Discount, sebelum voucher).
+  // Subtotal tagihan minimum (harga setelah Discount, sebelum voucher).
   minSubtotal Int?          @map("min_subtotal")
 
   // Null = tanpa batas. usedCount = jumlah redemption RESERVED + CONSUMED,
@@ -109,7 +108,7 @@ model Voucher {
   usedCount         Int     @default(0) @map("used_count")
   // Batas pakai per akun pembeli.
   perUserLimit      Int     @default(1) @map("per_user_limit")
-  // false: tidak berlaku bila harga plan sedang memakai Discount.
+  // false: tidak berlaku bila salah satu item pesanan sedang memakai Discount.
   stackWithDiscount Boolean @default(true) @map("stack_with_discount")
 
   startsAt DateTime? @map("starts_at")
@@ -125,6 +124,8 @@ model Voucher {
   translations VoucherTranslation[]
   orders       Order[]
   redemptions  VoucherRedemption[]
+  // Kosong = berlaku untuk semua produk sejenis `target`; terisi = hanya produk ini.
+  products     VoucherProduct[]
 
   @@index([target])
   @@index([isActive, startsAt, endsAt])
@@ -146,4 +147,18 @@ model VoucherTranslation {
 
   @@unique([voucherId, locale])
   @@map("voucher_translations")
+}
+
+/// Batasan produk sebuah voucher (opsional). Produk harus berjenis sama dengan `Voucher.target`.
+model VoucherProduct {
+  voucherId Int      @map("voucher_id")
+  productId Int      @map("product_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  voucher Voucher @relation(fields: [voucherId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([voucherId, productId])
+  @@index([productId])
+  @@map("voucher_products")
 }

@@ -216,7 +216,11 @@
     "targetsConflict": "Harga yang sama tidak boleh dipasang dan dilepas sekaligus",
     "targetTypeMismatch": "Diskon bersasaran {target} tidak bisa dipasang ke harga plan",
     "windowInvalid": "Tanggal berakhir harus setelah tanggal mulai",
-    "usageLimitBelowUsed": "Batas pemakaian tidak boleh di bawah pemakaian saat ini ({used})"
+    "usageLimitBelowUsed": "Batas pemakaian tidak boleh di bawah pemakaian saat ini ({used})",
+    "targetMismatch": "Jenis produk tidak sesuai dengan sasaran promo",
+    "variantNotFound": "Varian produk tidak ditemukan",
+    "productNotFound": "Produk tidak ditemukan",
+    "discountUnavailable": "Diskon tidak ditemukan atau sudah dihapus"
   },
   "merchant": {
     "notFound": "Merchant tidak ditemukan",
@@ -281,7 +285,7 @@
   "checkout": {
     "planNotFound": "Plan atau periode tidak tersedia",
     "voucherNotFound": "Kode voucher tidak ditemukan",
-    "voucherNotActive": "Voucher tidak berlaku untuk pembelian plan atau sedang tidak aktif",
+    "voucherNotActive": "Voucher sedang tidak aktif",
     "voucherMinSubtotal": "Voucher berlaku untuk tagihan minimal Rp{min}",
     "voucherNothingToDiscount": "Voucher tidak bisa dipakai karena total pesanan sudah Rp 0",
     "voucherNoStack": "Voucher ini tidak bisa dipakai bersama diskon yang sedang berjalan",
@@ -298,7 +302,11 @@
     "renewalUnavailable": "Langganan ini tidak bisa diperpanjang saat ini",
     "upgradeUnavailable": "Plan hanya bisa di-upgrade selama langganan berbayar masih berjalan",
     "upgradeNotHigher": "Pilih plan yang lebih tinggi dari plan saat ini",
-    "freePlanUsed": "Jatah merchant gratis untuk plan ini sudah habis. Pilih plan berbayar untuk merchant berikutnya."
+    "freePlanUsed": "Jatah merchant gratis untuk plan ini sudah habis. Pilih plan berbayar untuk merchant berikutnya.",
+    "voucherWrongType": "Voucher ini tidak berlaku untuk jenis produk yang kamu beli",
+    "voucherNotForProduct": "Voucher ini tidak berlaku untuk produk yang kamu pilih",
+    "variantNotFound": "Pilihan produk tidak tersedia",
+    "mixedItems": "Satu pesanan hanya boleh berisi satu jenis produk"
   },
   "order": {
     "notFound": "Pesanan tidak ditemukan",
@@ -322,5 +330,8 @@
     "insufficientStock": "Stok untuk varian yang dipilih tidak mencukupi",
     "slugTaken": "Slug merchandise sudah dipakai",
     "deleted": "Merchandise berhasil dihapus"
+  },
+  "product": {
+    "stockBelowSold": "Stok varian {name} tidak boleh kurang dari jumlah terjual ({sold})"
   }
 }

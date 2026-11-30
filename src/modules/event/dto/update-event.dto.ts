@@ -1,5 +1,6 @@
 import { Type } from "class-transformer";
 import {
+  ArrayMinSize,
   IsArray,
   IsBoolean,
   IsDateString,
@@ -15,7 +16,16 @@ import { EventFormat, ProductStatus } from "../../../generated/prisma/client";
 import {
   EventAddressInputDTO,
   EventSpeakerInputDTO,
+  EventVariantInputDTO,
 } from "./create-event.dto";
+
+/** Varian tiket saat edit: `id` diisi untuk varian lama, kosong untuk varian baru. */
+export class EventVariantUpdateInputDTO extends EventVariantInputDTO {
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  readonly id?: number;
+}
 
 export class UpdateEventDTO {
   @IsOptional()
@@ -91,6 +101,13 @@ export class UpdateEventDTO {
   @IsOptional()
   @IsDateString()
   readonly registrationCloseAt?: string | null;
+
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(1)
+  @ValidateNested({ each: true })
+  @Type(() => EventVariantUpdateInputDTO)
+  readonly variants?: EventVariantUpdateInputDTO[];
 
   @IsOptional()
   @IsArray()

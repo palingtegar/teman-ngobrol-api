@@ -17,7 +17,7 @@
  *       - { name: all, in: query, schema: { type: boolean } }
  *       - { name: search, in: query, schema: { type: string }, description: "Nama diskon" }
  *       - { name: type, in: query, style: form, explode: false, schema: { type: array, items: { type: string, enum: [PERCENT, FIXED] } } }
- *       - { name: target, in: query, style: form, explode: false, schema: { type: array, items: { type: string, enum: [PLAN] } }, description: "Jenis sasaran diskon" }
+ *       - { name: target, in: query, style: form, explode: false, schema: { type: array, items: { type: string, enum: [TICKET, DIGITAL_PRODUCT, MERCH] } }, description: "Jenis produk sasaran diskon" }
  *       - { name: state, in: query, style: form, explode: false, schema: { type: array, items: { $ref: '#/components/schemas/PromotionState' } } }
  *       - { name: isActive, in: query, schema: { type: boolean } }
  *       - { name: createdById, in: query, schema: { type: integer } }
@@ -56,25 +56,45 @@
  *   delete:
  *     tags: [Discounts (admin)]
  *     summary: deleteDiscount - hapus lunak
- *     description: Ditolak 409 `promotion.discountInUse` selama masih terpasang di harga paket; lepas dulu lewat /targets atau matikan diskonnya.
+ *     description: Hapus lunak; semua varian yang memakai diskon ini dilepas sehingga harganya kembali normal.
  *     responses:
  *       200: { description: Terhapus, content: { application/json: { schema: { $ref: '#/components/schemas/Message' } } } }
  *       404: { $ref: '#/components/responses/NotFound' }
- *       409: { $ref: '#/components/responses/Conflict' }
  *
  * /api/v1/discounts/{id}/targets:
  *   parameters:
  *     - { $ref: '#/components/parameters/IdPath' }
  *   patch:
  *     tags: [Discounts (admin)]
- *     summary: updateDiscountTargets - SUPERADMIN; pasang (`attach`) atau lepas (`detach`) diskon pada harga paket
- *     description: Satu harga paket hanya punya satu diskon. Memasang di harga yang sudah memakai diskon lain ditolak 409 `promotion.priceHasDiscount` (memuat diskon yang ada) kecuali `replace` true. Harga gratis ditolak 400. Diskon tayang di GET /plans selama berjalan (aktif dan di dalam jadwal). Hanya untuk diskon bersasaran PLAN (selain itu 400 `promotion.targetTypeMismatch`).
+ *     summary: updateDiscountTargets - pasang (`attach`) atau lepas (`detach`) diskon pada varian produk
+ *     description: Satu varian hanya punya satu diskon; memasang di varian yang memakai diskon lain langsung mengganti. Jenis produk varian harus sama dengan `target` diskon (400 `promotion.targetMismatch`); varian tidak ada 404 `promotion.variantNotFound`. Diskon tayang di katalog selama berjalan (aktif dan di dalam jadwal).
  *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/DiscountTargetsBody' } } } }
  *     responses:
  *       200: { description: Diskon terbaru beserta sasarannya, content: { application/json: { schema: { $ref: '#/components/schemas/Discount' } } } }
  *       400: { $ref: '#/components/responses/BadRequest' }
  *       404: { $ref: '#/components/responses/NotFound' }
- *       409: { $ref: '#/components/responses/Conflict' }
+ *
+ * /api/v1/promotions/overview:
+ *   get:
+ *     tags: [Promotions (admin)]
+ *     summary: getPromotionOverview - ringkasan status diskon & voucher, pemakaian, dan potongan di pesanan lunas
+ *     responses:
+ *       200: { description: Ringkasan, content: { application/json: { schema: { $ref: '#/components/schemas/PromotionOverview' } } } }
+ *
+ * /api/v1/products/admin:
+ *   get:
+ *     tags: [Products (admin)]
+ *     summary: getProducts - pemilih produk & varian untuk promosi
+ *     parameters:
+ *       - { name: type, in: query, required: true, schema: { type: string, enum: [TICKET, DIGITAL_PRODUCT, MERCH] } }
+ *       - { name: search, in: query, schema: { type: string }, description: "Judul atau slug" }
+ *       - { $ref: '#/components/parameters/Page' }
+ *       - { $ref: '#/components/parameters/Take' }
+ *       - { $ref: '#/components/parameters/SortOrder' }
+ *       - { name: sortBy, in: query, schema: { type: string, enum: [createdAt, title], default: createdAt } }
+ *     responses:
+ *       200: { description: Halaman produk, content: { application/json: { schema: { $ref: '#/components/schemas/ProductOptionPage' } } } }
+ *       400: { $ref: '#/components/responses/BadRequest' }
  *
  * /api/v1/vouchers:
  *   get:
@@ -89,7 +109,8 @@
  *       - { name: all, in: query, schema: { type: boolean } }
  *       - { name: search, in: query, schema: { type: string }, description: "Kode (mengandung) atau nama" }
  *       - { name: type, in: query, style: form, explode: false, schema: { type: array, items: { type: string, enum: [PERCENT, FIXED] } } }
- *       - { name: target, in: query, style: form, explode: false, schema: { type: array, items: { type: string, enum: [PLAN] } } }
+ *       - { name: target, in: query, style: form, explode: false, schema: { type: array, items: { type: string, enum: [TICKET, DIGITAL_PRODUCT, MERCH] } } }
+ *       - { name: productId, in: query, schema: { type: integer }, description: "Voucher yang berlaku untuk produk ini: jenis sama dan tanpa batasan produk atau produk ini termasuk batasannya" }
  *       - { name: state, in: query, style: form, explode: false, schema: { type: array, items: { $ref: '#/components/schemas/PromotionState' } } }
  *       - { name: isActive, in: query, schema: { type: boolean } }
  *       - { name: createdById, in: query, schema: { type: integer } }

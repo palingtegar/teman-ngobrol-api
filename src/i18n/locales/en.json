@@ -216,7 +216,11 @@
     "targetsConflict": "The same price cannot be attached and detached at once",
     "targetTypeMismatch": "A discount targeting {target} cannot be applied to plan prices",
     "windowInvalid": "The end date must be after the start date",
-    "usageLimitBelowUsed": "Usage limit cannot be below current usage ({used})"
+    "usageLimitBelowUsed": "Usage limit cannot be below current usage ({used})",
+    "targetMismatch": "Product type does not match the promotion target",
+    "variantNotFound": "Product variant not found",
+    "productNotFound": "Product not found",
+    "discountUnavailable": "Discount not found or deleted"
   },
   "merchant": {
     "notFound": "Merchant not found",
@@ -281,7 +285,7 @@
   "checkout": {
     "planNotFound": "Plan or period is not available",
     "voucherNotFound": "Voucher code not found",
-    "voucherNotActive": "This voucher does not apply to plan purchases or is not active",
+    "voucherNotActive": "This voucher is not active",
     "voucherMinSubtotal": "This voucher requires a minimum bill of Rp{min}",
     "voucherNothingToDiscount": "This voucher cannot be used because the order total is already Rp 0",
     "voucherNoStack": "This voucher cannot be combined with the running discount",
@@ -298,7 +302,11 @@
     "renewalUnavailable": "This subscription cannot be renewed right now",
     "upgradeUnavailable": "The plan can only be upgraded while a paid subscription is running",
     "upgradeNotHigher": "Choose a plan higher than your current plan",
-    "freePlanUsed": "This account has used up its free merchants on this plan. Choose a paid plan for your next merchant."
+    "freePlanUsed": "This account has used up its free merchants on this plan. Choose a paid plan for your next merchant.",
+    "voucherWrongType": "This voucher does not apply to this type of product",
+    "voucherNotForProduct": "This voucher does not apply to the selected product",
+    "variantNotFound": "Selected product option is not available",
+    "mixedItems": "An order can only contain one product type"
   },
   "order": {
     "notFound": "Order not found",
@@ -322,5 +330,8 @@
     "insufficientStock": "Insufficient stock for the selected option",
     "slugTaken": "Merchandise slug is already taken",
     "deleted": "Merchandise deleted"
+  },
+  "product": {
+    "stockBelowSold": "Stock for variant {name} cannot be lower than units sold ({sold})"
   }
 }

@@ -1,13 +1,18 @@
-import { Type } from "class-transformer";
+import { Transform, Type } from "class-transformer";
 import {
   ArrayMinSize,
   IsArray,
   IsInt,
   IsOptional,
+  Matches,
   Max,
   Min,
   ValidateNested,
 } from "class-validator";
+import {
+  toUpperCode,
+  VOUCHER_CODE_PATTERN,
+} from "../../promotion/dto/voucher.dto";
 
 export class CheckoutMerchItemDTO {
   @IsInt()
@@ -31,4 +36,9 @@ export class CheckoutMerchandiseDTO {
   @IsInt()
   @Min(1)
   readonly shippingAddressId?: number;
+
+  @IsOptional()
+  @Transform(toUpperCode)
+  @Matches(VOUCHER_CODE_PATTERN)
+  readonly voucherCode?: string;
 }

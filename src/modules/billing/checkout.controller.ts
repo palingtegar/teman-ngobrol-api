@@ -5,6 +5,7 @@ import { requireAuthUser } from "../../utils/auth-request";
 import { CheckoutService } from "./checkout.service";
 import { VoucherCodeDTO } from "./dto/checkout.dto";
 import { GetMyOrdersDTO } from "./dto/get-my-orders.dto";
+import { PreviewVoucherDTO } from "./dto/preview-voucher.dto";
 import { MyOrderService } from "./my-order.service";
 
 @injectable()
@@ -37,6 +38,15 @@ export class CheckoutController {
     const result = await this.checkoutService.getOrder(
       userId,
       String(req.params.publicId),
+    );
+    res.status(200).send(result);
+  });
+
+  previewVoucher = asyncHandler(async (req: Request, res: Response) => {
+    const { id: userId } = requireAuthUser(req);
+    const result = await this.checkoutService.previewVoucher(
+      userId,
+      req.body as PreviewVoucherDTO,
     );
     res.status(200).send(result);
   });

@@ -3,14 +3,19 @@ import { randomUUID } from "crypto";
 import { Prisma } from "../../generated/prisma/client";
 import { ApiError } from "../../utils/api-error";
 import { PrismaService } from "../prisma/prisma.service";
-import { discountAmount } from "../promotion/promotion-rules";
-import { promotionState } from "../promotion/promotion-state";
+import { priceVariant } from "../product/variant-pricing";
 import { CHECKOUT_TTL_MS } from "./billing-constants";
+import { PreviewVoucherDTO } from "./dto/preview-voucher.dto";
 import { nextNumber } from "./number-sequence";
 import { lockOrder, recordOrderEvent } from "./order-events";
 import { OrderLifecycleService } from "./order-lifecycle.service";
-import { lockVoucher, releaseVoucher, reserveVoucher } from "./order-voucher";
+import { releaseVoucher } from "./order-voucher";
 import { PAYMENT_GATEWAY, PaymentGateway } from "./payment-gateway";
+import {
+  applyVoucherToOrder,
+  evaluateVoucher,
+  orderTotal,
+} from "./voucher-engine";
 
 export { CHECKOUT_TTL_MS };
 
@@ -72,48 +77,6 @@ export class CheckoutService {
     @inject(PAYMENT_GATEWAY) private readonly gateway: PaymentGateway,
   ) {}
 
-  private async checkVoucher(
-    db: Tx | PrismaService,
-    userId: number,
-    code: string,
-    base: number,
-    hasDiscount: boolean,
-    now: Date,
-  ) {
-    const v = await db.voucher.findFirst({
-      where: { code: code.trim().toUpperCase(), deletedAt: null },
-    });
-    if (!v) throw new ApiError("checkout.voucherNotFound", 404);
-    if (promotionState(v, now) !== "RUNNING")
-      throw new ApiError("checkout.voucherNotActive", 400);
-    // Total sudah Rp 0 (mis. diskon 100%): tidak ada yang bisa dipotong, jangan
-    // menghabiskan jatah voucher.
-    if (base <= 0) throw new ApiError("checkout.voucherNothingToDiscount", 400);
-    if (v.minSubtotal != null && base < v.minSubtotal)
-      throw new ApiError("checkout.voucherMinSubtotal", 400, {
-        min: v.minSubtotal,
-      });
-    if (hasDiscount && !v.stackWithDiscount)
-      throw new ApiError("checkout.voucherNoStack", 400);
-    if (v.usageLimit != null && v.usedCount >= v.usageLimit)
-      throw new ApiError("checkout.voucherExhausted", 400);
-    const mine = await db.voucherRedemption.count({
-      where: {
-        voucherId: v.id,
-        userId,
-        status: { in: ["RESERVED", "CONSUMED"] },
-      },
-    });
-    if (mine >= v.perUserLimit)
-      throw new ApiError("checkout.voucherUserLimit", 400);
-    return {
-      id: v.id,
-      code: v.code,
-      stackWithDiscount: v.stackWithDiscount,
-      amount: discountAmount(base, v),
-    };
-  }
-
   private async openOwn(
     tx: Tx | PrismaService,
     userId: number,
@@ -135,6 +98,68 @@ export class CheckoutService {
     return toCheckoutView(o);
   }
 
+  /**
+   * Cek kode voucher sebelum membuat pesanan (kartu beli event / merch). Harga
+   * dihitung dari varian saat ini; tidak menahan kuota.
+   */
+  async previewVoucher(userId: number, body: PreviewVoucherDTO) {
+    const now = new Date();
+    const variants = await this.prisma.productVariant.findMany({
+      where: {
+        id: { in: body.items.map((item) => item.variantId) },
+        deletedAt: null,
+        isActive: true,
+        product: { deletedAt: null, status: "PUBLISHED" },
+      },
+      select: {
+        id: true,
+        price: true,
+        productId: true,
+        product: { select: { type: true } },
+        discount: true,
+      },
+    });
+    const byId = new Map(variants.map((variant) => [variant.id, variant]));
+    if (body.items.some((item) => !byId.has(item.variantId)))
+      throw new ApiError("checkout.variantNotFound", 404);
+    const types = new Set(variants.map((variant) => variant.product.type));
+    if (types.size !== 1) throw new ApiError("checkout.mixedItems", 400);
+
+    const lines = body.items.map((item) => {
+      const variant = byId.get(item.variantId)!;
+      const pricing = priceVariant(variant, now);
+      return {
+        productId: variant.productId,
+        discountId: pricing.discountId,
+        subtotal: pricing.price * item.quantity,
+        discountAmount: pricing.discountAmount * item.quantity,
+      };
+    });
+    const subtotal = lines.reduce((sum, line) => sum + line.subtotal, 0);
+    const discount = lines.reduce((sum, line) => sum + line.discountAmount, 0);
+
+    const voucher = await this.prisma.$transaction((tx) =>
+      evaluateVoucher(tx, {
+        userId,
+        code: body.voucherCode,
+        now,
+        draft: {
+          orderType: [...types][0],
+          subtotal,
+          discountAmount: discount,
+          items: lines,
+        },
+      }),
+    );
+    return {
+      voucher: { code: voucher.code, name: voucher.name },
+      subtotal,
+      discountAmount: discount,
+      voucherAmount: voucher.amount,
+      total: Math.max(0, subtotal - discount - voucher.amount),
+    };
+  }
+
   /** Pasang voucher ke Order PENDING; total dihitung ulang dan tautan bayar diganti. */
   async attachVoucher(userId: number, publicId: string, code: string) {
     const paid = await this.prisma.$transaction(async (tx) => {
@@ -143,40 +168,14 @@ export class CheckoutService {
       if (o.status !== "PENDING" || o.dueAt <= new Date())
         throw new ApiError("checkout.orderNotOpen", 409);
       if (o.voucherId) throw new ApiError("checkout.voucherAlreadySet", 409);
-      await lockVoucher(tx, code);
-      const base = o.subtotal - o.discountAmount;
-      const v = await this.checkVoucher(
-        tx,
-        userId,
-        code,
-        base,
-        o.items[0]?.discountId != null,
-        new Date(),
-      );
-      await reserveVoucher(tx, {
-        voucherId: v.id,
-        userId,
-        orderId: o.id,
-        amount: v.amount,
-      });
       await tx.payment.updateMany({
         where: { orderId: o.id, status: "PENDING" },
         data: { status: "EXPIRED" },
       });
-      const updated = await tx.order.update({
-        where: { id: o.id },
-        data: {
-          voucherId: v.id,
-          voucherAmount: v.amount,
-          total: base - v.amount,
-        },
-        include: { items: { orderBy: { id: "asc" } } },
-      });
-      await recordOrderEvent(tx, {
+      const updated = await applyVoucherToOrder(tx, {
         orderId: o.id,
-        type: "VOUCHER_ATTACHED",
-        actorUserId: userId,
-        payload: { code: v.code, amount: v.amount },
+        userId,
+        code,
       });
       if (updated.total === 0) {
         await this.lifecycle.settlePaid(tx, updated, null, userId);
@@ -205,7 +204,7 @@ export class CheckoutService {
         data: {
           voucherId: null,
           voucherAmount: 0,
-          total: o.subtotal - o.discountAmount,
+          total: orderTotal(o),
         },
       });
       await recordOrderEvent(tx, {

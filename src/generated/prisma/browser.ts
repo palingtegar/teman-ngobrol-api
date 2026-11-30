@@ -180,6 +180,11 @@ export type Voucher = Prisma.VoucherModel
  */
 export type VoucherTranslation = Prisma.VoucherTranslationModel
 /**
+ * Model VoucherProduct
+ * Batasan produk sebuah voucher (opsional). Produk harus berjenis sama dengan `Voucher.target`.
+ */
+export type VoucherProduct = Prisma.VoucherProductModel
+/**
  * Model UserFile
  * 
  */

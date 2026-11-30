@@ -14,9 +14,14 @@ import { CheckoutService } from "../billing/checkout.service";
 import { nextNumber } from "../billing/number-sequence";
 import { lockOrder, recordOrderEvent } from "../billing/order-events";
 import { OrderLifecycleService } from "../billing/order-lifecycle.service";
+import { applyVoucherToOrder } from "../billing/voucher-engine";
 import { buildOrderBy } from "../pagination/order-by";
 import { PaginationService } from "../pagination/pagination.service";
 import { PrismaService } from "../prisma/prisma.service";
+import {
+  assertVariantDiscounts,
+  syncProductVariants,
+} from "../product/product-variant-sync";
 import { discountAmount } from "../promotion/promotion-rules";
 import { promotionState } from "../promotion/promotion-state";
 import { CreateEventDTO, EventAddressInputDTO } from "./dto/create-event.dto";
@@ -118,6 +123,8 @@ const computeVariantPricing = (
     price: variant.price,
     discountAmount: off,
     effectivePrice,
+    // Diskon terpasang (apa pun statusnya); `discount` hanya diisi bila sedang berjalan.
+    discountId: variant.discountId,
     discount: activeDiscount
       ? {
           id: activeDiscount.id,
@@ -178,13 +185,21 @@ const toEventAddressView = (
 
 export const toEventView = (
   row: EventRow,
-  options: { includeMeetingUrl?: boolean; now?: Date } = {},
+  options: {
+    includeMeetingUrl?: boolean;
+    /** Admin: kirim juga varian non-aktif (untuk form edit). */
+    includeInactiveVariants?: boolean;
+    now?: Date;
+  } = {},
 ) => {
   const now = options.now ?? new Date();
   const detail = row.eventDetail;
   const activeVariants = row.variants
     .filter((v) => v.isActive)
     .map((v) => computeVariantPricing(v, now));
+  const variants = options.includeInactiveVariants
+    ? row.variants.map((v) => computeVariantPricing(v, now))
+    : activeVariants;
 
   const minEffectivePrice =
     activeVariants.length > 0
@@ -244,7 +259,7 @@ export const toEventView = (
     isFree: minEffectivePrice === 0,
     quotaTotal,
     quotaFilled,
-    variants: activeVariants,
+    variants,
     speakers: (detail?.speakers ?? []).map((speaker) => ({
       id: speaker.id,
       userId: speaker.userId,
@@ -699,7 +714,19 @@ export class EventService {
         payload: { eventSlug: event.slug, variantId: chosenVariant.id },
       });
 
-      if (order.total === 0) {
+      // Voucher dari kartu beli: dinilai ulang dan ditahan di transaksi yang sama.
+      const total = body.voucherCode
+        ? (
+            await applyVoucherToOrder(tx, {
+              orderId: order.id,
+              userId,
+              code: body.voucherCode,
+              now,
+            })
+          ).total
+        : order.total;
+
+      if (total === 0) {
         const lockedOrder = (await lockOrder(tx, { id: order.id }))!;
         await this.orderLifecycleService.settlePaid(
           tx,
@@ -845,6 +872,50 @@ export class EventService {
     };
   };
 
+  getAdminEventStats = async () => {
+    const now = new Date();
+    const where: Prisma.ProductWhereInput = {
+      type: ProductType.TICKET,
+      deletedAt: null,
+    };
+
+    const [byStatus, featured, upcoming] = await Promise.all([
+      this.prisma.product.groupBy({
+        by: ["status"],
+        where,
+        _count: { _all: true },
+      }),
+      this.prisma.product.count({ where: { ...where, isFeatured: true } }),
+      this.prisma.product.count({
+        where: { ...where, eventDetail: { is: { endAt: { gt: now } } } },
+      }),
+    ]);
+
+    const countOf = (status: ProductStatus) =>
+      byStatus.find((row) => row.status === status)?._count._all ?? 0;
+
+    return {
+      total: byStatus.reduce((sum, row) => sum + row._count._all, 0),
+      published: countOf(ProductStatus.PUBLISHED),
+      draft: countOf(ProductStatus.DRAFT),
+      archived: countOf(ProductStatus.ARCHIVED),
+      featured,
+      upcoming,
+    };
+  };
+
+  getAdminEvent = async (eventId: number) => {
+    const event = await this.prisma.product.findFirst({
+      where: { id: eventId, type: ProductType.TICKET, deletedAt: null },
+      include: eventInclude,
+    });
+    if (!event || !event.eventDetail) throw new ApiError("event.notFound", 404);
+    return toEventView(event, {
+      includeMeetingUrl: true,
+      includeInactiveVariants: true,
+    });
+  };
+
   createEvent = async (actorUserId: number, body: CreateEventDTO) => {
     const startAt = new Date(body.startAt);
     const endAt = new Date(body.endAt);
@@ -859,6 +930,11 @@ export class EventService {
       select: { id: true },
     });
     if (slugTaken) throw new ApiError("event.slugTaken", 409);
+    await assertVariantDiscounts(
+      this.prisma,
+      ProductType.TICKET,
+      body.variants,
+    );
 
     const status = body.status ?? ProductStatus.DRAFT;
 
@@ -939,7 +1015,10 @@ export class EventService {
       });
     });
 
-    return toEventView(created, { includeMeetingUrl: true });
+    return toEventView(created, {
+      includeMeetingUrl: true,
+      includeInactiveVariants: true,
+    });
   };
 
   updateEvent = async (eventId: number, body: UpdateEventDTO) => {
@@ -958,6 +1037,14 @@ export class EventService {
       ? new Date(body.endAt)
       : existing.eventDetail.endAt;
     if (nextEnd <= nextStart) throw new ApiError("event.invalidSchedule", 400);
+
+    if (body.slug !== undefined && body.slug.trim() !== existing.slug) {
+      const slugTaken = await this.prisma.product.findUnique({
+        where: { slug: body.slug.trim() },
+        select: { id: true },
+      });
+      if (slugTaken) throw new ApiError("event.slugTaken", 409);
+    }
 
     if (body.addresses?.length) {
       await this.assertAddressesValid(body.addresses);
@@ -1043,13 +1130,25 @@ export class EventService {
         await this.replaceEventAddresses(tx, eventId, body.addresses);
       }
 
+      if (body.variants !== undefined) {
+        await syncProductVariants(
+          tx,
+          eventId,
+          body.variants,
+          "event.variantNotFound",
+        );
+      }
+
       return tx.product.findUniqueOrThrow({
         where: { id: eventId },
         include: eventInclude,
       });
     });
 
-    return toEventView(updated, { includeMeetingUrl: true });
+    return toEventView(updated, {
+      includeMeetingUrl: true,
+      includeInactiveVariants: true,
+    });
   };
 
   deleteEvent = async (eventId: number) => {

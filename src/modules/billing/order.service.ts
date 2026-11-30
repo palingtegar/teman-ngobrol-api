@@ -1,5 +1,9 @@
 import { injectable } from "tsyringe";
-import { Prisma } from "../../generated/prisma/client";
+import {
+  OrderStatus,
+  OrderType,
+  Prisma,
+} from "../../generated/prisma/client";
 import { ApiError } from "../../utils/api-error";
 import { buildOrderBy } from "../pagination/order-by";
 import { PaginationService } from "../pagination/pagination.service";
@@ -7,6 +11,7 @@ import { PrismaService } from "../prisma/prisma.service";
 import { GetOrdersDTO } from "./dto/get-orders.dto";
 import { lockOrder } from "./order-events";
 import { OrderLifecycleService } from "./order-lifecycle.service";
+import { toShippingAddressView } from "./shipping-snapshot";
 
 const listInclude = {
   createdBy: { select: { id: true, email: true, fullName: true } },
@@ -17,6 +22,17 @@ const listInclude = {
       itemType: true,
       itemName: true,
       quantity: true,
+      variant: { select: { name: true } },
+      product: {
+        select: {
+          eventDetail: { select: { startAt: true, timezone: true } },
+        },
+      },
+      entitlements: {
+        orderBy: { id: "asc" },
+        take: 1,
+        select: { ticketCode: true },
+      },
     },
   },
   payments: {
@@ -34,6 +50,11 @@ type ListRow = Prisma.OrderGetPayload<{ include: typeof listInclude }>;
 const toListView = (o: ListRow) => {
   const item = o.items[0];
   const last = o.payments[0];
+  const eventDetail = item?.product?.eventDetail ?? null;
+  const shippingAddress =
+    o.orderType === "MERCH"
+      ? toShippingAddressView(o.shippingAddressSnapshot)
+      : null;
   return {
     id: o.id,
     publicId: o.publicId,
@@ -52,7 +73,24 @@ const toListView = (o: ListRow) => {
       ? {
           type: item.itemType,
           name: item.itemName,
+          variantName: item.variant?.name ?? null,
           quantity: item.quantity,
+        }
+      : null,
+    // Ringkasan per jenis untuk kolom tabel: jadwal + kode tiket, atau tujuan kirim.
+    ticket:
+      o.orderType === "TICKET"
+        ? {
+            ticketCode: item?.entitlements[0]?.ticketCode ?? null,
+            startAt: eventDetail?.startAt ?? null,
+            timezone: eventDetail?.timezone ?? "Asia/Jakarta",
+          }
+        : null,
+    shipping: shippingAddress
+      ? {
+          recipientName: shippingAddress.recipientName,
+          city: shippingAddress.city,
+          province: shippingAddress.province,
         }
       : null,
     total: o.total,
@@ -84,6 +122,33 @@ const detailInclude = {
   redemption: { select: { status: true, discountAmount: true } },
   items: {
     orderBy: { id: "asc" },
+    include: {
+      variant: { select: { name: true } },
+      product: {
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          eventDetail: {
+            select: {
+              startAt: true,
+              endAt: true,
+              timezone: true,
+              format: true,
+            },
+          },
+        },
+      },
+      entitlements: {
+        orderBy: { id: "asc" },
+        select: {
+          publicId: true,
+          ticketCode: true,
+          status: true,
+          checkedInAt: true,
+        },
+      },
+    },
   },
   payments: { orderBy: { attemptNo: "desc" } },
   invoices: { orderBy: { id: "desc" } },
@@ -94,17 +159,42 @@ const detailInclude = {
 } satisfies Prisma.OrderInclude;
 type DetailRow = Prisma.OrderGetPayload<{ include: typeof detailInclude }>;
 
+const toTicketView = (o: DetailRow) => {
+  const product = o.items[0]?.product ?? null;
+  const eventDetail = product?.eventDetail ?? null;
+  return {
+    productId: product?.id ?? null,
+    productSlug: product?.slug ?? null,
+    productTitle: product?.title ?? o.items[0]?.itemName ?? null,
+    startAt: eventDetail?.startAt ?? null,
+    endAt: eventDetail?.endAt ?? null,
+    timezone: eventDetail?.timezone ?? "Asia/Jakarta",
+    format: eventDetail?.format ?? null,
+    entitlements: o.items.flatMap((i) =>
+      i.entitlements.map((e) => ({
+        ...e,
+        variantName: i.variant?.name ?? null,
+      })),
+    ),
+  };
+};
+
 const toDetailView = (o: DetailRow) => ({
   ...toListView({
     ...o,
     items: o.items.slice(0, 1).map((i) => ({
-      itemType: i.itemType,
-      quantity: i.quantity,
-      itemName: i.itemName,
+      ...i,
+      entitlements: i.entitlements.slice(0, 1),
     })),
     payments: o.payments,
     invoices: o.invoices.filter((i) => i.status !== "VOID").slice(0, 1),
   }),
+  shippingAmount: o.shippingAmount,
+  shippingAddress:
+    o.orderType === "MERCH"
+      ? toShippingAddressView(o.shippingAddressSnapshot)
+      : null,
+  ticket: o.orderType === "TICKET" ? toTicketView(o) : null,
   subtotal: o.subtotal,
   discountAmount: o.discountAmount,
   voucherAmount: o.voucherAmount,
@@ -234,6 +324,48 @@ export class OrderService {
         take,
         count,
       }),
+    };
+  };
+
+  getOrderStats = async () => {
+    const [byTypeStatus, total] = await Promise.all([
+      this.prisma.order.groupBy({
+        by: ["orderType", "status"],
+        _count: { _all: true },
+        _sum: { total: true },
+      }),
+      this.prisma.order.count(),
+    ]);
+
+    const byStatus = Object.fromEntries(
+      Object.values(OrderStatus).map((status) => [
+        status,
+        byTypeStatus
+          .filter((row) => row.status === status)
+          .reduce((sum, row) => sum + row._count._all, 0),
+      ]),
+    ) as Record<OrderStatus, number>;
+
+    const byType = Object.fromEntries(
+      Object.values(OrderType).map((orderType) => {
+        const rows = byTypeStatus.filter((row) => row.orderType === orderType);
+        const paid = rows.find((row) => row.status === OrderStatus.PAID);
+        return [
+          orderType,
+          {
+            total: rows.reduce((sum, row) => sum + row._count._all, 0),
+            paid: paid?._count._all ?? 0,
+            revenue: paid?._sum.total ?? 0,
+          },
+        ];
+      }),
+    ) as Record<OrderType, { total: number; paid: number; revenue: number }>;
+
+    return {
+      total,
+      byStatus,
+      byType,
+      revenue: Object.values(byType).reduce((sum, row) => sum + row.revenue, 0),
     };
   };
 

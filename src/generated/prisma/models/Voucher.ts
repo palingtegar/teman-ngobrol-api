@@ -360,6 +360,7 @@ export type VoucherWhereInput = {
   translations?: Prisma.VoucherTranslationListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   redemptions?: Prisma.VoucherRedemptionListRelationFilter
+  products?: Prisma.VoucherProductListRelationFilter
 }
 
 export type VoucherOrderByWithRelationInput = {
@@ -386,6 +387,7 @@ export type VoucherOrderByWithRelationInput = {
   translations?: Prisma.VoucherTranslationOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
   redemptions?: Prisma.VoucherRedemptionOrderByRelationAggregateInput
+  products?: Prisma.VoucherProductOrderByRelationAggregateInput
 }
 
 export type VoucherWhereUniqueInput = Prisma.AtLeast<{
@@ -415,6 +417,7 @@ export type VoucherWhereUniqueInput = Prisma.AtLeast<{
   translations?: Prisma.VoucherTranslationListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   redemptions?: Prisma.VoucherRedemptionListRelationFilter
+  products?: Prisma.VoucherProductListRelationFilter
 }, "id" | "publicId" | "code">
 
 export type VoucherOrderByWithAggregationInput = {
@@ -491,6 +494,7 @@ export type VoucherCreateInput = {
   translations?: Prisma.VoucherTranslationCreateNestedManyWithoutVoucherInput
   orders?: Prisma.OrderCreateNestedManyWithoutVoucherInput
   redemptions?: Prisma.VoucherRedemptionCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherUncheckedCreateInput = {
@@ -516,6 +520,7 @@ export type VoucherUncheckedCreateInput = {
   translations?: Prisma.VoucherTranslationUncheckedCreateNestedManyWithoutVoucherInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutVoucherInput
   redemptions?: Prisma.VoucherRedemptionUncheckedCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductUncheckedCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherUpdateInput = {
@@ -540,6 +545,7 @@ export type VoucherUpdateInput = {
   translations?: Prisma.VoucherTranslationUpdateManyWithoutVoucherNestedInput
   orders?: Prisma.OrderUpdateManyWithoutVoucherNestedInput
   redemptions?: Prisma.VoucherRedemptionUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherUncheckedUpdateInput = {
@@ -565,6 +571,7 @@ export type VoucherUncheckedUpdateInput = {
   translations?: Prisma.VoucherTranslationUncheckedUpdateManyWithoutVoucherNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutVoucherNestedInput
   redemptions?: Prisma.VoucherRedemptionUncheckedUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUncheckedUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherCreateManyInput = {
@@ -791,6 +798,20 @@ export type VoucherUpdateOneRequiredWithoutTranslationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VoucherUpdateToOneWithWhereWithoutTranslationsInput, Prisma.VoucherUpdateWithoutTranslationsInput>, Prisma.VoucherUncheckedUpdateWithoutTranslationsInput>
 }
 
+export type VoucherCreateNestedOneWithoutProductsInput = {
+  create?: Prisma.XOR<Prisma.VoucherCreateWithoutProductsInput, Prisma.VoucherUncheckedCreateWithoutProductsInput>
+  connectOrCreate?: Prisma.VoucherCreateOrConnectWithoutProductsInput
+  connect?: Prisma.VoucherWhereUniqueInput
+}
+
+export type VoucherUpdateOneRequiredWithoutProductsNestedInput = {
+  create?: Prisma.XOR<Prisma.VoucherCreateWithoutProductsInput, Prisma.VoucherUncheckedCreateWithoutProductsInput>
+  connectOrCreate?: Prisma.VoucherCreateOrConnectWithoutProductsInput
+  upsert?: Prisma.VoucherUpsertWithoutProductsInput
+  connect?: Prisma.VoucherWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VoucherUpdateToOneWithWhereWithoutProductsInput, Prisma.VoucherUpdateWithoutProductsInput>, Prisma.VoucherUncheckedUpdateWithoutProductsInput>
+}
+
 export type VoucherCreateNestedManyWithoutCreatedByInput = {
   create?: Prisma.XOR<Prisma.VoucherCreateWithoutCreatedByInput, Prisma.VoucherUncheckedCreateWithoutCreatedByInput> | Prisma.VoucherCreateWithoutCreatedByInput[] | Prisma.VoucherUncheckedCreateWithoutCreatedByInput[]
   connectOrCreate?: Prisma.VoucherCreateOrConnectWithoutCreatedByInput | Prisma.VoucherCreateOrConnectWithoutCreatedByInput[]
@@ -854,6 +875,7 @@ export type VoucherCreateWithoutOrdersInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutVouchersCreatedInput
   translations?: Prisma.VoucherTranslationCreateNestedManyWithoutVoucherInput
   redemptions?: Prisma.VoucherRedemptionCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherUncheckedCreateWithoutOrdersInput = {
@@ -878,6 +900,7 @@ export type VoucherUncheckedCreateWithoutOrdersInput = {
   deletedAt?: Date | string | null
   translations?: Prisma.VoucherTranslationUncheckedCreateNestedManyWithoutVoucherInput
   redemptions?: Prisma.VoucherRedemptionUncheckedCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductUncheckedCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherCreateOrConnectWithoutOrdersInput = {
@@ -917,6 +940,7 @@ export type VoucherUpdateWithoutOrdersInput = {
   createdBy?: Prisma.UserUpdateOneWithoutVouchersCreatedNestedInput
   translations?: Prisma.VoucherTranslationUpdateManyWithoutVoucherNestedInput
   redemptions?: Prisma.VoucherRedemptionUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherUncheckedUpdateWithoutOrdersInput = {
@@ -941,6 +965,7 @@ export type VoucherUncheckedUpdateWithoutOrdersInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   translations?: Prisma.VoucherTranslationUncheckedUpdateManyWithoutVoucherNestedInput
   redemptions?: Prisma.VoucherRedemptionUncheckedUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUncheckedUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherCreateWithoutRedemptionsInput = {
@@ -964,6 +989,7 @@ export type VoucherCreateWithoutRedemptionsInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutVouchersCreatedInput
   translations?: Prisma.VoucherTranslationCreateNestedManyWithoutVoucherInput
   orders?: Prisma.OrderCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherUncheckedCreateWithoutRedemptionsInput = {
@@ -988,6 +1014,7 @@ export type VoucherUncheckedCreateWithoutRedemptionsInput = {
   deletedAt?: Date | string | null
   translations?: Prisma.VoucherTranslationUncheckedCreateNestedManyWithoutVoucherInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductUncheckedCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherCreateOrConnectWithoutRedemptionsInput = {
@@ -1027,6 +1054,7 @@ export type VoucherUpdateWithoutRedemptionsInput = {
   createdBy?: Prisma.UserUpdateOneWithoutVouchersCreatedNestedInput
   translations?: Prisma.VoucherTranslationUpdateManyWithoutVoucherNestedInput
   orders?: Prisma.OrderUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherUncheckedUpdateWithoutRedemptionsInput = {
@@ -1051,6 +1079,7 @@ export type VoucherUncheckedUpdateWithoutRedemptionsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   translations?: Prisma.VoucherTranslationUncheckedUpdateManyWithoutVoucherNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUncheckedUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherCreateWithoutTranslationsInput = {
@@ -1074,6 +1103,7 @@ export type VoucherCreateWithoutTranslationsInput = {
   createdBy?: Prisma.UserCreateNestedOneWithoutVouchersCreatedInput
   orders?: Prisma.OrderCreateNestedManyWithoutVoucherInput
   redemptions?: Prisma.VoucherRedemptionCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherUncheckedCreateWithoutTranslationsInput = {
@@ -1098,6 +1128,7 @@ export type VoucherUncheckedCreateWithoutTranslationsInput = {
   deletedAt?: Date | string | null
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutVoucherInput
   redemptions?: Prisma.VoucherRedemptionUncheckedCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductUncheckedCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherCreateOrConnectWithoutTranslationsInput = {
@@ -1137,6 +1168,7 @@ export type VoucherUpdateWithoutTranslationsInput = {
   createdBy?: Prisma.UserUpdateOneWithoutVouchersCreatedNestedInput
   orders?: Prisma.OrderUpdateManyWithoutVoucherNestedInput
   redemptions?: Prisma.VoucherRedemptionUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherUncheckedUpdateWithoutTranslationsInput = {
@@ -1159,6 +1191,121 @@ export type VoucherUncheckedUpdateWithoutTranslationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutVoucherNestedInput
+  redemptions?: Prisma.VoucherRedemptionUncheckedUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUncheckedUpdateManyWithoutVoucherNestedInput
+}
+
+export type VoucherCreateWithoutProductsInput = {
+  publicId?: string
+  code: string
+  target?: $Enums.VoucherTarget
+  type: $Enums.VoucherType
+  value?: number
+  maxAmount?: number | null
+  minSubtotal?: number | null
+  usageLimit?: number | null
+  usedCount?: number
+  perUserLimit?: number
+  stackWithDiscount?: boolean
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  createdBy?: Prisma.UserCreateNestedOneWithoutVouchersCreatedInput
+  translations?: Prisma.VoucherTranslationCreateNestedManyWithoutVoucherInput
+  orders?: Prisma.OrderCreateNestedManyWithoutVoucherInput
+  redemptions?: Prisma.VoucherRedemptionCreateNestedManyWithoutVoucherInput
+}
+
+export type VoucherUncheckedCreateWithoutProductsInput = {
+  id?: number
+  publicId?: string
+  code: string
+  target?: $Enums.VoucherTarget
+  type: $Enums.VoucherType
+  value?: number
+  maxAmount?: number | null
+  minSubtotal?: number | null
+  usageLimit?: number | null
+  usedCount?: number
+  perUserLimit?: number
+  stackWithDiscount?: boolean
+  startsAt?: Date | string | null
+  endsAt?: Date | string | null
+  isActive?: boolean
+  createdById?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  translations?: Prisma.VoucherTranslationUncheckedCreateNestedManyWithoutVoucherInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutVoucherInput
+  redemptions?: Prisma.VoucherRedemptionUncheckedCreateNestedManyWithoutVoucherInput
+}
+
+export type VoucherCreateOrConnectWithoutProductsInput = {
+  where: Prisma.VoucherWhereUniqueInput
+  create: Prisma.XOR<Prisma.VoucherCreateWithoutProductsInput, Prisma.VoucherUncheckedCreateWithoutProductsInput>
+}
+
+export type VoucherUpsertWithoutProductsInput = {
+  update: Prisma.XOR<Prisma.VoucherUpdateWithoutProductsInput, Prisma.VoucherUncheckedUpdateWithoutProductsInput>
+  create: Prisma.XOR<Prisma.VoucherCreateWithoutProductsInput, Prisma.VoucherUncheckedCreateWithoutProductsInput>
+  where?: Prisma.VoucherWhereInput
+}
+
+export type VoucherUpdateToOneWithWhereWithoutProductsInput = {
+  where?: Prisma.VoucherWhereInput
+  data: Prisma.XOR<Prisma.VoucherUpdateWithoutProductsInput, Prisma.VoucherUncheckedUpdateWithoutProductsInput>
+}
+
+export type VoucherUpdateWithoutProductsInput = {
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  target?: Prisma.EnumVoucherTargetFieldUpdateOperationsInput | $Enums.VoucherTarget
+  type?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
+  value?: Prisma.IntFieldUpdateOperationsInput | number
+  maxAmount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minSubtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  usageLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  usedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
+  stackWithDiscount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdBy?: Prisma.UserUpdateOneWithoutVouchersCreatedNestedInput
+  translations?: Prisma.VoucherTranslationUpdateManyWithoutVoucherNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutVoucherNestedInput
+  redemptions?: Prisma.VoucherRedemptionUpdateManyWithoutVoucherNestedInput
+}
+
+export type VoucherUncheckedUpdateWithoutProductsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  target?: Prisma.EnumVoucherTargetFieldUpdateOperationsInput | $Enums.VoucherTarget
+  type?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
+  value?: Prisma.IntFieldUpdateOperationsInput | number
+  maxAmount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minSubtotal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  usageLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  usedCount?: Prisma.IntFieldUpdateOperationsInput | number
+  perUserLimit?: Prisma.IntFieldUpdateOperationsInput | number
+  stackWithDiscount?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdById?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  translations?: Prisma.VoucherTranslationUncheckedUpdateManyWithoutVoucherNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutVoucherNestedInput
   redemptions?: Prisma.VoucherRedemptionUncheckedUpdateManyWithoutVoucherNestedInput
 }
@@ -1184,6 +1331,7 @@ export type VoucherCreateWithoutCreatedByInput = {
   translations?: Prisma.VoucherTranslationCreateNestedManyWithoutVoucherInput
   orders?: Prisma.OrderCreateNestedManyWithoutVoucherInput
   redemptions?: Prisma.VoucherRedemptionCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherUncheckedCreateWithoutCreatedByInput = {
@@ -1208,6 +1356,7 @@ export type VoucherUncheckedCreateWithoutCreatedByInput = {
   translations?: Prisma.VoucherTranslationUncheckedCreateNestedManyWithoutVoucherInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutVoucherInput
   redemptions?: Prisma.VoucherRedemptionUncheckedCreateNestedManyWithoutVoucherInput
+  products?: Prisma.VoucherProductUncheckedCreateNestedManyWithoutVoucherInput
 }
 
 export type VoucherCreateOrConnectWithoutCreatedByInput = {
@@ -1303,6 +1452,7 @@ export type VoucherUpdateWithoutCreatedByInput = {
   translations?: Prisma.VoucherTranslationUpdateManyWithoutVoucherNestedInput
   orders?: Prisma.OrderUpdateManyWithoutVoucherNestedInput
   redemptions?: Prisma.VoucherRedemptionUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherUncheckedUpdateWithoutCreatedByInput = {
@@ -1327,6 +1477,7 @@ export type VoucherUncheckedUpdateWithoutCreatedByInput = {
   translations?: Prisma.VoucherTranslationUncheckedUpdateManyWithoutVoucherNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutVoucherNestedInput
   redemptions?: Prisma.VoucherRedemptionUncheckedUpdateManyWithoutVoucherNestedInput
+  products?: Prisma.VoucherProductUncheckedUpdateManyWithoutVoucherNestedInput
 }
 
 export type VoucherUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1359,12 +1510,14 @@ export type VoucherCountOutputType = {
   translations: number
   orders: number
   redemptions: number
+  products: number
 }
 
 export type VoucherCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   translations?: boolean | VoucherCountOutputTypeCountTranslationsArgs
   orders?: boolean | VoucherCountOutputTypeCountOrdersArgs
   redemptions?: boolean | VoucherCountOutputTypeCountRedemptionsArgs
+  products?: boolean | VoucherCountOutputTypeCountProductsArgs
 }
 
 /**
@@ -1398,6 +1551,13 @@ export type VoucherCountOutputTypeCountRedemptionsArgs<ExtArgs extends runtime.T
   where?: Prisma.VoucherRedemptionWhereInput
 }
 
+/**
+ * VoucherCountOutputType without action
+ */
+export type VoucherCountOutputTypeCountProductsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VoucherProductWhereInput
+}
+
 
 export type VoucherSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1423,6 +1583,7 @@ export type VoucherSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   translations?: boolean | Prisma.Voucher$translationsArgs<ExtArgs>
   orders?: boolean | Prisma.Voucher$ordersArgs<ExtArgs>
   redemptions?: boolean | Prisma.Voucher$redemptionsArgs<ExtArgs>
+  products?: boolean | Prisma.Voucher$productsArgs<ExtArgs>
   _count?: boolean | Prisma.VoucherCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["voucher"]>
 
@@ -1500,6 +1661,7 @@ export type VoucherInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   translations?: boolean | Prisma.Voucher$translationsArgs<ExtArgs>
   orders?: boolean | Prisma.Voucher$ordersArgs<ExtArgs>
   redemptions?: boolean | Prisma.Voucher$redemptionsArgs<ExtArgs>
+  products?: boolean | Prisma.Voucher$productsArgs<ExtArgs>
   _count?: boolean | Prisma.VoucherCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type VoucherIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1516,6 +1678,7 @@ export type $VoucherPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     translations: Prisma.$VoucherTranslationPayload<ExtArgs>[]
     orders: Prisma.$OrderPayload<ExtArgs>[]
     redemptions: Prisma.$VoucherRedemptionPayload<ExtArgs>[]
+    products: Prisma.$VoucherProductPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1935,6 +2098,7 @@ export interface Prisma__VoucherClient<T, Null = never, ExtArgs extends runtime.
   translations<T extends Prisma.Voucher$translationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Voucher$translationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoucherTranslationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.Voucher$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Voucher$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   redemptions<T extends Prisma.Voucher$redemptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Voucher$redemptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoucherRedemptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  products<T extends Prisma.Voucher$productsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Voucher$productsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoucherProductPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2472,6 +2636,30 @@ export type Voucher$redemptionsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.VoucherRedemptionScalarFieldEnum | Prisma.VoucherRedemptionScalarFieldEnum[]
+}
+
+/**
+ * Voucher.products
+ */
+export type Voucher$productsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the VoucherProduct
+   */
+  select?: Prisma.VoucherProductSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the VoucherProduct
+   */
+  omit?: Prisma.VoucherProductOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VoucherProductInclude<ExtArgs> | null
+  where?: Prisma.VoucherProductWhereInput
+  orderBy?: Prisma.VoucherProductOrderByWithRelationInput | Prisma.VoucherProductOrderByWithRelationInput[]
+  cursor?: Prisma.VoucherProductWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VoucherProductScalarFieldEnum | Prisma.VoucherProductScalarFieldEnum[]
 }
 
 /**

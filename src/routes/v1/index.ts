@@ -5,8 +5,10 @@ import { GeoRouter } from "../../modules/geo/geo.router";
 import { AddressRouter } from "../../modules/address/address.router";
 import { EventRouter } from "../../modules/event/event.router";
 import { MerchandiseRouter } from "../../modules/merchandise/merchandise.router";
+import { ProductRouter } from "../../modules/product/product.router";
 import {
   DiscountRouter,
+  PromotionRouter,
   VoucherRouter,
 } from "../../modules/promotion/promotion.router";
 import { PayRouter } from "../../modules/billing/pay.router";
@@ -31,8 +33,10 @@ v1Router.use("/geo", container.resolve(GeoRouter).getRouter());
 v1Router.use("/addresses", container.resolve(AddressRouter).getRouter());
 v1Router.use("/events", container.resolve(EventRouter).getRouter());
 v1Router.use("/merchandise", container.resolve(MerchandiseRouter).getRouter());
+v1Router.use("/products", container.resolve(ProductRouter).getRouter());
 v1Router.use("/discounts", container.resolve(DiscountRouter).getRouter());
 v1Router.use("/vouchers", container.resolve(VoucherRouter).getRouter());
+v1Router.use("/promotions", container.resolve(PromotionRouter).getRouter());
 v1Router.use("/checkout", container.resolve(CheckoutRouter).getRouter());
 v1Router.use("/pay", container.resolve(PayRouter).getRouter());
 v1Router.use("/orders", container.resolve(OrderRouter).getRouter());

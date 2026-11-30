@@ -74,6 +74,17 @@
  *       200: { description: Order, content: { application/json: { schema: { $ref: '#/components/schemas/CheckoutOrder' } } } }
  *       404: { $ref: '#/components/responses/NotFound' }
  *
+ * /api/v1/checkout/voucher-preview:
+ *   post:
+ *     tags: [Checkout]
+ *     summary: previewVoucher
+ *     description: Cek kode voucher terhadap calon pesanan dari kartu beli (event / merch) sebelum register atau checkout. Harga dari varian saat ini; kuota tidak ditahan. Error sama dengan pemasangan voucher, ditambah `checkout.voucherWrongType` dan `checkout.voucherNotForProduct`.
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/VoucherPreviewBody' } } } }
+ *     responses:
+ *       200: { description: Ringkasan harga dengan voucher, content: { application/json: { schema: { $ref: '#/components/schemas/VoucherPreview' } } } }
+ *       400: { $ref: '#/components/responses/BadRequest' }
+ *       404: { $ref: '#/components/responses/NotFound' }
+ *
  * /api/v1/checkout/{publicId}/voucher:
  *   parameters:
  *     - { name: publicId, in: path, required: true, schema: { type: string, format: uuid } }

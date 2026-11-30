@@ -5,6 +5,7 @@ import { buildOrderBy } from "../pagination/order-by";
 import { PaginationService } from "../pagination/pagination.service";
 import { PrismaService } from "../prisma/prisma.service";
 import { GetMyOrdersDTO } from "./dto/get-my-orders.dto";
+import { toShippingAddressView } from "./shipping-snapshot";
 
 type MyOrderSort = Prisma.OrderOrderByWithRelationInput;
 const MY_ORDER_SORT_COLUMNS: Record<
@@ -232,21 +233,12 @@ export class MyOrderService {
     snapshot: Prisma.JsonValue | null,
     weightGram: number | null,
   ) => {
-    const raw =
-      snapshot && typeof snapshot === "object" && !Array.isArray(snapshot)
-        ? (snapshot as Record<string, unknown>)
-        : null;
-    const str = (v: unknown) =>
-      typeof v === "string" && v.trim() ? v.trim() : null;
-    const nestedName = (v: unknown) =>
-      v && typeof v === "object" && !Array.isArray(v)
-        ? str((v as Record<string, unknown>).name)
-        : str(v);
+    const address = toShippingAddressView(snapshot);
     return {
-      label: raw ? str(raw.label) : null,
-      recipientName: raw ? str(raw.recipientName) : null,
-      city: raw ? nestedName(raw.city) : null,
-      province: raw ? nestedName(raw.province) : null,
+      label: address?.label ?? null,
+      recipientName: address?.recipientName ?? null,
+      city: address?.city ?? null,
+      province: address?.province ?? null,
       weightGram,
     };
   };
@@ -345,31 +337,6 @@ export class MyOrderService {
     return this.detailView(o);
   };
 
-  private extractShippingAddress = (snapshot: Prisma.JsonValue | null) => {
-    const raw =
-      snapshot && typeof snapshot === "object" && !Array.isArray(snapshot)
-        ? (snapshot as Record<string, unknown>)
-        : null;
-    if (!raw) return null;
-    const str = (v: unknown) =>
-      typeof v === "string" && v.trim() ? v.trim() : null;
-    const nestedName = (v: unknown) =>
-      v && typeof v === "object" && !Array.isArray(v)
-        ? str((v as Record<string, unknown>).name)
-        : str(v);
-    return {
-      label: str(raw.label),
-      recipientName: str(raw.recipientName),
-      phone: str(raw.phone) ?? str(raw.recipientPhone),
-      addressLine: str(raw.street) ?? str(raw.addressLine),
-      subdistrict: nestedName(raw.subdistrict),
-      district: nestedName(raw.district),
-      city: nestedName(raw.city),
-      province: nestedName(raw.province),
-      postalCode: str(raw.postalCode),
-    };
-  };
-
   private detailView = (o: DetailRow) => {
     const firstItem = o.items[0];
     const eventDetail = firstItem?.product?.eventDetail ?? null;
@@ -384,7 +351,7 @@ export class MyOrderService {
       taxAmount: o.taxAmount,
       shippingAddress:
         o.orderType === "MERCH"
-          ? this.extractShippingAddress(o.shippingAddressSnapshot)
+          ? toShippingAddressView(o.shippingAddressSnapshot)
           : null,
       ticketDetail:
         o.orderType === "TICKET"

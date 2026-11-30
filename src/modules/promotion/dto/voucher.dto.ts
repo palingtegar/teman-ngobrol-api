@@ -1,6 +1,8 @@
 import { Transform, Type } from "class-transformer";
 import {
+  ArrayMaxSize,
   ArrayMinSize,
+  ArrayUnique,
   IsArray,
   IsBoolean,
   IsDate,
@@ -74,6 +76,16 @@ class VoucherRulesDTO {
   @OptionalNotNull()
   @IsBoolean()
   readonly isActive?: boolean;
+
+  // Batasan produk (jenis harus sama dengan target). Kosong = semua produk sejenis.
+  // Saat ubah: dikirim = mengganti seluruh daftar.
+  @OptionalNotNull()
+  @IsArray()
+  @ArrayMaxSize(100)
+  @ArrayUnique()
+  @IsInt({ each: true })
+  @Min(1, { each: true })
+  readonly productIds?: number[];
 }
 
 export class CreateVoucherDTO extends VoucherRulesDTO {

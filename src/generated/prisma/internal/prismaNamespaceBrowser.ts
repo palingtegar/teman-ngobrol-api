@@ -83,6 +83,7 @@ export const ModelName = {
   DiscountTranslation: 'DiscountTranslation',
   Voucher: 'Voucher',
   VoucherTranslation: 'VoucherTranslation',
+  VoucherProduct: 'VoucherProduct',
   UserFile: 'UserFile',
   User: 'User'
 } as const
@@ -630,6 +631,15 @@ export const VoucherTranslationScalarFieldEnum = {
 } as const
 
 export type VoucherTranslationScalarFieldEnum = (typeof VoucherTranslationScalarFieldEnum)[keyof typeof VoucherTranslationScalarFieldEnum]
+
+
+export const VoucherProductScalarFieldEnum = {
+  voucherId: 'voucherId',
+  productId: 'productId',
+  createdAt: 'createdAt'
+} as const
+
+export type VoucherProductScalarFieldEnum = (typeof VoucherProductScalarFieldEnum)[keyof typeof VoucherProductScalarFieldEnum]
 
 
 export const UserFileScalarFieldEnum = {

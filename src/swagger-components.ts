@@ -703,9 +703,8 @@ export const swaggerSchemas: Record<string, Schema> = {
     {
       id: int(),
       publicId: str({ format: "uuid" }),
-      target: enumOf(["PLAN"], {
-        description:
-          "Jenis sasaran: PLAN = harga paket (PRODUCT dan lainnya menyusul)",
+      target: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"], {
+        description: "Jenis produk sasaran; tidak bisa diubah setelah dibuat",
       }),
       name: nullable(str()),
       type: enumOf(["PERCENT", "FIXED"]),
@@ -714,16 +713,36 @@ export const swaggerSchemas: Record<string, Schema> = {
       startsAt: nullable(date()),
       endsAt: nullable(date()),
       isActive: bool(),
-      targets: arr(
-        obj({
-          priceId: int(),
-          planId: int(),
-          planCode: str(),
-          planName: str(),
-          intervalMonths: int(),
-          amount: int(),
-        }),
-      ),
+      variantCount: int({
+        description: "Jumlah varian produk yang memakai diskon ini",
+      }),
+      targets: {
+        ...arr(
+          obj(
+            {
+              id: int(),
+              title: str(),
+              slug: str(),
+              type: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"]),
+              status: enumOf(["DRAFT", "PUBLISHED", "ARCHIVED"]),
+              variants: arr(
+                obj(
+                  {
+                    id: int(),
+                    name: str(),
+                    price: int(),
+                    isActive: bool(),
+                  },
+                  ["id", "name", "price", "isActive"],
+                ),
+              ),
+            },
+            ["id", "title", "slug", "type", "status", "variants"],
+          ),
+        ),
+        description:
+          "Hanya di GET /discounts/:id: produk dan varian yang memakai diskon ini",
+      },
       state: ref("PromotionState"),
       translations: arr(obj({ locale: str(), name: str() })),
       createdById: nullable(int()),
@@ -731,26 +750,28 @@ export const swaggerSchemas: Record<string, Schema> = {
       updatedAt: date(),
       deletedAt: nullable(date()),
     },
-    ["id", "type", "value", "state"],
+    ["id", "target", "type", "value", "state", "variantCount"],
   ),
   DiscountPage: page("Discount"),
   DiscountTargetsBody: obj({
     attach: {
       ...arr(int({ minimum: 1 })),
-      description: "Id harga paket (PlanPrice.id) yang dipasangi diskon",
+      description:
+        "Id varian produk (ProductVariant.id) yang dipasangi diskon; jenis produk harus sama dengan target. Diskon lain di varian itu diganti.",
     },
     detach: {
       ...arr(int({ minimum: 1 })),
-      description: "Id harga paket yang dilepas dari diskon ini",
+      description: "Id varian yang dilepas dari diskon ini",
     },
     replace: bool({
-      description: "true: ganti diskon lain yang sudah terpasang",
+      description:
+        "true: varian lain yang memakai diskon ini dan tidak ada di attach ikut dilepas",
     }),
   }),
   DiscountCreateBody: obj(
     {
-      target: enumOf(["PLAN"], {
-        default: "PLAN",
+      target: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"], {
+        default: "TICKET",
         description: "Tidak bisa diubah setelah dibuat",
       }),
       type: enumOf(["PERCENT", "FIXED"]),
@@ -787,8 +808,9 @@ export const swaggerSchemas: Record<string, Schema> = {
       id: int(),
       publicId: str({ format: "uuid" }),
       code: str({ description: "Huruf besar; tidak bisa diubah" }),
-      target: enumOf(["PLAN"], {
-        description: "Jenis sasaran; PLAN = semua plan berbayar",
+      target: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"], {
+        description:
+          "Jenis produk; voucher hanya berlaku untuk pesanan jenis ini",
       }),
       name: nullable(str()),
       description: nullable(str()),
@@ -809,8 +831,25 @@ export const swaggerSchemas: Record<string, Schema> = {
       usedCount: int({ description: "Pemakaian yang ditahan + final" }),
       perUserLimit: int({ description: "Batas pakai per akun pembeli" }),
       stackWithDiscount: bool({
-        description: "false: tidak berlaku bila harga plan memakai Discount",
+        description:
+          "false: tidak berlaku bila salah satu item pesanan memakai Discount",
       }),
+      products: {
+        ...arr(
+          obj(
+            {
+              id: int(),
+              title: str(),
+              slug: str(),
+              type: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"]),
+              status: enumOf(["DRAFT", "PUBLISHED", "ARCHIVED"]),
+            },
+            ["id", "title", "slug", "type", "status"],
+          ),
+        ),
+        description:
+          "Batasan produk; kosong = berlaku untuk semua produk sejenis target",
+      },
       startsAt: nullable(date()),
       endsAt: nullable(date()),
       isActive: bool(),
@@ -831,17 +870,245 @@ export const swaggerSchemas: Record<string, Schema> = {
     [
       "id",
       "code",
+      "target",
       "type",
       "value",
       "usedCount",
       "perUserLimit",
       "stackWithDiscount",
+      "products",
       "isActive",
       "state",
       "createdAt",
     ],
   ),
   VoucherPage: page("Voucher"),
+  PromotionOverview: (() => {
+    const states = obj(
+      { INACTIVE: int(), SCHEDULED: int(), RUNNING: int(), ENDED: int() },
+      ["INACTIVE", "SCHEDULED", "RUNNING", "ENDED"],
+    );
+    const TYPES = ["TICKET", "DIGITAL_PRODUCT", "MERCH"];
+    const targets = obj(
+      Object.fromEntries(TYPES.map((t) => [t, int()])),
+      TYPES,
+    );
+    const money = obj({ count: int(), amount: int() }, ["count", "amount"]);
+    const target = enumOf(TYPES);
+    return obj(
+      {
+        discounts: obj(
+          {
+            total: int(),
+            byState: states,
+            byTarget: targets,
+            variantsDiscounted: int({
+              description: "Varian yang memasang diskon (apa pun statusnya)",
+            }),
+            variantsRunning: int({
+              description: "Varian dengan diskon yang sedang berjalan",
+            }),
+          },
+          [
+            "total",
+            "byState",
+            "byTarget",
+            "variantsDiscounted",
+            "variantsRunning",
+          ],
+        ),
+        vouchers: obj(
+          {
+            total: int(),
+            byState: states,
+            byTarget: targets,
+            scoped: int({ description: "Voucher dengan batasan produk" }),
+            unscoped: int(),
+          },
+          ["total", "byState", "byTarget", "scoped", "unscoped"],
+        ),
+        redemptions: obj(
+          { reserved: money, consumed: money, released: money },
+          ["reserved", "consumed", "released"],
+        ),
+        impact: obj(
+          {
+            discountAmount: int({
+              description: "Total potongan Discount di Order PAID",
+            }),
+            voucherAmount: int({
+              description: "Total potongan voucher di Order PAID",
+            }),
+            byType: obj(
+              Object.fromEntries(
+                TYPES.map((t) => [
+                  t,
+                  obj(
+                    {
+                      paidOrders: int(),
+                      discountAmount: int(),
+                      voucherAmount: int(),
+                    },
+                    ["paidOrders", "discountAmount", "voucherAmount"],
+                  ),
+                ]),
+              ),
+              TYPES,
+            ),
+          },
+          ["discountAmount", "voucherAmount", "byType"],
+        ),
+        endingSoon: obj(
+          {
+            days: int(),
+            discounts: arr(
+              obj(
+                {
+                  id: int(),
+                  name: nullable(str()),
+                  target,
+                  type: enumOf(["PERCENT", "FIXED"]),
+                  value: int(),
+                  endsAt: date(),
+                  variantCount: int(),
+                },
+                [
+                  "id",
+                  "name",
+                  "target",
+                  "type",
+                  "value",
+                  "endsAt",
+                  "variantCount",
+                ],
+              ),
+            ),
+            vouchers: arr(
+              obj(
+                {
+                  id: int(),
+                  code: str(),
+                  name: nullable(str()),
+                  target,
+                  endsAt: date(),
+                  usedCount: int(),
+                  usageLimit: nullable(int()),
+                },
+                [
+                  "id",
+                  "code",
+                  "name",
+                  "target",
+                  "endsAt",
+                  "usedCount",
+                  "usageLimit",
+                ],
+              ),
+            ),
+          },
+          ["days", "discounts", "vouchers"],
+        ),
+        nearlyExhausted: arr(
+          obj(
+            {
+              id: int(),
+              code: str(),
+              name: nullable(str()),
+              target,
+              usedCount: int(),
+              usageLimit: int(),
+              state: ref("PromotionState"),
+            },
+            [
+              "id",
+              "code",
+              "name",
+              "target",
+              "usedCount",
+              "usageLimit",
+              "state",
+            ],
+          ),
+        ),
+        topVouchers: arr(
+          obj(
+            {
+              id: int(),
+              code: str(),
+              name: nullable(str()),
+              target,
+              consumed: int(),
+              discountAmount: int(),
+            },
+            ["id", "code", "name", "target", "consumed", "discountAmount"],
+          ),
+        ),
+      },
+      [
+        "discounts",
+        "vouchers",
+        "redemptions",
+        "impact",
+        "endingSoon",
+        "nearlyExhausted",
+        "topVouchers",
+      ],
+    );
+  })(),
+  ProductOption: obj(
+    {
+      id: int(),
+      slug: str(),
+      title: str(),
+      type: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"]),
+      status: enumOf(["DRAFT", "PUBLISHED", "ARCHIVED"]),
+      variants: arr(
+        obj(
+          {
+            id: int(),
+            name: str(),
+            price: int(),
+            isActive: bool(),
+            discount: nullable(
+              obj({ id: int(), name: nullable(str()) }, ["id", "name"]),
+            ),
+          },
+          ["id", "name", "price", "isActive", "discount"],
+        ),
+      ),
+    },
+    ["id", "slug", "title", "type", "status", "variants"],
+  ),
+  ProductOptionPage: page("ProductOption"),
+  VoucherPreviewBody: obj(
+    {
+      voucherCode: str({ pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$" }),
+      items: {
+        ...arr(
+          obj(
+            {
+              variantId: int({ minimum: 1 }),
+              quantity: int({ minimum: 1, maximum: 20 }),
+            },
+            ["variantId", "quantity"],
+          ),
+        ),
+        minItems: 1,
+        maxItems: 20,
+      },
+    },
+    ["voucherCode", "items"],
+  ),
+  VoucherPreview: obj(
+    {
+      voucher: obj({ code: str(), name: nullable(str()) }, ["code", "name"]),
+      subtotal: int(),
+      discountAmount: int(),
+      voucherAmount: int(),
+      total: int({ description: "Belum termasuk ongkir" }),
+    },
+    ["voucher", "subtotal", "discountAmount", "voucherAmount", "total"],
+  ),
   VoucherRedemption: obj(
     {
       id: int(),
@@ -869,9 +1136,9 @@ export const swaggerSchemas: Record<string, Schema> = {
           subtotal: int(),
           discountAmount: int(),
           total: int(),
-          intervalMonths: int(),
           paidAt: nullable(date()),
-          plan: nullable(obj({ code: str(), name: str() }, ["code", "name"])),
+          itemType: nullable(enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"])),
+          itemName: nullable(str()),
         },
         ["publicId", "orderNo", "status", "total"],
       ),
@@ -885,8 +1152,8 @@ export const swaggerSchemas: Record<string, Schema> = {
         pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$",
         description: "Disimpan huruf besar; unik",
       }),
-      target: enumOf(["PLAN"], {
-        default: "PLAN",
+      target: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"], {
+        default: "TICKET",
         description: "Tidak bisa diubah setelah dibuat",
       }),
       type: enumOf(["PERCENT", "FIXED"]),
@@ -899,6 +1166,11 @@ export const swaggerSchemas: Record<string, Schema> = {
       startsAt: nullable(date()),
       endsAt: nullable(date()),
       isActive: bool(),
+      productIds: {
+        ...arr(int({ minimum: 1 })),
+        description:
+          "Batasan produk (jenis sama dengan target); kosong = semua produk sejenis",
+      },
       translations: {
         ...arr(
           obj(
@@ -931,6 +1203,11 @@ export const swaggerSchemas: Record<string, Schema> = {
       startsAt: nullable(date()),
       endsAt: nullable(date()),
       isActive: bool(),
+      productIds: {
+        ...arr(int({ minimum: 1 })),
+        description:
+          "Dikirim = mengganti seluruh batasan produk; [] = tanpa batasan",
+      },
       translations: {
         ...arr(
           obj(
@@ -1004,21 +1281,12 @@ export const swaggerSchemas: Record<string, Schema> = {
       id: int(),
       publicId: str({ format: "uuid" }),
       orderNo: str({ description: "ORD-TAHUN-urut 6 digit" }),
-      orderType: enumOf(["SUBSCRIPTION", "PRODUCT", "TICKET"]),
-      billingReason: nullable(
-        enumOf(["INITIAL", "RENEWAL", "UPGRADE_PRORATA"]),
-      ),
+      orderType: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"]),
       status: enumOf(["PENDING", "PAID", "EXPIRED", "CANCELED"]),
-      claimCode: nullable(
-        str({
-          description:
-            "Kode klaim XXXX-XXXX-XXXX untuk membuat merchant dari Order ini; ada setelah Order INITIAL lunas. Hanya di dashboard (ADMIN, SUPERADMIN).",
-        }),
-      ),
       beneficiaryEmail: nullable(
         str({
           description:
-            "Calon pemilik untuk Order buatan admin; kosong untuk Order checkout biasa",
+            "Penerima untuk Order buatan admin; kosong untuk Order checkout biasa",
         }),
       ),
       source: enumOf(["MANAGED", "SELF"]),
@@ -1040,17 +1308,32 @@ export const swaggerSchemas: Record<string, Schema> = {
       item: nullable(
         obj(
           {
-            type: enumOf(["SUBSCRIPTION", "PRODUCT", "TICKET"]),
-            code: nullable(
-              str({ description: "Kode plan; kosong untuk barang dan tiket" }),
-            ),
-            name: str({ description: "Nama plan, barang, atau tiket" }),
+            type: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"]),
+            name: str({ description: "Nama produk — varian (snapshot)" }),
+            variantName: nullable(str()),
             quantity: int(),
-            intervalMonths: nullable(
-              int({ description: "Periode dalam bulan; hanya SUBSCRIPTION" }),
-            ),
           },
-          ["type", "code", "name", "quantity", "intervalMonths"],
+          ["type", "name", "variantName", "quantity"],
+        ),
+      ),
+      ticket: nullable(
+        obj(
+          {
+            ticketCode: nullable(str({ description: "Kode tiket pertama" })),
+            startAt: nullable(date()),
+            timezone: str(),
+          },
+          ["ticketCode", "startAt", "timezone"],
+        ),
+      ),
+      shipping: nullable(
+        obj(
+          {
+            recipientName: nullable(str()),
+            city: nullable(str()),
+            province: nullable(str()),
+          },
+          ["recipientName", "city", "province"],
         ),
       ),
       total: int(),
@@ -1075,9 +1358,6 @@ export const swaggerSchemas: Record<string, Schema> = {
           "status",
         ]),
       ),
-      merchant: nullable(
-        obj({ id: int(), slug: str(), name: str() }, ["id", "slug", "name"]),
-      ),
       createdAt: date(),
       dueAt: date(),
       paidAt: nullable(date()),
@@ -1087,22 +1367,45 @@ export const swaggerSchemas: Record<string, Schema> = {
       "publicId",
       "orderNo",
       "orderType",
-      "billingReason",
       "status",
-      "claimCode",
       "beneficiaryEmail",
       "source",
       "buyer",
       "item",
+      "ticket",
+      "shipping",
       "total",
       "currency",
       "lastPayment",
       "invoice",
-      "merchant",
       "createdAt",
       "dueAt",
       "paidAt",
     ],
+  ),
+  OrderStats: obj(
+    {
+      total: int(),
+      byStatus: obj(
+        { PENDING: int(), PAID: int(), EXPIRED: int(), CANCELED: int() },
+        ["PENDING", "PAID", "EXPIRED", "CANCELED"],
+      ),
+      byType: obj(
+        Object.fromEntries(
+          ["TICKET", "DIGITAL_PRODUCT", "MERCH"].map((type) => [
+            type,
+            obj({ total: int(), paid: int(), revenue: int() }, [
+              "total",
+              "paid",
+              "revenue",
+            ]),
+          ]),
+        ),
+        ["TICKET", "DIGITAL_PRODUCT", "MERCH"],
+      ),
+      revenue: int({ description: "Jumlah total Order PAID (Rupiah)" }),
+    },
+    ["total", "byStatus", "byType", "revenue"],
   ),
   AdminCustomerItem: obj(
     {
@@ -1196,7 +1499,7 @@ export const swaggerSchemas: Record<string, Schema> = {
   ),
   OrderDetail: {
     description:
-      "OrderListItem ditambah rincian: subtotal, diskon, voucher, pajak, baris item, klaim, riwayat Payment, daftar Invoice, dan linimasa OrderEvent.",
+      "OrderListItem ditambah rincian: subtotal, diskon, voucher, ongkir, pajak, baris item, alamat kirim (MERCH), tiket (TICKET), riwayat Payment, daftar Invoice, dan linimasa OrderEvent.",
     allOf: [
       { $ref: "#/components/schemas/OrderListItem" },
       obj(
@@ -1215,46 +1518,94 @@ export const swaggerSchemas: Record<string, Schema> = {
               ["code", "status", "amount"],
             ),
           ),
+          shippingAmount: int(),
+          shippingAddress: nullable(
+            obj(
+              {
+                label: nullable(str()),
+                recipientName: nullable(str()),
+                phone: nullable(str()),
+                addressLine: nullable(str()),
+                subdistrict: nullable(str()),
+                district: nullable(str()),
+                city: nullable(str()),
+                province: nullable(str()),
+                postalCode: nullable(str()),
+              },
+              [
+                "label",
+                "recipientName",
+                "phone",
+                "addressLine",
+                "subdistrict",
+                "district",
+                "city",
+                "province",
+                "postalCode",
+              ],
+            ),
+          ),
+          ticket: nullable(
+            obj(
+              {
+                productId: nullable(int()),
+                productSlug: nullable(str()),
+                productTitle: nullable(str()),
+                startAt: nullable(date()),
+                endAt: nullable(date()),
+                timezone: str(),
+                format: nullable(enumOf(["ONLINE", "OFFLINE", "HYBRID"])),
+                entitlements: arr(
+                  obj(
+                    {
+                      publicId: str({ format: "uuid" }),
+                      ticketCode: nullable(str()),
+                      status: enumOf(["ACTIVE", "USED", "REVOKED"]),
+                      checkedInAt: nullable(date()),
+                      variantName: nullable(str()),
+                    },
+                    [
+                      "publicId",
+                      "ticketCode",
+                      "status",
+                      "checkedInAt",
+                      "variantName",
+                    ],
+                  ),
+                ),
+              },
+              [
+                "productId",
+                "productSlug",
+                "productTitle",
+                "startAt",
+                "endAt",
+                "timezone",
+                "format",
+                "entitlements",
+              ],
+            ),
+          ),
           items: arr(
             obj(
               {
                 id: int(),
-                itemType: enumOf(["SUBSCRIPTION", "PRODUCT", "TICKET"]),
+                itemType: enumOf(["TICKET", "DIGITAL_PRODUCT", "MERCH"]),
                 name: str(),
-                planCode: nullable(str()),
-                intervalMonths: int(),
                 quantity: int(),
                 unitPrice: int(),
                 discountAmount: int(),
                 lineTotal: int(),
-                subscriptionId: nullable(int()),
-                periodStart: nullable(date()),
-                periodEnd: nullable(date()),
               },
               [
                 "id",
                 "itemType",
                 "name",
-                "planCode",
-                "intervalMonths",
                 "quantity",
                 "unitPrice",
                 "discountAmount",
                 "lineTotal",
-                "subscriptionId",
-                "periodStart",
-                "periodEnd",
               ],
-            ),
-          ),
-          claim: nullable(
-            obj(
-              {
-                subscriptionId: int(),
-                periodStart: nullable(date()),
-                periodEnd: nullable(date()),
-              },
-              ["subscriptionId", "periodStart", "periodEnd"],
             ),
           ),
           payments: arr(
@@ -1331,8 +1682,10 @@ export const swaggerSchemas: Record<string, Schema> = {
           "voucherAmount",
           "taxAmount",
           "voucher",
+          "shippingAmount",
+          "shippingAddress",
+          "ticket",
           "items",
-          "claim",
           "payments",
           "invoices",
           "events",

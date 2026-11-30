@@ -58,6 +58,7 @@ model Product {
   createdBy    User?             @relation("ProductCreator", fields: [createdById], references: [id], onDelete: SetNull)
   categories   ProductCategory[]
   variants     ProductVariant[]
+  vouchers     VoucherProduct[]
   eventDetail  EventDetail?
   assets       ProductAsset[]
   orderItems   OrderItem[]

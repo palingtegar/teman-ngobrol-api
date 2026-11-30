@@ -18,7 +18,7 @@ import { EventController } from "./event.controller";
  * Katalog Event & pendaftaran tiket, dipasang di `/events`.
  * - Publik: daftar, kategori, & detail event `PUBLISHED` (tanpa `meetingUrl`).
  * - Login: daftar E-Ticket milik sendiri (`/mine/tickets`) & daftar event (`/:slug/register`).
- * - Admin/Superadmin: kelola semua event (`/admin`, POST/PATCH/DELETE).
+ * - Admin/Superadmin: kelola semua event (`/admin`, `/admin/stats`, `/admin/:id`, POST/PATCH/DELETE).
  */
 @autoInjectable()
 export class EventRouter {
@@ -66,6 +66,19 @@ export class EventRouter {
       staff,
       validateQuery(GetAdminEventsDTO),
       this.eventController.getAdminEvents,
+    );
+    this.router.get(
+      "/admin/stats",
+      auth,
+      staff,
+      this.eventController.getAdminEventStats,
+    );
+    this.router.get(
+      "/admin/:id",
+      auth,
+      staff,
+      validateIdParam(),
+      this.eventController.getAdminEvent,
     );
     this.router.post(
       "/",

@@ -68,6 +68,11 @@ export class GetVouchersDTO extends PageQueryAllParams {
   @decorate(...id())
   readonly createdById?: number;
 
+  // Voucher yang berlaku untuk produk ini: jenis sama dan tanpa batasan produk
+  // atau produk ini termasuk batasannya.
+  @decorate(...id())
+  readonly productId?: number;
+
   @IsOptional()
   @IsIn(DELETED_FILTERS)
   readonly deleted: (typeof DELETED_FILTERS)[number] = "exclude";

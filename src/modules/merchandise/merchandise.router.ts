@@ -20,7 +20,7 @@ import { MerchandiseController } from "./merchandise.controller";
  * Katalog Merchandise & checkout, dipasang di `/merchandise`.
  * - Publik: daftar, stats, featured, kategori, & detail produk `PUBLISHED`.
  * - Login: checkout keranjang (`/checkout`).
- * - Admin/Superadmin: kelola semua merchandise (`/admin`, POST/PATCH/DELETE).
+ * - Admin/Superadmin: kelola semua merchandise (`/admin`, `/admin/stats`, `/admin/:id`, POST/PATCH/DELETE).
  */
 @autoInjectable()
 export class MerchandiseRouter {
@@ -68,6 +68,19 @@ export class MerchandiseRouter {
       staff,
       validateQuery(GetAdminMerchandiseDTO),
       this.merchandiseController.getAdminMerchandise,
+    );
+    this.router.get(
+      "/admin/stats",
+      auth,
+      staff,
+      this.merchandiseController.getAdminMerchandiseStats,
+    );
+    this.router.get(
+      "/admin/:id",
+      auth,
+      staff,
+      validateIdParam(),
+      this.merchandiseController.getAdminMerchandiseItem,
     );
     this.router.post(
       "/",

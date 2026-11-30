@@ -16,12 +16,16 @@ import { GetDiscountsDTO } from "./dto/get-discounts.dto";
 import { GetVoucherRedemptionsDTO } from "./dto/get-voucher-redemptions.dto";
 import { GetVouchersDTO } from "./dto/get-vouchers.dto";
 import { CreateVoucherDTO, UpdateVoucherDTO } from "./dto/voucher.dto";
-import { DiscountController, VoucherController } from "./promotion.controller";
+import {
+  DiscountController,
+  PromotionController,
+  VoucherController,
+} from "./promotion.controller";
 
 /**
  * Pengelolaan promosi, dipasang di `/discounts` dan `/vouchers`. Semua rute khusus
- * ADMIN dan SUPERADMIN; memasang diskon ke harga paket (`/discounts/:id/targets`)
- * hanya SUPERADMIN karena mengubah harga yang tayang.
+ * ADMIN dan SUPERADMIN, termasuk memasang diskon ke varian produk
+ * (`/discounts/:id/targets`, sama haknya dengan mengubah varian lewat Event/Merch).
  */
 @autoInjectable()
 export class DiscountRouter {
@@ -37,7 +41,6 @@ export class DiscountRouter {
   private initializeRoutes = (): void => {
     const auth = this.jwtMiddleware.verifyToken(env().JWT_SECRET);
     const staff = requireRole(Role.ADMIN, Role.SUPERADMIN);
-    const superadmin = requireRole(Role.SUPERADMIN);
     this.router.use(auth, staff);
 
     this.router.get(
@@ -63,7 +66,6 @@ export class DiscountRouter {
     );
     this.router.patch(
       "/:id/targets",
-      superadmin,
       validateIdParam(),
       validateBody(DiscountTargetsDTO),
       this.discountController.updateDiscountTargets,
@@ -130,6 +132,31 @@ export class VoucherRouter {
       validateIdParam(),
       this.voucherController.deleteVoucher,
     );
+  };
+
+  getRouter(): Router {
+    return this.router;
+  }
+}
+
+/** Ringkasan modul Promosi untuk dashboard, dipasang di `/promotions` (ADMIN, SUPERADMIN). */
+@autoInjectable()
+export class PromotionRouter {
+  private readonly router: Router = Router();
+
+  constructor(
+    private readonly promotionController: PromotionController,
+    private readonly jwtMiddleware: JwtMiddleware,
+  ) {
+    this.initializeRoutes();
+  }
+
+  private initializeRoutes = (): void => {
+    const auth = this.jwtMiddleware.verifyToken(env().JWT_SECRET);
+    const staff = requireRole(Role.ADMIN, Role.SUPERADMIN);
+    this.router.use(auth, staff);
+
+    this.router.get("/overview", this.promotionController.getOverview);
   };
 
   getRouter(): Router {

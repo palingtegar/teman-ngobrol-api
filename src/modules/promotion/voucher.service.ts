@@ -1,5 +1,5 @@
 import { injectable } from "tsyringe";
-import { Prisma } from "../../generated/prisma/client";
+import { Prisma, VoucherTarget } from "../../generated/prisma/client";
 import { ApiError } from "../../utils/api-error";
 import { assertLocales, pickTranslation } from "../../utils/translations";
 import { buildOrderBy } from "../pagination/order-by";
@@ -13,13 +13,18 @@ import { promotionState, statesWhere } from "./promotion-state";
 
 const voucherInclude = {
   translations: true,
+  products: {
+    orderBy: { createdAt: "asc" },
+    select: {
+      product: {
+        select: { id: true, title: true, slug: true, type: true, status: true },
+      },
+    },
+  },
 } satisfies Prisma.VoucherInclude;
 type VoucherRow = Prisma.VoucherGetPayload<{ include: typeof voucherInclude }>;
 
-export const toVoucherView = (
-  voucher: VoucherRow,
-  now: Date = new Date(),
-) => {
+export const toVoucherView = (voucher: VoucherRow, now: Date = new Date()) => {
   const translation = pickTranslation(voucher.translations);
   return {
     id: voucher.id,
@@ -37,6 +42,8 @@ export const toVoucherView = (
     usedCount: voucher.usedCount,
     perUserLimit: voucher.perUserLimit,
     stackWithDiscount: voucher.stackWithDiscount,
+    // Kosong = berlaku untuk semua produk sejenis `target`.
+    products: voucher.products.map((row) => row.product),
     startsAt: voucher.startsAt,
     endsAt: voucher.endsAt,
     isActive: voucher.isActive,
@@ -151,9 +158,19 @@ export class VoucherService {
       createdById,
       createdFrom,
       createdTo,
+      productId,
     } = dto;
     const search = dto.search?.trim();
     const now = new Date();
+
+    const product = productId
+      ? await this.prisma.product.findUnique({
+          where: { id: productId },
+          select: { id: true, type: true },
+        })
+      : null;
+    if (productId && !product)
+      throw new ApiError("promotion.productNotFound", 404);
 
     const where: Prisma.VoucherWhereInput = {
       ...(deleted === "exclude" && { deletedAt: null }),
@@ -178,7 +195,20 @@ export class VoucherService {
           },
         ],
       }),
-      ...(state?.length && { AND: [statesWhere(state, now)] }),
+      ...(product && { target: product.type }),
+      AND: [
+        ...(product
+          ? [
+              {
+                OR: [
+                  { products: { none: {} } },
+                  { products: { some: { productId: product.id } } },
+                ],
+              },
+            ]
+          : []),
+        ...(state?.length ? [statesWhere(state, now)] : []),
+      ],
     };
 
     const orderBy = buildOrderBy(
@@ -309,6 +339,11 @@ export class VoucherService {
         select: { id: true },
       });
       if (codeTaken) throw new ApiError("promotion.voucherCodeTaken", 409);
+      await this.assertScopeProducts(
+        tx,
+        body.target ?? "TICKET",
+        body.productIds,
+      );
 
       const created = await tx.voucher.create({
         data: {
@@ -333,6 +368,11 @@ export class VoucherService {
               terms: translation.terms ?? null,
             })),
           },
+          ...(body.productIds?.length && {
+            products: {
+              create: body.productIds.map((productId) => ({ productId })),
+            },
+          }),
         },
         include: voucherInclude,
       });
@@ -388,6 +428,16 @@ export class VoucherService {
           ...(body.isActive !== undefined && { isActive: body.isActive }),
         },
       });
+      if (body.productIds) {
+        await this.assertScopeProducts(tx, current.target, body.productIds);
+        await tx.voucherProduct.deleteMany({ where: { voucherId: id } });
+        await tx.voucherProduct.createMany({
+          data: body.productIds.map((productId) => ({
+            voucherId: id,
+            productId,
+          })),
+        });
+      }
       if (body.translations) {
         await tx.voucherTranslation.deleteMany({ where: { voucherId: id } });
         await tx.voucherTranslation.createMany({
@@ -407,6 +457,23 @@ export class VoucherService {
         }),
       );
     });
+  };
+
+  /** Produk batasan voucher harus ada, belum dihapus, dan sejenis dengan target. */
+  private assertScopeProducts = async (
+    tx: Prisma.TransactionClient,
+    target: VoucherTarget,
+    productIds?: number[],
+  ) => {
+    if (!productIds?.length) return;
+    const products = await tx.product.findMany({
+      where: { id: { in: productIds }, deletedAt: null },
+      select: { type: true },
+    });
+    if (products.length !== productIds.length)
+      throw new ApiError("promotion.productNotFound", 404);
+    if (products.some((product) => product.type !== target))
+      throw new ApiError("promotion.targetMismatch", 400);
   };
 
   /** Hapus lunak; kode tetap tercadangkan supaya tidak dipakai ulang. */

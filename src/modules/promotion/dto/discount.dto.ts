@@ -105,8 +105,9 @@ export class UpdateDiscountDTO {
 }
 
 /**
- * Pasang atau lepas diskon pada harga paket (`PlanPrice.id`). Harga yang sudah memakai
- * diskon lain ditolak (409) kecuali `replace` bernilai true.
+ * Pasang atau lepas diskon pada varian produk (`ProductVariant.id`). Varian harus
+ * berjenis sama dengan `Discount.target`; varian yang memakai diskon lain diganti.
+ * `replace` true: varian lain yang memakai diskon ini dan tidak ada di `attach` dilepas.
  */
 export class DiscountTargetsDTO {
   @OptionalNotNull()

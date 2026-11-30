@@ -7,6 +7,7 @@ import { validateBody } from "../../middleware/validation.middleware";
 import { CheckoutController } from "./checkout.controller";
 import { VoucherCodeDTO } from "./dto/checkout.dto";
 import { GetMyOrdersDTO } from "./dto/get-my-orders.dto";
+import { PreviewVoucherDTO } from "./dto/preview-voucher.dto";
 
 /**
  * Checkout & Pesanan Saya, dipasang di `/checkout`. Semua rute butuh login; tagihan hanya
@@ -33,6 +34,12 @@ export class CheckoutRouter {
       this.checkoutController.getMyOrders,
     );
     this.router.get("/mine/:publicId", this.checkoutController.getMyOrder);
+    // Statis sebelum "/:publicId".
+    this.router.post(
+      "/voucher-preview",
+      validateBody(PreviewVoucherDTO),
+      this.checkoutController.previewVoucher,
+    );
     this.router.get("/:publicId", this.checkoutController.getCheckoutOrder);
     this.router.put(
       "/:publicId/voucher",

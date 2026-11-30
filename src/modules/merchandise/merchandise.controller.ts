@@ -70,6 +70,22 @@ export class MerchandiseController {
     res.status(200).send(result);
   });
 
+  getAdminMerchandiseStats = asyncHandler(
+    async (_req: Request, res: Response) => {
+      const result = await this.merchandiseService.getAdminMerchandiseStats();
+      res.status(200).send(result);
+    },
+  );
+
+  getAdminMerchandiseItem = asyncHandler(
+    async (req: Request, res: Response) => {
+      const result = await this.merchandiseService.getAdminMerchandiseItem(
+        Number(req.params.id),
+      );
+      res.status(200).send(result);
+    },
+  );
+
   createMerchandise = asyncHandler(async (req: Request, res: Response) => {
     const { id: userId } = requireAuthUser(req);
     const result = await this.merchandiseService.createMerchandise(

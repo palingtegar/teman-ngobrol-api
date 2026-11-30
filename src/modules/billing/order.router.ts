@@ -34,6 +34,8 @@ export class OrderRouter {
       validateQuery(GetOrdersDTO),
       this.orderController.getOrders,
     );
+    // Statis sebelum "/:id".
+    this.router.get("/stats", this.orderController.getOrderStats);
     // Dua segmen, jadi tidak bentrok dengan "/:id".
     this.router.get(
       "/by-public/:publicId",

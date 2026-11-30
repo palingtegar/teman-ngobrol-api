@@ -13,9 +13,14 @@ import { CheckoutService } from "../billing/checkout.service";
 import { nextNumber } from "../billing/number-sequence";
 import { lockOrder, recordOrderEvent } from "../billing/order-events";
 import { OrderLifecycleService } from "../billing/order-lifecycle.service";
+import { applyVoucherToOrder } from "../billing/voucher-engine";
 import { buildOrderBy } from "../pagination/order-by";
 import { PaginationService } from "../pagination/pagination.service";
 import { PrismaService } from "../prisma/prisma.service";
+import {
+  assertVariantDiscounts,
+  syncProductVariants,
+} from "../product/product-variant-sync";
 import { discountAmount } from "../promotion/promotion-rules";
 import { promotionState } from "../promotion/promotion-state";
 import { CheckoutMerchandiseDTO } from "./dto/checkout-merchandise.dto";
@@ -84,6 +89,8 @@ const computeVariantPricing = (
     price: variant.price,
     discountAmount: off,
     effectivePrice,
+    // Diskon terpasang (apa pun statusnya); `discount` hanya diisi bila sedang berjalan.
+    discountId: variant.discountId,
     discount: activeDiscount
       ? {
           id: activeDiscount.id,
@@ -109,10 +116,18 @@ const computeVariantPricing = (
   };
 };
 
-export const toMerchandiseView = (row: MerchRow, now: Date = new Date()) => {
+export const toMerchandiseView = (
+  row: MerchRow,
+  now: Date = new Date(),
+  /** Admin: kirim juga varian non-aktif (untuk form edit). */
+  includeInactiveVariants = false,
+) => {
   const activeVariants = row.variants
     .filter((v) => v.isActive)
     .map((v) => computeVariantPricing(v, now));
+  const variants = includeInactiveVariants
+    ? row.variants.map((v) => computeVariantPricing(v, now))
+    : activeVariants;
 
   const minEffectivePrice =
     activeVariants.length > 0
@@ -163,7 +178,7 @@ export const toMerchandiseView = (row: MerchRow, now: Date = new Date()) => {
     stockTotal,
     stockSold,
     stockLeft,
-    variants: activeVariants,
+    variants,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };
@@ -515,7 +530,19 @@ export class MerchandiseService {
         payload: { itemCount: orderItemsData.length },
       });
 
-      if (order.total === 0) {
+      // Voucher dari kartu beli: dinilai ulang dan ditahan di transaksi yang sama.
+      const finalTotal = body.voucherCode
+        ? (
+            await applyVoucherToOrder(tx, {
+              orderId: order.id,
+              userId,
+              code: body.voucherCode,
+              now,
+            })
+          ).total
+        : order.total;
+
+      if (finalTotal === 0) {
         const lockedOrder = (await lockOrder(tx, { id: order.id }))!;
         await this.orderLifecycleService.settlePaid(
           tx,
@@ -612,6 +639,52 @@ export class MerchandiseService {
     };
   };
 
+  getAdminMerchandiseStats = async () => {
+    const where: Prisma.ProductWhereInput = {
+      type: ProductType.MERCH,
+      deletedAt: null,
+    };
+
+    const [byStatus, featured, outOfStock] = await Promise.all([
+      this.prisma.product.groupBy({
+        by: ["status"],
+        where,
+        _count: { _all: true },
+      }),
+      this.prisma.product.count({ where: { ...where, isFeatured: true } }),
+      this.prisma.productVariant.count({
+        where: {
+          deletedAt: null,
+          isActive: true,
+          stock: { not: null },
+          product: where,
+          soldCount: { gte: this.prisma.productVariant.fields.stock },
+        },
+      }),
+    ]);
+
+    const countOf = (status: ProductStatus) =>
+      byStatus.find((row) => row.status === status)?._count._all ?? 0;
+
+    return {
+      total: byStatus.reduce((sum, row) => sum + row._count._all, 0),
+      published: countOf(ProductStatus.PUBLISHED),
+      draft: countOf(ProductStatus.DRAFT),
+      archived: countOf(ProductStatus.ARCHIVED),
+      featured,
+      outOfStockVariants: outOfStock,
+    };
+  };
+
+  getAdminMerchandiseItem = async (id: number) => {
+    const item = await this.prisma.product.findFirst({
+      where: { id, type: ProductType.MERCH, deletedAt: null },
+      include: merchInclude,
+    });
+    if (!item) throw new ApiError("merchandise.notFound", 404);
+    return toMerchandiseView(item, new Date(), true);
+  };
+
   createMerchandise = async (
     actorUserId: number,
     body: CreateMerchandiseDTO,
@@ -621,6 +694,11 @@ export class MerchandiseService {
       select: { id: true },
     });
     if (slugTaken) throw new ApiError("merchandise.slugTaken", 409);
+    await assertVariantDiscounts(
+      this.prisma,
+      ProductType.MERCH,
+      body.variants,
+    );
 
     const status = body.status ?? ProductStatus.DRAFT;
 
@@ -665,15 +743,23 @@ export class MerchandiseService {
       include: merchInclude,
     });
 
-    return toMerchandiseView(created);
+    return toMerchandiseView(created, new Date(), true);
   };
 
   updateMerchandise = async (id: number, body: UpdateMerchandiseDTO) => {
     const existing = await this.prisma.product.findFirst({
       where: { id, type: ProductType.MERCH, deletedAt: null },
-      select: { id: true, publishedAt: true },
+      select: { id: true, slug: true, publishedAt: true },
     });
     if (!existing) throw new ApiError("merchandise.notFound", 404);
+
+    if (body.slug !== undefined && body.slug.trim() !== existing.slug) {
+      const slugTaken = await this.prisma.product.findUnique({
+        where: { slug: body.slug.trim() },
+        select: { id: true },
+      });
+      if (slugTaken) throw new ApiError("merchandise.slugTaken", 409);
+    }
 
     const updated = await this.prisma.$transaction(async (tx) => {
       await tx.product.update({
@@ -712,13 +798,22 @@ export class MerchandiseService {
         }
       }
 
+      if (body.variants !== undefined) {
+        await syncProductVariants(
+          tx,
+          id,
+          body.variants,
+          "merchandise.variantNotFound",
+        );
+      }
+
       return tx.product.findUniqueOrThrow({
         where: { id },
         include: merchInclude,
       });
     });
 
-    return toMerchandiseView(updated);
+    return toMerchandiseView(updated, new Date(), true);
   };
 
   deleteMerchandise = async (id: number) => {

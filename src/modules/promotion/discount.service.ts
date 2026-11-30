@@ -16,6 +16,9 @@ import { promotionState, statesWhere } from "./promotion-state";
 
 const discountInclude = {
   translations: true,
+  _count: {
+    select: { productVariants: { where: { deletedAt: null } } },
+  },
 } satisfies Prisma.DiscountInclude;
 type DiscountRow = Prisma.DiscountGetPayload<{
   include: typeof discountInclude;
@@ -40,6 +43,8 @@ export const toDiscountView = (
     locale,
     name,
   })),
+  // Jumlah varian produk (belum dihapus) yang memakai diskon ini.
+  variantCount: discount._count.productVariants,
   createdById: discount.createdById,
   createdAt: discount.createdAt,
   updatedAt: discount.updatedAt,
@@ -138,13 +143,51 @@ export class DiscountService {
     };
   };
 
+  /** Detail diskon + sasaran: produk dan varian yang memakainya. */
   getDiscount = async (id: number) => {
-    const discount = await this.prisma.discount.findUnique({
-      where: { id },
-      include: discountInclude,
-    });
+    const [discount, variants] = await Promise.all([
+      this.prisma.discount.findUnique({
+        where: { id },
+        include: discountInclude,
+      }),
+      this.prisma.productVariant.findMany({
+        where: {
+          discountId: id,
+          deletedAt: null,
+          product: { deletedAt: null },
+        },
+        orderBy: [{ productId: "asc" }, { order: "asc" }, { id: "asc" }],
+        select: {
+          id: true,
+          name: true,
+          price: true,
+          isActive: true,
+          product: {
+            select: {
+              id: true,
+              title: true,
+              slug: true,
+              type: true,
+              status: true,
+            },
+          },
+        },
+      }),
+    ]);
     if (!discount) throw new ApiError("promotion.discountNotFound", 404);
-    return toDiscountView(discount);
+
+    const targets = new Map<
+      number,
+      (typeof variants)[number]["product"] & {
+        variants: Omit<(typeof variants)[number], "product">[];
+      }
+    >();
+    for (const { product, ...variant } of variants) {
+      const row = targets.get(product.id) ?? { ...product, variants: [] };
+      row.variants.push(variant);
+      targets.set(product.id, row);
+    }
+    return { ...toDiscountView(discount), targets: [...targets.values()] };
   };
 
   createDiscount = async (body: CreateDiscountDTO, actorId: number) => {
@@ -229,23 +272,67 @@ export class DiscountService {
   };
 
   /**
-   * Placeholder target attachment — akan disambungkan ke Event / Product saat modulnya dibuat.
+   * Pasang/lepas diskon pada varian produk. Jenis produk harus sama dengan
+   * sasaran diskon; varian yang sebelumnya memakai diskon lain langsung diganti.
    */
-  updateDiscountTargets = async (id: number, _body: DiscountTargetsDTO) => {
-    const discount = await this.prisma.discount.findFirst({
-      where: { id, deletedAt: null },
+  updateDiscountTargets = async (id: number, body: DiscountTargetsDTO) => {
+    const attach = body.attach ?? [];
+    const detach = body.detach ?? [];
+
+    await this.prisma.$transaction(async (tx) => {
+      const discount = await tx.discount.findFirst({
+        where: { id, deletedAt: null },
+        select: { id: true, target: true },
+      });
+      if (!discount) throw new ApiError("promotion.discountNotFound", 404);
+
+      if (attach.length > 0) {
+        const variants = await tx.productVariant.findMany({
+          where: { id: { in: attach }, deletedAt: null },
+          select: { id: true, product: { select: { type: true } } },
+        });
+        if (variants.length !== attach.length)
+          throw new ApiError("promotion.variantNotFound", 404);
+        if (variants.some((v) => v.product.type !== discount.target))
+          throw new ApiError("promotion.targetMismatch", 400);
+      }
+
+      if (body.replace) {
+        await tx.productVariant.updateMany({
+          where: { discountId: id, id: { notIn: attach } },
+          data: { discountId: null },
+        });
+      }
+      if (detach.length > 0) {
+        await tx.productVariant.updateMany({
+          where: { discountId: id, id: { in: detach } },
+          data: { discountId: null },
+        });
+      }
+      if (attach.length > 0) {
+        await tx.productVariant.updateMany({
+          where: { id: { in: attach } },
+          data: { discountId: id },
+        });
+      }
     });
-    if (!discount) throw new ApiError("promotion.discountNotFound", 404);
+
     return this.getDiscount(id);
   };
 
-  /** Hapus lunak. */
+  /** Hapus lunak; varian yang memakainya dilepas supaya harga kembali normal. */
   deleteDiscount = async (id: number) => {
-    const { count } = await this.prisma.discount.updateMany({
-      where: { id, deletedAt: null },
-      data: { deletedAt: new Date(), isActive: false },
+    await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.discount.updateMany({
+        where: { id, deletedAt: null },
+        data: { deletedAt: new Date(), isActive: false },
+      });
+      if (count === 0) throw new ApiError("promotion.discountNotFound", 404);
+      await tx.productVariant.updateMany({
+        where: { discountId: id },
+        data: { discountId: null },
+      });
     });
-    if (count === 0) throw new ApiError("promotion.discountNotFound", 404);
     return { id };
   };
 }

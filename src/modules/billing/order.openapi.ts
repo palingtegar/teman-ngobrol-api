@@ -11,11 +11,8 @@
  *     parameters:
  *       - { name: search, in: query, schema: { type: string } }
  *       - { name: status, in: query, description: "Daftar dipisah koma: PENDING, PAID, EXPIRED, CANCELED", schema: { type: string } }
- *       - { name: orderType, in: query, description: "Daftar dipisah koma: SUBSCRIPTION, PRODUCT, TICKET", schema: { type: string } }
- *       - { name: billingReason, in: query, schema: { type: string } }
- *       - { name: planId, in: query, schema: { type: integer } }
- *       - { name: source, in: query, description: "Sumber pesanan: MANAGED = dibuat admin untuk calon pemilik, SELF = mandiri (checkout sendiri atau perpanjangan sistem)", schema: { type: string, enum: [MANAGED, SELF] } }
- *       - { name: claimed, in: query, description: "Hanya Order lunas (PAID): true = sudah diklaim merchant; false = belum diklaim", schema: { type: boolean } }
+ *       - { name: orderType, in: query, description: "Daftar dipisah koma: TICKET, DIGITAL_PRODUCT, MERCH", schema: { type: string } }
+ *       - { name: source, in: query, description: "Sumber pesanan: MANAGED = dibuat admin, SELF = checkout sendiri", schema: { type: string, enum: [MANAGED, SELF] } }
  *       - { name: createdFrom, in: query, schema: { type: string, format: date-time } }
  *       - { name: createdTo, in: query, schema: { type: string, format: date-time } }
  *       - { name: sortBy, in: query, schema: { type: string, enum: [createdAt, total, paidAt], default: createdAt } }
@@ -28,25 +25,15 @@
  *       401: { $ref: '#/components/responses/Unauthorized' }
  *       403: { $ref: '#/components/responses/Forbidden' }
  *
- *   post:
+ * /api/v1/orders/stats:
+ *   get:
  *     tags: [Orders (admin)]
- *     summary: createManagedOrder
- *     description: Buat Order INITIAL untuk calon pemilik (pesanan buatan admin). created_by = admin, beneficiary_email = calon pemilik; tanpa voucher; batas bayar 3 hari. Respons memuat `payUrl` (/pay/{publicId}, tanpa login) untuk dikirim ke pemilik. Plan Rp 0 langsung PAID dan kode klaimnya dibuat. Kode klaim hanya terlihat di dashboard.
- *     requestBody:
- *       required: true
- *       content: { application/json: { schema: { $ref: '#/components/schemas/ManagedOrderBody' } } }
+ *     summary: getOrderStats
+ *     description: Ringkasan Order untuk Overview dashboard - jumlah per status, per jenis (total, lunas, pendapatan), dan total pendapatan Order PAID.
  *     responses:
- *       201:
- *         description: Order dan tautan bayar
- *         content:
- *           application/json:
- *             schema:
- *               allOf:
- *                 - { $ref: '#/components/schemas/OrderDetail' }
- *                 - { type: object, required: [payUrl], properties: { payUrl: { type: string } } }
- *       400: { $ref: '#/components/responses/BadRequest' }
+ *       200: { description: Ringkasan, content: { application/json: { schema: { $ref: '#/components/schemas/OrderStats' } } } }
+ *       401: { $ref: '#/components/responses/Unauthorized' }
  *       403: { $ref: '#/components/responses/Forbidden' }
- *       404: { description: Plan atau periode tidak dijual }
  *
  * /api/v1/pay/{publicId}:
  *   parameters:
@@ -85,18 +72,6 @@
  *       200: { description: Ringkasan setelah lunas, content: { application/json: { schema: { $ref: '#/components/schemas/PublicPayOrder' } } } }
  *       404: { $ref: '#/components/responses/NotFound' }
  *
- * /api/v1/orders/claim-preview:
- *   post:
- *     tags: [Orders]
- *     summary: previewClaim - verifikasi kode klaim + email pemilik sebelum Buat merchant di dashboard (tidak memakai kode)
- *     description: "Email harus cocok dengan calon pemilik Order (Order buatan admin) atau email akun pembeli. Kode salah, belum dibayar, sudah dipakai, atau email tidak cocok -> 409 `merchant.claimCodeInvalid` yang sama. Respons = ringkasan seperti GET /checkout/claimable plus `ownerEmail`, `owner { exists, name, active }`, `freePlanUsed`, `isFreePlan`, `beneficiaryEmail`. Email yang sama juga diwajibkan saat POST /merchants/manage (409 `merchant.claimOwnerMismatch`)."
- *     requestBody: { required: true, content: { application/json: { schema: { type: object, required: [claimCode, email], properties: { claimCode: { type: string, example: "K7M2-9QXA-4RTD" }, email: { type: string, format: email } } } } } }
- *     responses:
- *       200: { description: Ringkasan Order dan status pemilik }
- *       400: { $ref: '#/components/responses/BadRequest' }
- *       403: { $ref: '#/components/responses/Forbidden' }
- *       409: { $ref: '#/components/responses/Conflict' }
- *
  * /api/v1/orders/by-public/{publicId}:
  *   parameters:
  *     - { name: publicId, in: path, required: true, schema: { type: string, format: uuid } }
@@ -114,7 +89,7 @@
  *   get:
  *     tags: [Orders (admin)]
  *     summary: getOrder
- *     description: Detail Order dengan baris item, voucher, klaim, riwayat Payment, daftar Invoice, dan linimasa.
+ *     description: Detail Order dengan baris item, voucher, tiket (TICKET), alamat kirim (MERCH), riwayat Payment, daftar Invoice, dan linimasa.
  *     responses:
  *       200: { description: Order, content: { application/json: { schema: { $ref: '#/components/schemas/OrderDetail' } } } }
  *       404: { $ref: '#/components/responses/NotFound' }

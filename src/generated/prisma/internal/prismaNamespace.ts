@@ -429,6 +429,7 @@ export const ModelName = {
   DiscountTranslation: 'DiscountTranslation',
   Voucher: 'Voucher',
   VoucherTranslation: 'VoucherTranslation',
+  VoucherProduct: 'VoucherProduct',
   UserFile: 'UserFile',
   User: 'User'
 } as const
@@ -446,7 +447,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "province" | "city" | "district" | "subdistrict" | "address" | "userAddress" | "eventAddress" | "userAuthProvider" | "otp" | "session" | "trustedDevice" | "loginAttempt" | "order" | "orderItem" | "payment" | "invoice" | "voucherRedemption" | "paymentWebhookEvent" | "orderEvent" | "numberSequence" | "product" | "category" | "productCategory" | "productVariant" | "eventDetail" | "eventSpeaker" | "productAsset" | "entitlement" | "discount" | "discountTranslation" | "voucher" | "voucherTranslation" | "userFile" | "user"
+    modelProps: "province" | "city" | "district" | "subdistrict" | "address" | "userAddress" | "eventAddress" | "userAuthProvider" | "otp" | "session" | "trustedDevice" | "loginAttempt" | "order" | "orderItem" | "payment" | "invoice" | "voucherRedemption" | "paymentWebhookEvent" | "orderEvent" | "numberSequence" | "product" | "category" | "productCategory" | "productVariant" | "eventDetail" | "eventSpeaker" | "productAsset" | "entitlement" | "discount" | "discountTranslation" | "voucher" | "voucherTranslation" | "voucherProduct" | "userFile" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2818,6 +2819,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    VoucherProduct: {
+      payload: Prisma.$VoucherProductPayload<ExtArgs>
+      fields: Prisma.VoucherProductFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VoucherProductFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VoucherProductFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>
+        }
+        findFirst: {
+          args: Prisma.VoucherProductFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VoucherProductFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>
+        }
+        findMany: {
+          args: Prisma.VoucherProductFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>[]
+        }
+        create: {
+          args: Prisma.VoucherProductCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>
+        }
+        createMany: {
+          args: Prisma.VoucherProductCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VoucherProductCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>[]
+        }
+        delete: {
+          args: Prisma.VoucherProductDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>
+        }
+        update: {
+          args: Prisma.VoucherProductUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>
+        }
+        deleteMany: {
+          args: Prisma.VoucherProductDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VoucherProductUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VoucherProductUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>[]
+        }
+        upsert: {
+          args: Prisma.VoucherProductUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VoucherProductPayload>
+        }
+        aggregate: {
+          args: Prisma.VoucherProductAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVoucherProduct>
+        }
+        groupBy: {
+          args: Prisma.VoucherProductGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoucherProductGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VoucherProductCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VoucherProductCountAggregateOutputType> | number
+        }
+      }
+    }
     UserFile: {
       payload: Prisma.$UserFilePayload<ExtArgs>
       fields: Prisma.UserFileFieldRefs
@@ -3534,6 +3609,15 @@ export const VoucherTranslationScalarFieldEnum = {
 export type VoucherTranslationScalarFieldEnum = (typeof VoucherTranslationScalarFieldEnum)[keyof typeof VoucherTranslationScalarFieldEnum]
 
 
+export const VoucherProductScalarFieldEnum = {
+  voucherId: 'voucherId',
+  productId: 'productId',
+  createdAt: 'createdAt'
+} as const
+
+export type VoucherProductScalarFieldEnum = (typeof VoucherProductScalarFieldEnum)[keyof typeof VoucherProductScalarFieldEnum]
+
+
 export const UserFileScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -4233,6 +4317,7 @@ export type GlobalOmitConfig = {
   discountTranslation?: Prisma.DiscountTranslationOmit
   voucher?: Prisma.VoucherOmit
   voucherTranslation?: Prisma.VoucherTranslationOmit
+  voucherProduct?: Prisma.VoucherProductOmit
   userFile?: Prisma.UserFileOmit
   user?: Prisma.UserOmit
 }

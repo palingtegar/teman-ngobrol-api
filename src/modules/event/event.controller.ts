@@ -72,6 +72,16 @@ export class EventController {
     res.status(200).send(result);
   });
 
+  getAdminEventStats = asyncHandler(async (_req: Request, res: Response) => {
+    const result = await this.eventService.getAdminEventStats();
+    res.status(200).send(result);
+  });
+
+  getAdminEvent = asyncHandler(async (req: Request, res: Response) => {
+    const result = await this.eventService.getAdminEvent(Number(req.params.id));
+    res.status(200).send(result);
+  });
+
   createEvent = asyncHandler(async (req: Request, res: Response) => {
     const { id: userId } = requireAuthUser(req);
     const result = await this.eventService.createEvent(
