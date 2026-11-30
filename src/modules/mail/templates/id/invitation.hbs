@@ -1,0 +1,7 @@
+{{#> layout}}
+<h2 style="margin:0 0 14px;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-0.02em;color:#162647;">Undangan ke {{merchantName}}</h2>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#162647;">Halo{{#if inviteeName}} <strong>{{inviteeName}}</strong>{{/if}},<br>{{#if inviterName}}<strong>{{inviterName}}</strong>{{else}}Pengurus merchant{{/if}} mengundangmu bergabung ke <strong>{{merchantName}}</strong> di Revisitly sebagai <strong>{{roleLabel}}</strong>{{#if outletName}} untuk outlet <strong>{{outletName}}</strong>{{else}} untuk seluruh bisnis{{/if}}.</p>
+{{#if note}}<p style="margin:0 0 22px;padding:14px 18px;border-radius:16px;background:#eef3f9;font-size:14px;line-height:1.7;color:#162647;white-space:pre-line;">{{note}}</p>{{/if}}
+<a href="{{acceptUrl}}" style="display:inline-block;background:#2c99d6;color:#ffffff;font-size:15px;font-weight:700;padding:14px 32px;border-radius:14px;border-top:2px solid #6cb9e4;border-left:2px solid #6cb9e4;border-right:3px solid #1f7fb4;border-bottom:4px solid #1f7fb4;box-shadow:-3px -3px 8px #ffffff,4px 4px 10px rgba(22,38,71,0.2);text-decoration:none;">Lihat undangan</a>
+<p style="margin:26px 0 0;font-size:13px;line-height:1.6;color:#4a5a7a;">Undangan berlaku sampai {{expiresAt}}. Kalau belum punya akun Revisitly, daftar memakai email ini lalu buka lagi tautan di atas. Kalau kamu tidak mengenal merchant ini, abaikan email ini atau tolak undangannya.</p>
+{{/layout}}

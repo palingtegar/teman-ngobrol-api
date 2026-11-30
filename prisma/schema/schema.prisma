@@ -1,0 +1,11 @@
+// Generator dan datasource. Model ada di file per modul di folder ini:
+// user.prisma, auth.prisma, upload.prisma, dan <module>.prisma untuk modul bisnis.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}

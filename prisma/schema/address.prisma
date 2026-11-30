@@ -1,0 +1,139 @@
+// Wilayah (referensi kode Kemendagri, sumber cahyadsn/wilayah, MIT) dan model
+// alamat global. Hierarki wilayah: Province -> City -> District -> Subdistrict. Kolom
+// `code` menyimpan kode asli ("31", "31.71", "31.71.01", "31.71.01.1001") sebagai
+// kunci unik, bukan nama: ada 16 pasang kelurahan bernama sama di kecamatan yang
+// sama. Data di-seed dari prisma/seed/data/wilayah.json (npm run seed:wilayah).
+
+enum CityType {
+  KABUPATEN
+  KOTA
+}
+
+model Province {
+  id     Int    @id @default(autoincrement())
+  code   String @unique @db.VarChar(2)
+  name   String @db.VarChar(100)
+  cities City[]
+
+  @@map("provinces")
+}
+
+model City {
+  id         Int        @id @default(autoincrement())
+  provinceId Int        @map("province_id")
+  code       String     @unique @db.VarChar(5)
+  // Tanpa awalan "Kabupaten"/"Kota"; jenisnya di `type`.
+  name       String     @db.VarChar(100)
+  type       CityType
+  province   Province   @relation(fields: [provinceId], references: [id])
+  districts  District[]
+
+  @@index([provinceId])
+  @@map("cities")
+}
+
+model District {
+  id           Int           @id @default(autoincrement())
+  cityId       Int           @map("city_id")
+  code         String        @unique @db.VarChar(8)
+  name         String        @db.VarChar(100)
+  city         City          @relation(fields: [cityId], references: [id])
+  subdistricts Subdistrict[]
+
+  @@index([cityId])
+  @@map("districts")
+}
+
+// Kelurahan atau desa.
+model Subdistrict {
+  id         Int       @id @default(autoincrement())
+  districtId Int       @map("district_id")
+  code       String    @unique @db.VarChar(13)
+  name       String    @db.VarChar(100)
+  district   District  @relation(fields: [districtId], references: [id])
+  addresses  Address[]
+
+  @@index([districtId])
+  @@map("subdistricts")
+}
+
+// Alamat global untuk buku alamat user (UserAddress) dan venue fisik event (EventAddress).
+// Satu Address satu pemilik: service selalu membuat Address baru, tidak memakai ulang.
+model Address {
+  id            Int      @id @default(autoincrement())
+  /// Jalan, nomor, RT/RW.
+  street        String   @db.Text
+  /// Patokan.
+  notes         String?  @db.Text
+  postalCode    String?  @map("postal_code") @db.VarChar(5)
+  subdistrictId Int      @map("subdistrict_id")
+  latitude      Decimal? @db.Decimal(9, 6)
+  longitude     Decimal? @db.Decimal(9, 6)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  subdistrict  Subdistrict   @relation(fields: [subdistrictId], references: [id])
+  userAddress  UserAddress?
+  eventAddress EventAddress?
+
+  @@index([subdistrictId])
+  @@index([latitude, longitude])
+  @@map("addresses")
+}
+
+enum AddressPurpose {
+  /// Alamat domisili / tempat tinggal di profil user.
+  DOMICILE
+  /// Alamat pengiriman (tujuan kirim paket/merch nanti).
+  SHIPPING
+}
+
+// Buku alamat user (opsional di profile management). Mendukung dua peruntukan:
+// DOMICILE (alamat domisili) dan SHIPPING (alamat pengiriman). Maksimal 5 alamat
+// aktif per user. Satu alamat utama per (user_id, purpose): indeks unik parsial
+// (user_id, purpose) WHERE is_default AND deleted_at IS NULL, ditulis di migrasi.
+model UserAddress {
+  id             Int            @id @default(autoincrement())
+  userId         Int            @map("user_id")
+  addressId      Int            @unique @map("address_id")
+  purpose        AddressPurpose @default(DOMICILE)
+  label          String         @db.VarChar(50)
+  /// Wajib untuk SHIPPING, opsional untuk DOMICILE.
+  recipientName  String?        @map("recipient_name") @db.VarChar(100)
+  recipientPhone String?        @map("recipient_phone") @db.VarChar(20)
+  isDefault      Boolean        @default(false) @map("is_default")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+  deletedAt      DateTime?      @map("deleted_at")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  address Address @relation(fields: [addressId], references: [id], onDelete: Restrict)
+
+  @@index([userId, purpose, deletedAt])
+  @@map("user_addresses")
+}
+
+// Venue fisik event (untuk OFFLINE / HYBRID), terhubung ke tabel global Address.
+// Mendukung lebih dari 1 venue sekaligus per event (mis. Venue Utama + Breakout / Day 1 & Day 2).
+// Satu Address satu pemilik (addressId @unique): service selalu membuat Address baru.
+model EventAddress {
+  id             Int      @id @default(autoincrement())
+  eventProductId Int      @map("event_product_id")
+  addressId      Int      @unique @map("address_id")
+  /// Nama gedung / venue (mis. "Auditorium Gedung A", "Co-working Space Kemang").
+  venueName      String   @map("venue_name") @db.VarChar(200)
+  /// Label opsional (mis. "Venue Utama", "Day 1", "Ruang Workshop").
+  label          String?  @db.VarChar(80)
+  /// Tautan Google Maps / Apple Maps opsional.
+  mapsUrl        String?  @map("maps_url") @db.VarChar(500)
+  isPrimary      Boolean  @default(false) @map("is_primary")
+  order          Int      @default(0)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  event   EventDetail @relation(fields: [eventProductId], references: [productId], onDelete: Cascade)
+  address Address     @relation(fields: [addressId], references: [id], onDelete: Restrict)
+
+  @@index([eventProductId, order])
+  @@map("event_addresses")
+}

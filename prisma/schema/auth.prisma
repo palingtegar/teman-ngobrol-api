@@ -1,0 +1,113 @@
+// Core auth: provider login, OTP, sesi, device tepercaya, riwayat login.
+
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+}
+
+enum OtpPurpose {
+  REGISTER // verifikasi email saat daftar
+  LOGIN // kredensial utama login
+  SET_PIN // set / ganti PIN (butuh bukti email)
+  REMOVE_PIN // hapus PIN
+  RESET_PIN // lupa PIN di tengah login
+}
+
+// Kapan PIN diminta setelah OTP login. Hanya berlaku kalau pinHash terisi.
+enum PinPolicy {
+  ALWAYS // setiap login
+  NEW_DEVICE // hanya dari device yang belum pernah dipercaya
+}
+
+model UserAuthProvider {
+  id          Int          @id @default(autoincrement())
+  userId      Int          @map("user_id")
+  provider    AuthProvider
+  providerUid String       @map("provider_uid") @db.VarChar(255)
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUid], map: "uq_auth_provider_uid")
+  @@index([userId])
+  @@map("user_auth_providers")
+}
+
+model Otp {
+  id            Int        @id @default(autoincrement())
+  userId        Int?       @map("user_id")
+  email         String?    @db.VarChar(255)
+  purpose       OtpPurpose
+  codeHash      String     @map("code_hash") @db.VarChar(64)
+  attempts      Int        @default(0)
+  maxAttempts   Int        @default(5) @map("max_attempts")
+  expiresAt     DateTime   @map("expires_at")
+  verifiedAt    DateTime?  @map("verified_at")
+  invalidatedAt DateTime?  @map("invalidated_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, verifiedAt, invalidatedAt], map: "idx_otp_lookup")
+  @@index([email, purpose, verifiedAt, invalidatedAt], map: "idx_otp_email_lookup")
+  @@map("otps")
+}
+
+model Session {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @map("user_id")
+  familyId         String   @map("family_id") @db.VarChar(36)
+  familyCreatedAt  DateTime @map("family_created_at")
+  refreshTokenHash String   @unique @map("refresh_token_hash")
+  userAgent        String?  @map("user_agent") @db.Text
+  ipAddress        String?  @map("ip_address") @db.VarChar(45)
+  isRevoked        Boolean  @default(false) @map("is_revoked")
+  revokedReason    String?  @map("revoked_reason") @db.VarChar(50)
+  expiresAt        DateTime @map("expires_at")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("sessions")
+}
+
+// Device yang sudah pernah lolos login penuh (OTP + PIN bila diminta).
+// deviceId dibuat dan disimpan di client (mis. UUID di secure storage / localStorage).
+// Dipakai untuk: kebijakan PIN NEW_DEVICE dan email "login dari perangkat baru".
+model TrustedDevice {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  deviceId    String    @map("device_id") @db.VarChar(191)
+  deviceLabel String?   @map("device_label") @db.VarChar(255)
+  userAgent   String?   @map("user_agent") @db.Text
+  ipAddress   String?   @map("ip_address") @db.VarChar(45)
+  lastUsedAt  DateTime  @default(now()) @map("last_used_at")
+  revokedAt   DateTime? @map("revoked_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deviceId], map: "uq_trusted_device")
+  @@index([userId])
+  @@map("trusted_devices")
+}
+
+model LoginAttempt {
+  id            Int      @id @default(autoincrement())
+  userId        Int?     @map("user_id")
+  email         String   @db.VarChar(255)
+  status        String   @db.VarChar(10)
+  failureReason String?  @map("failure_reason") @db.VarChar(100)
+  ipAddress     String?  @map("ip_address") @db.VarChar(45)
+  userAgent     String?  @map("user_agent") @db.Text
+  attemptedAt   DateTime @default(now()) @map("attempted_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([email, attemptedAt])
+  @@index([ipAddress, attemptedAt])
+  @@map("login_attempts")
+}

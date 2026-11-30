@@ -1,0 +1,430 @@
+// // ─── Article ─────────────────────────────────────────────────────────────────
+
+// // Type menentukan tabel pendamping dan rumah URL. Tidak bisa diubah setelah
+// // dibuat.
+// // ARTICLE    : pengetahuan, rumah /articles/:slug. Boleh punya kategori.
+// // DOCS       : halaman dokumentasi, posisinya di DocsPage.
+// // UPDATE     : catatan rilis, data rilisnya di ArticleRelease.
+// // GLOSSARY   : istilah, datanya di GlossaryTerm. Boleh punya kategori.
+// // MANUSCRIPT : naskah penjelasan (pengganti Manuscript lama), datanya di Manuscript.
+// //              Boleh punya kategori.
+// enum ArticleType {
+//   ARTICLE
+//   DOCS
+//   UPDATE
+//   GLOSSARY
+//   MANUSCRIPT
+// }
+
+// enum ArticleStatus {
+//   DRAFT
+//   NEED_REVIEW
+//   SCHEDULED
+//   PUBLISHED
+//   ARCHIVED
+// }
+
+// enum SchemaOrgAuthorType {
+//   PERSON
+//   ORGANIZATION
+// }
+
+// // Klasifikasi subjek. Satu kategori melayani satu jenis artikel (`type`):
+// // ARTICLE, GLOSSARY, atau MANUSCRIPT. Type DOCS dan UPDATE wajib categoryId
+// // null; posisinya diatur DocsPage dan ArticleRelease. Induk dan anak harus
+// // bertipe sama, dan `Article.type` harus sama dengan `type` kategorinya
+// // (ditegakkan di service). Kategori MANUSCRIPT dikelola dari modul manuscript.
+// // Hapus lunak lewat `deletedAt`; hanya kategori tanpa anak aktif dan tanpa
+// // artikel aktif yang boleh dihapus. Slug kategori yang dihapus tetap terpakai.
+// model ArticleCategory {
+//   id          Int     @id @default(autoincrement())
+//   slug        String  @unique @db.VarChar(100)
+//   name        String  @db.VarChar(100)
+//   description String? @db.Text
+//   color       String? @db.VarChar(7)
+//   icon        String? @db.VarChar(50)
+//   order       Int     @default(0)
+
+//   // Jenis artikel yang dilayani kategori ini.
+//   type ArticleType @default(ARTICLE)
+
+//   // Hanya bermakna untuk type MANUSCRIPT; type lain membiarkannya default.
+//   nameArabic     String? @map("name_arabic") @db.VarChar(150)
+//   // Isinya larangan; ditampilkan berbeda dari yang dianjurkan.
+//   forbidden      Boolean @default(false)
+//   // Diwariskan ke seluruh cabang di bawahnya (service menelusuri leluhur).
+//   requiresReview Boolean @default(false) @map("requires_review")
+
+//   // null = kategori tingkat atas. Kedalaman maksimal 2 tingkat (bidang, lalu
+//   // topik); batas itu ditegakkan di service, bukan di skema.
+//   parentId Int? @map("parent_id")
+
+//   deletedAt DateTime? @map("deleted_at")
+
+//   parent   ArticleCategory?  @relation("ArticleCategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+//   children ArticleCategory[] @relation("ArticleCategoryTree")
+//   articles Article[]
+
+//   @@index([parentId, order])
+//   @@index([order])
+//   @@index([type, parentId, order])
+//   @@map("article_categories")
+// }
+
+// model Article {
+//   id     Int           @id @default(autoincrement())
+//   type   ArticleType
+//   status ArticleStatus @default(DRAFT)
+
+//   locale             String  @default("id") @db.VarChar(10)
+//   categoryId         Int?    @map("category_id")
+//   translationGroupId String? @map("translation_group_id") @db.VarChar(36)
+
+//   slug        String  @unique @db.VarChar(255)
+//   title       String  @db.VarChar(500)
+//   subtitle    String? @db.VarChar(500)
+//   excerpt     String? @db.Text
+//   body        String? @db.Text
+//   bodyJson    Json?   @map("body_json")
+//   readTimeMin Int?    @map("read_time_min")
+
+//   authorId            Int?                 @map("author_id")
+//   isAiGenerated       Boolean              @default(false) @map("is_ai_generated")
+//   aiModel             String?              @map("ai_model") @db.VarChar(100)
+//   humanReviewedBy     Int?                 @map("human_reviewed_by")
+//   schemaOrgAuthorType SchemaOrgAuthorType? @map("schema_org_author_type")
+
+//   publishedAt        DateTime? @map("published_at")
+//   publishScheduledAt DateTime? @map("publish_scheduled_at")
+//   lastReviewedAt     DateTime? @map("last_reviewed_at")
+//   aiRefinedAt        DateTime? @map("ai_refined_at")
+
+//   previewToken          String?   @unique @map("preview_token") @db.VarChar(64)
+//   previewTokenExpiresAt DateTime? @map("preview_token_expires_at")
+
+//   primaryImageUrl String? @map("primary_image_url") @db.VarChar(500)
+//   primaryImageAlt String? @map("primary_image_alt") @db.VarChar(255)
+
+//   metaTitle       String? @map("meta_title") @db.VarChar(60)
+//   metaDescription String? @map("meta_description") @db.VarChar(160)
+//   canonicalUrl    String? @map("canonical_url") @db.VarChar(500)
+
+//   sameAs            Json?   @map("same_as")
+//   about             Json?
+//   mainTopic         String? @map("main_topic") @db.VarChar(255)
+//   articleSection    Json?   @map("article_section")
+//   speakableSelector Json?   @map("speakable_selector")
+//   references        Json?
+//   aggregateRating   Json?   @map("aggregate_rating")
+
+//   entities            Json?
+//   aiSummary           String? @map("ai_summary") @db.Text
+//   structuredDataExtra Json?   @map("structured_data_extra")
+
+//   // Pilihan editor. Skor hitungan ada di ArticleStats.featuredScore.
+//   isFeatured Boolean   @default(false) @map("is_featured")
+//   featuredAt DateTime? @map("featured_at")
+
+//   createdAt DateTime  @default(now()) @map("created_at")
+//   updatedAt DateTime  @updatedAt @map("updated_at")
+//   deletedAt DateTime? @map("deleted_at")
+
+//   category     ArticleCategory?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+//   tags         ArticleTag[]
+//   images       ArticleImage[]
+//   views        ArticleView[]
+//   stats        ArticleStats?
+//   glossaryTerm GlossaryTerm?
+//   docsPage     DocsPage?
+//   release      ArticleRelease?
+//   linksFrom    ArticleLink[]       @relation("ArticleLinkFrom")
+//   linksTo      ArticleLink[]       @relation("ArticleLinkTo")
+//   seriesItems  ArticleSeriesItem[]
+
+//   @@index([type, status])
+//   @@index([status, deletedAt, publishedAt])
+//   @@index([status, publishScheduledAt])
+//   @@index([categoryId])
+//   @@index([authorId])
+//   @@index([locale])
+//   @@index([translationGroupId])
+//   @@index([publishedAt])
+//   @@index([publishScheduledAt])
+//   @@index([deletedAt])
+//   @@map("articles")
+// }
+
+// // Sumbu lintas kategori. GENERAL untuk tag tanpa sumbu.
+// enum TagFacet {
+//   GENERAL
+//   ERA
+//   REGION
+//   FIGURE
+// }
+
+// // Tag terkelola: slug unique supaya "Andalus" dan "Andalusia" tidak jadi dua
+// // tag, dan jumlah artikel per facet bisa dihitung di API.
+// // Hapus lunak lewat `deletedAt`; hanya tag yang tidak dipakai artikel aktif
+// // yang boleh dihapus. Slug tag yang dihapus tetap terpakai.
+// model Tag {
+//   id        Int       @id @default(autoincrement())
+//   slug      String    @unique @db.VarChar(100)
+//   label     String    @db.VarChar(100)
+//   facet     TagFacet  @default(GENERAL)
+//   deletedAt DateTime? @map("deleted_at")
+
+//   articles ArticleTag[]
+
+//   @@index([facet, label])
+//   @@map("tags")
+// }
+
+// model ArticleTag {
+//   articleId Int @map("article_id")
+//   tagId     Int @map("tag_id")
+
+//   article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+//   tag     Tag     @relation(fields: [tagId], references: [id], onDelete: Restrict)
+
+//   @@id([articleId, tagId])
+//   @@index([tagId])
+//   @@map("article_tags")
+// }
+
+// enum ArticleLinkKind {
+//   RELATED
+//   SEE_ALSO
+//   CHANGES_DOC // UPDATE -> halaman DOCS yang berubah di rilis itu
+// }
+
+// // Relasi antar-artikel lintas type. Arah dibaca from -> to.
+// model ArticleLink {
+//   fromId Int             @map("from_id")
+//   toId   Int             @map("to_id")
+//   kind   ArticleLinkKind
+//   order  Int             @default(0)
+
+//   from Article @relation("ArticleLinkFrom", fields: [fromId], references: [id], onDelete: Cascade)
+//   to   Article @relation("ArticleLinkTo", fields: [toId], references: [id], onDelete: Cascade)
+
+//   @@id([fromId, toId, kind])
+//   @@index([toId, kind])
+//   @@map("article_links")
+// }
+
+// // Seri berurutan untuk type ARTICLE (mis. sirah Nabi). Keanggotaan seri tidak
+// // mengubah URL artikel.
+// model ArticleSeries {
+//   id          Int     @id @default(autoincrement())
+//   slug        String  @unique @db.VarChar(150)
+//   title       String  @db.VarChar(255)
+//   description String? @db.Text
+
+//   createdAt DateTime @default(now()) @map("created_at")
+//   updatedAt DateTime @updatedAt @map("updated_at")
+
+//   items ArticleSeriesItem[]
+
+//   @@map("article_series")
+// }
+
+// model ArticleSeriesItem {
+//   seriesId  Int @map("series_id")
+//   articleId Int @map("article_id")
+//   order     Int
+
+//   series  ArticleSeries @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+//   article Article       @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+//   @@id([seriesId, articleId])
+//   @@unique([seriesId, order])
+//   @@index([articleId])
+//   @@map("article_series_items")
+// }
+
+// model ArticleImage {
+//   id           Int     @id @default(autoincrement())
+//   articleId    Int     @map("article_id")
+//   url          String  @db.VarChar(500)
+//   altText      String? @map("alt_text") @db.VarChar(255)
+//   caption      String? @db.VarChar(500)
+//   credit       String? @db.VarChar(255)
+//   isPrimary    Boolean @default(false) @map("is_primary")
+//   displayOrder Int     @default(0) @map("display_order")
+
+//   createdAt DateTime @default(now()) @map("created_at")
+//   updatedAt DateTime @updatedAt @map("updated_at")
+
+//   article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+//   @@index([articleId, displayOrder])
+//   @@map("article_images")
+// }
+
+// model ArticleView {
+//   id        Int      @id @default(autoincrement())
+//   articleId Int      @map("article_id")
+//   viewedAt  DateTime @default(now()) @map("viewed_at")
+//   duration  Int?
+//   scrollPct Int?     @map("scroll_pct")
+//   referrer  String?  @db.VarChar(255)
+
+//   article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+//   @@index([articleId, viewedAt])
+//   @@map("article_views")
+// }
+
+// model ArticleStats {
+//   id        Int @id @default(autoincrement())
+//   articleId Int @unique @map("article_id")
+
+//   viewsTotal       Int      @default(0) @map("views_total")
+//   views7d          Int      @default(0) @map("views_7d")
+//   views30d         Int      @default(0) @map("views_30d")
+//   avgDuration      Int      @default(0) @map("avg_duration")
+//   avgScrollPct     Int      @default(0) @map("avg_scroll_pct")
+//   schemaScore      Int?     @map("schema_score")
+//   featuredScore    Float    @default(0) @map("featured_score")
+//   lastCalculatedAt DateTime @map("last_calculated_at")
+
+//   article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+//   @@map("article_stats")
+// }
+
+// model GlossaryTerm {
+//   id        Int @id @default(autoincrement())
+//   articleId Int @unique @map("article_id")
+
+//   // Kategori istilah memakai Article.categoryId; istilah terkait memakai
+//   // ArticleLink.
+//   term            String @db.VarChar(255)
+//   initial         String @db.VarChar(1)
+//   shortDefinition String @map("short_definition") @db.VarChar(250)
+
+//   updatedAt DateTime @updatedAt @map("updated_at")
+
+//   article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+//   @@index([initial])
+//   @@index([term])
+//   @@map("glossary_terms")
+// }
+
+// // ─── Update ──────────────────────────────────────────────────────────────────
+// // Isi catatan rilis ada di Article (type = UPDATE). Halaman docs yang berubah
+// // ditautkan lewat ArticleLink kind CHANGES_DOC.
+
+// enum ReleaseKind {
+//   FEATURE
+//   IMPROVEMENT
+//   FIX
+// }
+
+// model ArticleRelease {
+//   articleId  Int         @id @map("article_id")
+//   version    String?     @db.VarChar(30)
+//   kind       ReleaseKind
+//   releasedAt DateTime    @map("released_at")
+
+//   article     Article                    @relation(fields: [articleId], references: [id], onDelete: Cascade)
+//   collections ArticleReleaseCollection[]
+
+//   @@index([releasedAt])
+//   @@map("article_releases")
+// }
+
+// // Audience yang terdampak rilis, memakai collection docs (platform/signature).
+// model ArticleReleaseCollection {
+//   releaseId    Int @map("release_id")
+//   collectionId Int @map("collection_id")
+
+//   release    ArticleRelease @relation(fields: [releaseId], references: [articleId], onDelete: Cascade)
+//   collection DocsCollection @relation(fields: [collectionId], references: [id], onDelete: Restrict)
+
+//   @@id([releaseId, collectionId])
+//   @@index([collectionId])
+//   @@map("article_release_collections")
+// }
+
+// // ─── Docs ────────────────────────────────────────────────────────────────────
+// // Isi halaman ada di Article (type = DOCS, bodyJson = blocks[]). Model di
+// // seksi ini hanya menyimpan posisi halaman: section, audience, grup, urutan,
+// // dan path URL.
+
+// enum DocsSection {
+//   INTRODUCTION
+//   GUIDE
+//   FEATURES
+// }
+
+// // Audience satu section: platform (Guide) atau signature (Features).
+// // Section tanpa audience (INTRODUCTION) memakai satu collection. Updates
+// // tidak memakai pohon docs; datanya dari Article type UPDATE.
+// // Hapus lunak lewat `deletedAt`; hanya collection tanpa grup aktif yang boleh
+// // dihapus. Slug collection yang dihapus tetap terpakai (unique per section).
+// model DocsCollection {
+//   id        Int         @id @default(autoincrement())
+//   section   DocsSection
+//   slug      String      @db.VarChar(50)
+//   label     String      @db.VarChar(100)
+//   icon      String?     @db.VarChar(50)
+//   summary   String?     @db.VarChar(500)
+//   isSoon    Boolean     @default(false) @map("is_soon")
+//   order     Int         @default(0)
+//   deletedAt DateTime?   @map("deleted_at")
+
+//   groups   DocsGroup[]
+//   pages    DocsPage[]
+//   releases ArticleReleaseCollection[]
+
+//   @@unique([section, slug])
+//   @@index([section, order])
+//   @@map("docs_collections")
+// }
+
+// // parentId null = grup tingkat atas. Sub-grup bersarang memakai parentId.
+// // Hapus lunak lewat `deletedAt`; hanya grup tanpa halaman aktif dan tanpa
+// // sub-grup aktif yang boleh dihapus.
+// model DocsGroup {
+//   id           Int       @id @default(autoincrement())
+//   collectionId Int       @map("collection_id")
+//   parentId     Int?      @map("parent_id")
+//   title        String    @db.VarChar(150)
+//   icon         String?   @db.VarChar(50)
+//   order        Int       @default(0)
+//   deletedAt    DateTime? @map("deleted_at")
+
+//   collection DocsCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+//   parent     DocsGroup?     @relation("DocsGroupTree", fields: [parentId], references: [id], onDelete: Restrict)
+//   children   DocsGroup[]    @relation("DocsGroupTree")
+//   pages      DocsPage[]
+
+//   @@index([collectionId, parentId, order])
+//   @@map("docs_groups")
+// }
+
+// model DocsPage {
+//   articleId Int @id @map("article_id")
+
+//   // collectionId diulang dari group supaya path URL bisa dibuat unique.
+//   collectionId Int     @map("collection_id")
+//   groupId      Int     @map("group_id")
+//   slug         String  @db.VarChar(150)
+//   // Kunci tetap untuk tombol bantuan di dashboard (mis. "takmir.schedule.iqamah").
+//   // Tidak ikut berubah saat slug diganti.
+//   key          String? @unique @db.VarChar(100)
+//   icon         String? @db.VarChar(50)
+//   order        Int     @default(0)
+//   // Halaman yang direncanakan: tampil nonaktif di rel, isinya tidak dibuka.
+//   isSoon       Boolean @default(false) @map("is_soon")
+
+//   article    Article        @relation(fields: [articleId], references: [id], onDelete: Cascade)
+//   collection DocsCollection @relation(fields: [collectionId], references: [id], onDelete: Restrict)
+//   group      DocsGroup      @relation(fields: [groupId], references: [id], onDelete: Restrict)
+
+//   @@unique([collectionId, slug])
+//   @@index([groupId, order])
+//   @@map("docs_pages")
+// }

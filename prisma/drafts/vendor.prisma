@@ -1,0 +1,58 @@
+// // RENCANA, BELUM DIJALANKAN. File ini sengaja di luar prisma/schema/ supaya
+// // tidak ikut `prisma generate` / `migrate`. Untuk mengaktifkan:
+// //   1. pindahkan ke prisma/schema/vendor.prisma
+// //   2. tambahkan satu baris relasi di model User (user.prisma):
+// //        vendorMemberships VendorMember[]
+// //   3. `npx prisma migrate dev --name add_vendor`
+// //
+// // Akses /vendor = punya VendorMember aktif di vendor yang aktif. Tidak ada
+// // role VENDOR di enum Role: izin ditentukan keanggotaan, dan data (file cetak)
+// // dibatasi per vendor lewat vendorId.
+
+// enum VendorStatus {
+//   ACTIVE
+//   INACTIVE
+// }
+
+// // Peran DI DALAM satu vendor, terpisah dari Role akun.
+// enum VendorMemberRole {
+//   OWNER // kelola anggota & data vendor
+//   STAFF // lihat dan unduh file cetak
+// }
+
+// model Vendor {
+//   id        Int          @id @default(autoincrement())
+//   publicId  String       @unique @default(uuid()) @map("public_id")
+//   name      String       @db.VarChar(150)
+//   // Kontak operasional percetakan (bukan akun login).
+//   email     String?      @db.VarChar(255)
+//   phone     String?      @db.VarChar(20)
+//   address   String?      @db.VarChar(500)
+//   status    VendorStatus @default(ACTIVE)
+//   deletedAt DateTime?    @map("deleted_at")
+//   createdAt DateTime     @default(now()) @map("created_at")
+//   updatedAt DateTime     @updatedAt @map("updated_at")
+
+//   members VendorMember[]
+//   // printJobs PrintJob[]   // menyusul: file stiker yang dikirim ke vendor
+
+//   @@map("vendors")
+// }
+
+// model VendorMember {
+//   id        Int              @id @default(autoincrement())
+//   vendorId  Int              @map("vendor_id")
+//   userId    Int              @map("user_id")
+//   role      VendorMemberRole @default(STAFF)
+//   // Siapa (superadmin) yang menambahkan; null bila datanya dari seed.
+//   addedById Int?             @map("added_by_id")
+//   createdAt DateTime         @default(now()) @map("created_at")
+
+//   vendor Vendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+//   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+//   // Satu user hanya satu baris per vendor; boleh jadi anggota beberapa vendor.
+//   @@unique([vendorId, userId])
+//   @@index([userId])
+//   @@map("vendor_members")
+// }

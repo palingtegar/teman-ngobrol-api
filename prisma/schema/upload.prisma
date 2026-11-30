@@ -1,0 +1,15 @@
+// Core upload: file yang diunggah user.
+
+model UserFile {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  key       String   @unique
+  url       String   @db.VarChar(500)
+  provider  String   @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("user_files")
+}

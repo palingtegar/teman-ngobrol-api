@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [develop]
+  # Dipakai juga oleh deploy.yml sebagai gerbang sebelum deploy.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Tes integrasi
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    # .env.test di-gitignore, jadi env tes diset di sini (nilai dummy, bukan rahasia).
+    env:
+      DATABASE_URL: postgresql://postgres:admin@localhost:7654/postgres
+      PORT: 8000
+      JWT_SECRET: ci-test-secret
+      MAIL_USER: test@mail.com
+      MAIL_PASSWORD: ci-test-password
+      CLOUDINARY_CLOUD_NAME: cloudname
+      CLOUDINARY_API_KEY: ci-test-key
+      CLOUDINARY_API_SECRET: ci-test-secret
+      LOG_LEVEL: silent
+    services:
+      # Sama dengan .env.test: postgres di port 7654 (setup tes menolak DB selain itu).
+      postgres:
+        image: postgres:15
+        ports:
+          - 7654:5432
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: admin
+          POSTGRES_DB: postgres
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      mailhog:
+        image: mailhog/mailhog
+        ports:
+          - 1025:1025
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Run integration tests
+        run: npm run test:integration
