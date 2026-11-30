@@ -1,0 +1,35 @@
+# Deploy otomatis ke Coolify tiap ada push/merge ke main, setelah CI lulus.
+# Alur: kerja dan push di develop, lalu PR develop -> main. Setup: docs/deploy-ci.md
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yaml
+
+  deploy:
+    name: Deploy ke Coolify
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Minta Coolify build dan deploy
+        env:
+          COOLIFY_DEPLOY_URL: ${{ secrets.COOLIFY_DEPLOY_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          test -n "$COOLIFY_DEPLOY_URL" && test -n "$COOLIFY_TOKEN" || { echo "Secret COOLIFY_DEPLOY_URL / COOLIFY_TOKEN belum diisi"; exit 1; }
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $COOLIFY_TOKEN" \
+            "$COOLIFY_DEPLOY_URL"

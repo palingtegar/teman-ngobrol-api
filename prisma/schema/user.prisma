@@ -1,0 +1,80 @@
+// Core: akun user, role, status.
+
+enum Role {
+  USER
+  MENTOR
+  ADMIN
+  SUPERADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  INACTIVE
+}
+
+model User {
+  id                Int        @id @default(autoincrement())
+  publicId          String     @unique @default(uuid()) @map("public_id")
+  email             String     @unique @db.VarChar(255)
+  // Password = login cadangan bila OTP tidak sampai (argon2). Wajib di form
+  // registrasi, tapi kolom boleh null: akun Google dan akun lama tidak punya.
+  passwordHash      String?    @map("password_hash")
+  // PIN = lapisan kedua opsional setelah OTP email, bukan pengganti password.
+  // argon2 hash. null = PIN belum diaktifkan.
+  pinHash           String?    @map("pin_hash")
+  pinPolicy         PinPolicy  @default(ALWAYS) @map("pin_policy")
+  pinFailedAttempts Int        @default(0) @map("pin_failed_attempts")
+  pinLockedUntil    DateTime?  @map("pin_locked_until")
+  fullName          String?    @map("full_name") @db.VarChar(100)
+  displayName       String?    @map("display_name") @db.VarChar(100)
+  phone             String?    @db.VarChar(20)
+  avatarUrl         String?    @map("avatar_url") @db.VarChar(500)
+  // Bahasa pilihan user (kode di SUPPORTED_LOCALES, src/i18n). Dipakai untuk
+  // email yang tidak dipicu request user sendiri (notifikasi keamanan) dan
+  // disinkronkan ke cookie web saat login.
+  locale            String     @default("id") @db.VarChar(10)
+  role              Role       @default(USER)
+  status            UserStatus @default(ACTIVE)
+  deletedAt         DateTime?  @map("deleted_at")
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+
+  authProviders       UserAuthProvider[]
+  sessions            Session[]
+  otps                Otp[]
+  loginAttempts       LoginAttempt[]
+  trustedDevices      TrustedDevice[]
+  files               UserFile[]
+  addresses           UserAddress[]
+  // Product & Event
+  productsCreated     Product[]           @relation("ProductCreator")
+  speakerAt           EventSpeaker[]      @relation("EventSpeakerUser")
+  entitlements        Entitlement[]       @relation("UserEntitlements")
+  // Promotion & Billing
+  discountsCreated    Discount[]          @relation("DiscountCreator")
+  vouchersCreated     Voucher[]           @relation("VoucherCreator")
+  ordersCreated       Order[]             @relation("OrderCreator")
+  invoicesIssued      Invoice[]           @relation("InvoiceIssuer")
+  orderEvents         OrderEvent[]        @relation("OrderEventActor")
+  paymentsPaid        Payment[]           @relation("PaymentPayer")
+  paymentsConfirmed   Payment[]           @relation("PaymentConfirmer")
+  voucherRedemptions  VoucherRedemption[] @relation("VoucherRedeemer")
+
+  @@map("users")
+}
+
+// Mungkin akan dipakai nanti 
+// Preferensi tampilan per akun (tema, bahasa, setelan baca). Satu baris per
+// user, isinya satu dokumen JSON supaya setelan baru tidak butuh migrasi.
+// Kunci yang diterima dijaga `UpdateUserPreferenceDTO`; tidak pernah
+// difilter atau diurutkan di query.
+// model UserPreference {
+//   userId    Int      @id @map("user_id")
+//   data      Json     @default("{}")
+//   updatedAt DateTime @updatedAt @map("updated_at")
+
+//   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+//   @@map("user_preferences")
+// }

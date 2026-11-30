@@ -1,0 +1,326 @@
+{
+  "errors": {
+    "internal": "Terjadi kesalahan pada server. Silakan coba lagi.",
+    "unavailable": "Layanan sedang sibuk atau tidak tersedia. Silakan coba lagi sebentar lagi.",
+    "conflict": "Data dengan nilai yang sama sudah ada.",
+    "relatedNotFound": "Data terkait tidak ditemukan atau masih digunakan.",
+    "notFound": "Data tidak ditemukan.",
+    "unauthorized": "Unauthorized",
+    "forbidden": "Forbidden",
+    "tooManyRequests": "Terlalu banyak permintaan, coba lagi nanti",
+    "tooManyVerifyAttempts": "Terlalu banyak percobaan verifikasi, coba lagi dalam 15 menit",
+    "tooManyOtpRequests": "Terlalu banyak permintaan OTP, coba lagi dalam 1 jam",
+    "tooManyTokenRequests": "Terlalu banyak permintaan token, coba lagi nanti",
+    "invalidIdParam": "Parameter {param} harus berupa angka",
+    "routeNotFound": "Endpoint tidak ditemukan.",
+    "invalidJson": "Body request bukan JSON yang valid.",
+    "payloadTooLarge": "Body request terlalu besar.",
+    "valueOutOfRange": "Ada angka yang di luar batas yang diizinkan.",
+    "notImplemented": "Fitur ini belum tersedia"
+  },
+  "validation": {
+    "failed": "Data yang dikirim tidak valid",
+    "notAllowed": "Field {field} tidak dikenal",
+    "invalid": "Field {field} tidak valid",
+    "isNotEmpty": "{field} wajib diisi",
+    "isDefined": "{field} wajib diisi",
+    "isEmail": "{field} harus berupa email yang valid",
+    "isString": "{field} harus berupa teks",
+    "isInt": "{field} harus berupa bilangan bulat",
+    "isNumber": "{field} harus berupa angka",
+    "isBoolean": "{field} harus berupa true/false",
+    "isUrl": "{field} harus berupa URL yang valid",
+    "isArray": "{field} harus berupa daftar",
+    "minLength": "{field} minimal {min} karakter",
+    "maxLength": "{field} maksimal {max} karakter",
+    "min": "{field} minimal {min}",
+    "max": "{field} maksimal {max}",
+    "isIn": "{field} harus salah satu dari: {values}",
+    "isEnum": "{field} harus salah satu dari: {values}",
+    "matches": "Format {field} tidak sesuai",
+    "pin": "PIN harus 6 digit angka",
+    "otpPurpose": "purpose harus salah satu dari: {values}",
+    "contentType": "contentType harus salah satu dari: {values}",
+    "keyRequired": "key wajib diisi"
+  },
+  "auth": {
+    "token": {
+      "missing": "No token provided",
+      "expired": "Token expired",
+      "invalid": "Invalid token"
+    },
+    "account": {
+      "suspended": "Akun ini sedang ditangguhkan, hubungi admin untuk info lebih lanjut",
+      "inactive": "Akun tidak aktif, hubungi admin",
+      "notActive": "Account is not active"
+    },
+    "otp": {
+      "sent": "Kode OTP baru telah dikirim",
+      "cooldown": "Tunggu {seconds} detik sebelum minta kode baru",
+      "invalidOrExpired": "Kode OTP tidak valid atau sudah kadaluarsa",
+      "tooManyAttempts": "Kode OTP sudah melebihi batas percobaan, minta kode baru",
+      "wrong": "Kode OTP salah",
+      "sendFailed": "Gagal mengirim kode OTP, coba lagi nanti"
+    },
+    "register": {
+      "tokenInvalidOrExpired": "Sesi pendaftaran sudah berakhir. Silakan ulangi dari awal",
+      "tokenInvalid": "Sesi pendaftaran sudah berakhir. Silakan ulangi dari awal"
+    },
+    "pin": {
+      "notEnabled": "PIN belum diaktifkan",
+      "locked": "PIN terkunci karena terlalu banyak percobaan salah. Coba lagi dalam {minutes} menit",
+      "wrong": "PIN salah, sisa {remaining} percobaan",
+      "weak": "PIN terlalu mudah ditebak, hindari angka berurutan atau berulang",
+      "currentRequired": "Masukkan PIN saat ini untuk mengganti PIN",
+      "tokenMissing": "Sesi verifikasi sudah berakhir. Silakan ulangi dari awal",
+      "tokenInvalid": "Sesi verifikasi sudah berakhir. Silakan ulangi dari awal",
+      "tokenInvalidOrExpired": "Sesi verifikasi sudah berakhir. Silakan ulangi dari awal",
+      "resetSent": "Kode reset PIN telah dikirim ke email Anda",
+      "verificationSent": "Kode verifikasi telah dikirim ke email Anda",
+      "resetDone": "PIN berhasil direset",
+      "enabled": "PIN berhasil diaktifkan",
+      "changed": "PIN berhasil diubah",
+      "removed": "PIN berhasil dinonaktifkan",
+      "policyUpdated": "Kebijakan PIN diperbarui"
+    },
+    "session": {
+      "refreshMissing": "Refresh token tidak ditemukan",
+      "refreshInvalid": "Invalid refresh token",
+      "refreshRace": "Token already refreshed by another session",
+      "expired": "Session expired, please login again",
+      "refreshed": "Token refreshed",
+      "loggedOut": "Logout success",
+      "notFound": "Session tidak ditemukan",
+      "cannotRevokeCurrent": "Tidak bisa mencabut sesi aktif saat ini",
+      "revoked": "Sesi berhasil dicabut",
+      "othersRevoked": "Semua sesi lain berhasil dicabut"
+    },
+    "device": {
+      "notFound": "Perangkat tidak ditemukan",
+      "revoked": "Perangkat berhasil dihapus dari daftar tepercaya"
+    },
+    "google": {
+      "notConfigured": "Login Google belum dikonfigurasi",
+      "stateMissing": "State OAuth tidak ditemukan",
+      "stateInvalid": "State OAuth tidak valid atau sudah kadaluarsa",
+      "codeMissing": "Kode otorisasi Google tidak ditemukan",
+      "authFailed": "Gagal autentikasi dengan Google",
+      "profileFailed": "Gagal mengambil data profil Google",
+      "noEmail": "Akun Google tidak memiliki email"
+    },
+    "password": {
+      "mismatch": "Password dan konfirmasi tidak sama",
+      "invalidCredentials": "Email atau password salah",
+      "currentRequired": "Password saat ini wajib diisi",
+      "currentWrong": "Password saat ini salah",
+      "sameAsCurrent": "Password baru harus berbeda dari yang sekarang",
+      "set": "Password berhasil dibuat",
+      "changed": "Password berhasil diubah"
+    },
+    "login": {
+      "lockedOut": "Terlalu banyak percobaan masuk yang gagal. Coba lagi dalam {minutes} menit"
+    }
+  },
+  "user": {
+    "notFound": "User tidak ditemukan",
+    "cannotManageRole": "Tidak punya izin untuk mengelola user dengan role ini",
+    "cannotAssignRole": "Tidak punya izin untuk memberikan role ini",
+    "cannotChangeSelf": "Tidak bisa mengubah role/status akun sendiri",
+    "cannotDeleteSelf": "Tidak bisa menghapus akun sendiri",
+    "deleted": "User berhasil dihapus"
+  },
+  "translation": {
+    "idRequired": "Terjemahan bahasa Indonesia (id) wajib ada",
+    "localeInvalid": "Bahasa terjemahan tidak didukung: {locale}",
+    "duplicate": "Bahasa terjemahan tidak boleh ganda: {locale}"
+  },
+  "upload": {
+    "fileMissing": "File tidak ditemukan dalam request",
+    "tooLarge": "Ukuran file maksimal {max}MB",
+    "unsupportedType": "Tipe file tidak didukung: {type}",
+    "invalidType": "Tipe file tidak valid: {type}",
+    "typeMismatch": "Tipe file tidak sesuai konten aktual",
+    "validateFailed": "Gagal memvalidasi tipe file",
+    "notFound": "File tidak ditemukan",
+    "notOwner": "Tidak bisa menghapus file milik pengguna lain",
+    "presignUnsupported": "Presigned URL hanya tersedia untuk provider R2. Set STORAGE_PROVIDER=r2",
+    "deleted": "File berhasil dihapus"
+  },
+  "mail": {
+    "otpSubject": {
+      "REGISTER": "{code} adalah kode pendaftaran Teman Ngobrol Anda",
+      "LOGIN": "{code} adalah kode login Teman Ngobrol Anda",
+      "SET_PIN": "{code} adalah kode pengaturan PIN Teman Ngobrol Anda",
+      "REMOVE_PIN": "{code} adalah kode penghapusan PIN Teman Ngobrol Anda",
+      "RESET_PIN": "{code} adalah kode reset PIN Teman Ngobrol Anda"
+    },
+    "securityAlertSubject": "Peringatan Keamanan — Teman Ngobrol",
+    "notice": {
+      "pinEnabled": {
+        "title": "PIN diaktifkan",
+        "body": "PIN keamanan pada akun Anda baru saja diaktifkan. Jika ini bukan Anda, segera hubungi kami."
+      },
+      "pinChanged": {
+        "title": "PIN Anda diubah",
+        "body": "PIN akun Anda baru saja diubah. Jika ini bukan Anda, segera hubungi kami."
+      },
+      "pinReset": {
+        "title": "PIN Anda direset",
+        "body": "PIN akun Anda baru saja direset lewat verifikasi email. Semua sesi lain telah dikeluarkan. Jika ini bukan Anda, segera hubungi kami."
+      },
+      "pinRemoved": {
+        "title": "PIN dinonaktifkan",
+        "body": "PIN keamanan pada akun Anda baru saja dinonaktifkan. Jika ini bukan Anda, segera hubungi kami."
+      },
+      "passwordSet": {
+        "title": "Password dibuat",
+        "body": "Password baru saja dibuat untuk akun Anda. Jika ini bukan Anda, segera hubungi kami."
+      },
+      "passwordChanged": {
+        "title": "Password Anda diubah",
+        "body": "Password akun Anda baru saja diubah. Jika ini bukan Anda, segera hubungi kami."
+      },
+      "newDevice": {
+        "title": "Login dari perangkat baru",
+        "body": "Hai {name}, login terdeteksi dari {device}. Jika ini bukan Anda, cabut perangkat tersebut dari menu keamanan akun."
+      }
+    },
+    "otpPreheader": "Berlaku 5 menit dan hanya sekali pakai. Jangan bagikan kode ini kepada siapa pun.",
+    "brand": "Teman Ngobrol",
+    "renewal": {
+      "title": "Langgananmu segera berakhir",
+      "body": "Langganan {merchant} berakhir dalam {days} hari. Perpanjang sekarang supaya merchant tetap berjalan tanpa gangguan:\n{url}"
+    },
+    "invitationSubject": "Undangan bergabung ke {merchant} di Teman Ngobrol",
+    "invitationRole": {
+      "OWNER": "Pemilik",
+      "MANAGER": "Manajer",
+      "STAFF": "Staff"
+    }
+  },
+  "device": {
+    "unknown": "Perangkat tidak dikenal",
+    "unknownIp": "IP tidak diketahui",
+    "on": "{browser} di {os}"
+  },
+  "promotion": {
+    "discountNotFound": "Diskon tidak ditemukan",
+    "voucherNotFound": "Voucher tidak ditemukan",
+    "voucherCodeTaken": "Kode voucher sudah dipakai",
+    "percentRange": "Persen harus antara 1 dan 100",
+    "valueRange": "Nilai harus lebih dari 0 dan tidak melebihi batas yang didukung",
+    "discountInUse": "Diskon masih terpasang di {count} harga plan. Lepas dulu atau matikan diskonnya",
+    "priceNotFound": "Harga plan tidak ditemukan",
+    "freePriceNotAllowed": "Harga plan gratis tidak boleh diberi diskon",
+    "priceHasDiscount": "Harga plan berikut sudah memakai diskon lain: {prices}. Konfirmasi untuk menggantinya",
+    "targetsConflict": "Harga yang sama tidak boleh dipasang dan dilepas sekaligus",
+    "targetTypeMismatch": "Diskon bersasaran {target} tidak bisa dipasang ke harga plan",
+    "windowInvalid": "Tanggal berakhir harus setelah tanggal mulai",
+    "usageLimitBelowUsed": "Batas pemakaian tidak boleh di bawah pemakaian saat ini ({used})"
+  },
+  "merchant": {
+    "notFound": "Merchant tidak ditemukan",
+    "slugTaken": "Slug merchant sudah dipakai",
+    "slugReserved": "Slug merchant ini dicadangkan",
+    "scopeRequired": "Akun admin ini belum diberi merchant; SUPERADMIN harus mengaturnya dulu",
+    "forbidden": "Merchant ini di luar cakupan akun Anda",
+    "ownerNotFound": "Pemilik belum punya akun. Minta mereka mendaftar dulu",
+    "ownerInactive": "Akun pemilik tidak aktif",
+    "claimCodeInvalid": "Kode klaim tidak valid, belum dibayar, atau sudah dipakai",
+    "claimOwnerMismatch": "Email pemilik tidak sama dengan email yang dicatat di pesanan ini",
+    "outletLimitReached": "Batas outlet untuk plan {plan} sudah tercapai ({limit}). Upgrade plan untuk menambah outlet",
+    "logoInvalid": "Logo harus berkas yang kamu unggah sendiri.",
+    "limitReached": "Batas merchant untuk plan {plan} sudah tercapai ({limit}). Upgrade plan untuk menambah merchant",
+    "roleNotAllowed": "Peran Anda tidak boleh melakukan ini",
+    "outletNotFound": "Cabang tidak ditemukan",
+    "lastOutlet": "Merchant harus punya minimal satu cabang aktif",
+    "addressIncomplete": "Cabang ini belum punya alamat; lengkapi jalan, kelurahan, dan titik lokasi",
+    "memberNotFound": "Anggota tidak ditemukan",
+    "memberExists": "Orang ini sudah jadi anggota dengan cakupan yang sama",
+    "memberEmailNotFound": "Email ini belum punya akun. Minta orangnya mendaftar dulu",
+    "memberEmailInactive": "Akun orang ini tidak aktif",
+    "lastOwner": "Merchant harus punya minimal satu pemilik seluruh bisnis",
+    "staffLimitReached": "Batas staf untuk plan {plan} sudah tercapai ({limit}). Upgrade plan untuk menambah staf",
+    "customerNotFound": "Pelanggan tidak ditemukan di merchant ini",
+    "freePlanUsed": "Jatah merchant gratis plan {plan} untuk akun ini sudah habis ({limit} merchant). Pilih plan berbayar untuk merchant berikutnya.",
+    "invitationExists": "Email ini sudah punya undangan yang menunggu dengan cakupan yang sama",
+    "invitationNotFound": "Undangan tidak ditemukan",
+    "invitationClosed": "Undangan ini sudah tidak berlaku",
+    "invitationEmailMismatch": "Undangan ini untuk email lain. Masuk dengan email yang diundang",
+    "invitationResendTooSoon": "Tunggu sebentar sebelum mengirim ulang undangan"
+  },
+  "plan": {
+    "freeMissing": "Plan FREE belum disiapkan",
+    "notFound": "Plan tidak ditemukan",
+    "freeRequired": "Plan FREE tidak boleh dinonaktifkan karena dipakai untuk merchant baru",
+    "inUse": "Plan masih dipakai {count} merchant, jadi belum bisa dinonaktifkan",
+    "codeTaken": "Kode plan sudah dipakai",
+    "monthlyRequired": "Harga bulanan wajib diisi",
+    "limitUnknown": "Jenis kuota {key} tidak dikenal atau tidak aktif",
+    "limitValueInvalid": "Nilai kuota {key} harus bilangan bulat 0 sampai 1.000.000, atau kosong untuk tak terbatas",
+    "limitKeyTaken": "Kunci kuota sudah dipakai",
+    "limitBuiltin": "Kuota bawaan tidak bisa dihapus atau dinonaktifkan karena dibaca kode",
+    "limitNotFound": "Jenis kuota tidak ditemukan",
+    "priceDuplicate": "Periode harga tidak boleh sama dalam satu permintaan",
+    "fallbackInvalid": "Plan cadangan harus plan standar yang aktif",
+    "fallbackRequired": "Plan cadangan tidak bisa dinonaktifkan; jadikan plan lain cadangan dulu"
+  },
+  "geo": {
+    "provinceNotFound": "Provinsi tidak ditemukan",
+    "cityNotFound": "Kabupaten/kota tidak ditemukan",
+    "districtNotFound": "Kecamatan tidak ditemukan",
+    "subdistrictNotFound": "Kelurahan/desa tidak ditemukan"
+  },
+  "address": {
+    "notFound": "Alamat tidak ditemukan",
+    "limitReached": "Maksimal 5 alamat aktif per akun",
+    "domicileLimitReached": "Alamat domisili maksimal 1 per akun",
+    "shippingLimitReached": "Alamat pengiriman maksimal 5 per akun",
+    "coordinatesPair": "Latitude dan longitude harus dikirim berpasangan"
+  },
+  "checkout": {
+    "planNotFound": "Plan atau periode tidak tersedia",
+    "voucherNotFound": "Kode voucher tidak ditemukan",
+    "voucherNotActive": "Voucher tidak berlaku untuk pembelian plan atau sedang tidak aktif",
+    "voucherMinSubtotal": "Voucher berlaku untuk tagihan minimal Rp{min}",
+    "voucherNothingToDiscount": "Voucher tidak bisa dipakai karena total pesanan sudah Rp 0",
+    "voucherNoStack": "Voucher ini tidak bisa dipakai bersama diskon yang sedang berjalan",
+    "voucherExhausted": "Kuota voucher sudah habis",
+    "voucherUserLimit": "Anda sudah mencapai batas pemakaian voucher ini",
+    "voucherAlreadySet": "Pesanan ini sudah memakai voucher. Lepas dulu untuk menggantinya",
+    "orderNotFound": "Pesanan tidak ditemukan",
+    "orderNotOpen": "Pesanan sudah tidak bisa dibayar (sudah dibayar, kedaluwarsa, atau dibatalkan)",
+    "paymentNotFound": "Pembayaran tidak ditemukan",
+    "claimForbidden": "Pesanan ini bukan milik akun Anda",
+    "claimUnavailable": "Pesanan ini belum dibayar atau sudah dipakai membuat merchant",
+    "freeNoVoucher": "Plan FREE tidak memakai voucher",
+    "renewalNotYet": "Perpanjangan baru bisa diminta dalam {days} hari terakhir periode",
+    "renewalUnavailable": "Langganan ini tidak bisa diperpanjang saat ini",
+    "upgradeUnavailable": "Plan hanya bisa di-upgrade selama langganan berbayar masih berjalan",
+    "upgradeNotHigher": "Pilih plan yang lebih tinggi dari plan saat ini",
+    "freePlanUsed": "Jatah merchant gratis untuk plan ini sudah habis. Pilih plan berbayar untuk merchant berikutnya."
+  },
+  "order": {
+    "notFound": "Pesanan tidak ditemukan",
+    "notCancelable": "Hanya pesanan yang menunggu bayar (PENDING) yang bisa dibatalkan",
+    "invoiceNotFound": "Invoice tidak ditemukan",
+    "invoiceNotReissuable": "Invoice tidak bisa diterbitkan ulang: hanya Invoice berstatus ISSUED pada pesanan PENDING. Invoice yang sudah dibayar bersifat final"
+  },
+  "event": {
+    "notFound": "Event tidak ditemukan",
+    "variantNotFound": "Pilihan tiket event tidak tersedia",
+    "registrationClosed": "Pendaftaran untuk event ini sudah ditutup",
+    "alreadyRegistered": "Anda sudah terdaftar di event ini",
+    "quotaFull": "Kuota tiket untuk pilihan ini sudah penuh",
+    "invalidSchedule": "Waktu selesai event harus setelah waktu mulai",
+    "slugTaken": "Slug event sudah dipakai",
+    "deleted": "Event berhasil dihapus"
+  },
+  "merchandise": {
+    "notFound": "Merchandise tidak ditemukan",
+    "variantNotFound": "Pilihan varian merchandise tidak tersedia",
+    "insufficientStock": "Stok untuk varian yang dipilih tidak mencukupi",
+    "slugTaken": "Slug merchandise sudah dipakai",
+    "deleted": "Merchandise berhasil dihapus"
+  }
+}

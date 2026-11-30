@@ -1,0 +1,149 @@
+// Modul PROMOTION: diskon dan voucher. Satu modul (src/modules/promotion/),
+// satu file skema.
+//
+// Voucher = kode promo terbuka untuk pembelian pertama plan berbayar; tidak punya
+// cakupan per harga. Pemakaian dicatat per akun pembeli (VoucherRedemption, dibuat
+// bersama modul pembayaran).
+//
+// Prinsip yang masih berlaku:
+//   - Rupiah dalam Int. Persen dibulatkan ke terdekat.
+//   - Hapus = soft delete (deletedAt).
+
+// ============================================================================
+// DISKON: master potongan harga. Sasarannya menurut `target`: PLAN = menempel pada harga
+// paket (PlanPrice.discountId). Jenis sasaran lain (mis. PRODUCT) ditambah ke enum
+// DiscountTarget bersama relasinya saat dibutuhkan.
+// ============================================================================
+
+enum DiscountTarget {
+  TICKET
+  DIGITAL_PRODUCT
+  MERCH
+}
+
+enum DiscountType {
+  // value = persen 1..100 dari harga satuan; dibatasi maxAmount bila ada.
+  PERCENT
+  // value = Rupiah per unit.
+  FIXED
+}
+
+model Discount {
+  id        Int            @id @default(autoincrement())
+  publicId  String         @unique @default(uuid()) @map("public_id")
+  // Jenis sasaran; tidak diubah setelah dibuat (sasaran terpasang bergantung padanya).
+  target    DiscountTarget @default(TICKET)
+  type      DiscountType
+  value     Int
+  // Batas potongan per unit untuk PERCENT; null = tanpa batas.
+  maxAmount Int?           @map("max_amount")
+  // Null = langsung berlaku / tanpa akhir. Berlaku bila isActive dan di dalam rentang.
+  startsAt  DateTime?      @map("starts_at")
+  endsAt    DateTime?      @map("ends_at")
+  isActive  Boolean        @default(true) @map("is_active")
+
+  createdById Int?      @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  createdBy       User?                 @relation("DiscountCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  translations    DiscountTranslation[]
+  productVariants ProductVariant[]
+  orderItems      OrderItem[]
+
+  @@index([target])
+  @@index([isActive, startsAt, endsAt])
+  @@index([deletedAt])
+  @@map("discounts")
+}
+
+model DiscountTranslation {
+  id         Int    @id @default(autoincrement())
+  discountId Int    @map("discount_id")
+  locale     String @db.VarChar(10)
+  // Label tampilan, mis. "Diskon Awal Tahun". Wajib ada baris `id`.
+  name       String @db.VarChar(150)
+
+  discount Discount @relation(fields: [discountId], references: [id], onDelete: Cascade)
+
+  @@unique([discountId, locale])
+  @@map("discount_translations")
+}
+
+// ============================================================================
+// VOUCHER: kode yang dimasukkan pembeli
+// ============================================================================
+
+enum VoucherTarget {
+  TICKET
+  DIGITAL_PRODUCT
+  MERCH
+}
+
+enum VoucherType {
+  // Persen dari subtotal tagihan (setelah Discount); dibatasi maxAmount bila ada.
+  PERCENT
+  // Rupiah; tidak melebihi subtotal tagihan.
+  FIXED
+}
+
+model Voucher {
+  id          Int           @id @default(autoincrement())
+  publicId    String        @unique @default(uuid()) @map("public_id")
+  // Disimpan HURUF BESAR; pencarian tanpa peka huruf. Unik (termasuk yang terhapus,
+  // supaya kode lama tidak dipakai ulang untuk promo lain).
+  code        String        @unique @db.VarChar(40)
+  // Jenis sasaran; tidak diubah setelah dibuat.
+  target      VoucherTarget @default(TICKET)
+  type        VoucherType
+  // PERCENT: persen 1..100; FIXED: Rupiah.
+  value       Int           @default(0)
+  maxAmount   Int?          @map("max_amount")
+  // Subtotal tagihan minimum (harga plan setelah Discount, sebelum voucher).
+  minSubtotal Int?          @map("min_subtotal")
+
+  // Null = tanpa batas. usedCount = jumlah redemption RESERVED + CONSUMED,
+  // dijaga di service di dalam transaksi dengan baris voucher terkunci (FOR UPDATE).
+  usageLimit        Int?    @map("usage_limit")
+  usedCount         Int     @default(0) @map("used_count")
+  // Batas pakai per akun pembeli.
+  perUserLimit      Int     @default(1) @map("per_user_limit")
+  // false: tidak berlaku bila harga plan sedang memakai Discount.
+  stackWithDiscount Boolean @default(true) @map("stack_with_discount")
+
+  startsAt DateTime? @map("starts_at")
+  endsAt   DateTime? @map("ends_at")
+  isActive Boolean   @default(true) @map("is_active")
+
+  createdById Int?      @map("created_by_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  createdBy    User?                @relation("VoucherCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  translations VoucherTranslation[]
+  orders       Order[]
+  redemptions  VoucherRedemption[]
+
+  @@index([target])
+  @@index([isActive, startsAt, endsAt])
+  @@index([deletedAt])
+  @@map("vouchers")
+}
+
+model VoucherTranslation {
+  id          Int     @id @default(autoincrement())
+  voucherId   Int     @map("voucher_id")
+  locale      String  @db.VarChar(10)
+  name        String  @db.VarChar(150)
+  description String? @db.VarChar(500)
+  // Catatan syarat dan ketentuan tambahan (teks bebas, hanya informasi; tidak ditegakkan
+  // sistem). Syarat yang ditegakkan ditampilkan otomatis dari field voucher.
+  terms       String? @db.VarChar(1000)
+
+  voucher Voucher @relation(fields: [voucherId], references: [id], onDelete: Cascade)
+
+  @@unique([voucherId, locale])
+  @@map("voucher_translations")
+}

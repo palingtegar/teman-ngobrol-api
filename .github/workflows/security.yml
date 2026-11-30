@@ -1,0 +1,57 @@
+# Pemeriksaan keamanan otomatis. Penjelasan dan cara menjalankan lokal: docs/security-ci.md
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Senin 08.00 WIB: dependency bisa jadi rentan walau kode tidak berubah.
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Dependency rentan (npm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      # Hanya dependency production, gagal mulai severity high.
+      # Cukup membaca package-lock.json, tidak perlu npm install.
+      - run: npm audit --omit=dev --audit-level=high
+
+  secrets:
+    name: Secret di riwayat git (gitleaks)
+    runs-on: ubuntu-latest
+    # gitleaks membaca daftar commit PR lewat API: perlu izin pull-requests.
+    permissions:
+      contents: read
+      pull-requests: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sast:
+    name: Analisis kode (Semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # pydantic dikunci: semgrep 1.141.0 gagal start dengan pydantic terbaru.
+      - run: pip install "semgrep==1.141.0" "pydantic==2.11.7"
+      - run: semgrep scan --config p/javascript --config p/typescript --config p/nodejs --config p/expressjs --exclude src/generated --metrics off --error src prisma

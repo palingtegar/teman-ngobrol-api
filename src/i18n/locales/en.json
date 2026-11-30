@@ -1,0 +1,326 @@
+{
+  "errors": {
+    "internal": "Something went wrong on the server. Please try again.",
+    "unavailable": "The service is busy or unavailable. Please try again shortly.",
+    "conflict": "A record with the same value already exists.",
+    "relatedNotFound": "Related data was not found or is still in use.",
+    "notFound": "Data not found.",
+    "unauthorized": "Unauthorized",
+    "forbidden": "Forbidden",
+    "tooManyRequests": "Too many requests, please try again later",
+    "tooManyVerifyAttempts": "Too many verification attempts, try again in 15 minutes",
+    "tooManyOtpRequests": "Too many OTP requests, try again in 1 hour",
+    "tooManyTokenRequests": "Too many token requests, try again later",
+    "invalidIdParam": "Parameter {param} must be a number",
+    "routeNotFound": "Endpoint not found.",
+    "invalidJson": "Request body is not valid JSON.",
+    "payloadTooLarge": "Request body is too large.",
+    "valueOutOfRange": "A number is outside the allowed range.",
+    "notImplemented": "This feature is not available yet"
+  },
+  "validation": {
+    "failed": "The submitted data is invalid",
+    "notAllowed": "Field {field} is not allowed",
+    "invalid": "Field {field} is invalid",
+    "isNotEmpty": "{field} is required",
+    "isDefined": "{field} is required",
+    "isEmail": "{field} must be a valid email",
+    "isString": "{field} must be text",
+    "isInt": "{field} must be an integer",
+    "isNumber": "{field} must be a number",
+    "isBoolean": "{field} must be true/false",
+    "isUrl": "{field} must be a valid URL",
+    "isArray": "{field} must be a list",
+    "minLength": "{field} must be at least {min} characters",
+    "maxLength": "{field} must be at most {max} characters",
+    "min": "{field} must be at least {min}",
+    "max": "{field} must be at most {max}",
+    "isIn": "{field} must be one of: {values}",
+    "isEnum": "{field} must be one of: {values}",
+    "matches": "{field} has an invalid format",
+    "pin": "PIN must be 6 digits",
+    "otpPurpose": "purpose must be one of: {values}",
+    "contentType": "contentType must be one of: {values}",
+    "keyRequired": "key is required"
+  },
+  "auth": {
+    "token": {
+      "missing": "No token provided",
+      "expired": "Token expired",
+      "invalid": "Invalid token"
+    },
+    "account": {
+      "suspended": "Your account is suspended, please contact an admin",
+      "inactive": "Account is inactive, please contact an admin",
+      "notActive": "Account is not active"
+    },
+    "otp": {
+      "sent": "A new OTP code has been sent",
+      "cooldown": "Wait {seconds} seconds before requesting a new code",
+      "invalidOrExpired": "OTP code is invalid or has expired",
+      "tooManyAttempts": "OTP code has exceeded the attempt limit, request a new code",
+      "wrong": "Incorrect OTP code",
+      "sendFailed": "Failed to send OTP code, please try again later"
+    },
+    "register": {
+      "tokenInvalidOrExpired": "Your sign-up session has expired. Please start again",
+      "tokenInvalid": "Your sign-up session has expired. Please start again"
+    },
+    "pin": {
+      "notEnabled": "PIN is not enabled",
+      "locked": "PIN is locked due to too many failed attempts. Try again in {minutes} minutes",
+      "wrong": "Incorrect PIN, {remaining} attempts left",
+      "weak": "PIN is too easy to guess, avoid sequential or repeated digits",
+      "currentRequired": "Enter your current PIN to change it",
+      "tokenMissing": "Your verification session has expired. Please start again",
+      "tokenInvalid": "Your verification session has expired. Please start again",
+      "tokenInvalidOrExpired": "Your verification session has expired. Please start again",
+      "resetSent": "A PIN reset code has been sent to your email",
+      "verificationSent": "A verification code has been sent to your email",
+      "resetDone": "PIN reset successfully",
+      "enabled": "PIN enabled successfully",
+      "changed": "PIN changed successfully",
+      "removed": "PIN disabled successfully",
+      "policyUpdated": "PIN policy updated"
+    },
+    "session": {
+      "refreshMissing": "Refresh token not found",
+      "refreshInvalid": "Invalid refresh token",
+      "refreshRace": "Token already refreshed by another session",
+      "expired": "Session expired, please login again",
+      "refreshed": "Token refreshed",
+      "loggedOut": "Logout success",
+      "notFound": "Session not found",
+      "cannotRevokeCurrent": "Cannot revoke the current active session",
+      "revoked": "Session revoked",
+      "othersRevoked": "All other sessions revoked"
+    },
+    "device": {
+      "notFound": "Device not found",
+      "revoked": "Device removed from the trusted list"
+    },
+    "google": {
+      "notConfigured": "Google login is not configured",
+      "stateMissing": "OAuth state not found",
+      "stateInvalid": "OAuth state is invalid or has expired",
+      "codeMissing": "Google authorization code not found",
+      "authFailed": "Failed to authenticate with Google",
+      "profileFailed": "Failed to fetch Google profile",
+      "noEmail": "Google account has no email"
+    },
+    "password": {
+      "mismatch": "Password and confirmation do not match",
+      "invalidCredentials": "Incorrect email or password",
+      "currentRequired": "Current password is required",
+      "currentWrong": "Current password is incorrect",
+      "sameAsCurrent": "The new password must differ from the current one",
+      "set": "Password created",
+      "changed": "Password changed"
+    },
+    "login": {
+      "lockedOut": "Too many failed sign-in attempts. Try again in {minutes} minutes"
+    }
+  },
+  "user": {
+    "notFound": "User not found",
+    "cannotManageRole": "You are not allowed to manage users with this role",
+    "cannotAssignRole": "You are not allowed to assign this role",
+    "cannotChangeSelf": "You cannot change your own role or status",
+    "cannotDeleteSelf": "You cannot delete your own account",
+    "deleted": "User deleted"
+  },
+  "translation": {
+    "idRequired": "An Indonesian (id) translation is required",
+    "localeInvalid": "Unsupported translation language: {locale}",
+    "duplicate": "Translation language must not repeat: {locale}"
+  },
+  "upload": {
+    "fileMissing": "No file found in the request",
+    "tooLarge": "Maximum file size is {max}MB",
+    "unsupportedType": "Unsupported file type: {type}",
+    "invalidType": "Invalid file type: {type}",
+    "typeMismatch": "File type does not match its actual content",
+    "validateFailed": "Failed to validate file type",
+    "notFound": "File not found",
+    "notOwner": "You cannot delete another user's file",
+    "presignUnsupported": "Presigned URLs are only available for the R2 provider. Set STORAGE_PROVIDER=r2",
+    "deleted": "File deleted"
+  },
+  "mail": {
+    "otpSubject": {
+      "REGISTER": "{code} is your Teman Ngobrol sign-up code",
+      "LOGIN": "{code} is your Teman Ngobrol login code",
+      "SET_PIN": "{code} is your Teman Ngobrol PIN setup code",
+      "REMOVE_PIN": "{code} is your Teman Ngobrol PIN removal code",
+      "RESET_PIN": "{code} is your Teman Ngobrol PIN reset code"
+    },
+    "securityAlertSubject": "Security Alert — Teman Ngobrol",
+    "notice": {
+      "pinEnabled": {
+        "title": "PIN enabled",
+        "body": "A security PIN was just enabled on your account. If this wasn't you, contact us immediately."
+      },
+      "pinChanged": {
+        "title": "Your PIN was changed",
+        "body": "Your account PIN was just changed. If this wasn't you, contact us immediately."
+      },
+      "pinReset": {
+        "title": "Your PIN was reset",
+        "body": "Your account PIN was just reset via email verification. All other sessions have been signed out. If this wasn't you, contact us immediately."
+      },
+      "pinRemoved": {
+        "title": "PIN disabled",
+        "body": "The security PIN on your account was just disabled. If this wasn't you, contact us immediately."
+      },
+      "passwordSet": {
+        "title": "Password created",
+        "body": "A password was just created for your account. If this wasn't you, contact us immediately."
+      },
+      "passwordChanged": {
+        "title": "Your password was changed",
+        "body": "Your account password was just changed. If this wasn't you, contact us immediately."
+      },
+      "newDevice": {
+        "title": "Login from a new device",
+        "body": "Hi {name}, a login was detected from {device}. If this wasn't you, revoke that device from your account security settings."
+      }
+    },
+    "otpPreheader": "Valid for 5 minutes, single use. Never share this code with anyone.",
+    "brand": "Teman Ngobrol",
+    "renewal": {
+      "title": "Your subscription is ending soon",
+      "body": "The subscription for {merchant} ends in {days} days. Renew now to keep your merchant running without interruption:\n{url}"
+    },
+    "invitationSubject": "Invitation to join {merchant} on Teman Ngobrol",
+    "invitationRole": {
+      "OWNER": "Owner",
+      "MANAGER": "Manager",
+      "STAFF": "Staff"
+    }
+  },
+  "device": {
+    "unknown": "Unknown device",
+    "unknownIp": "Unknown IP",
+    "on": "{browser} on {os}"
+  },
+  "promotion": {
+    "discountNotFound": "Discount not found",
+    "voucherNotFound": "Voucher not found",
+    "voucherCodeTaken": "Voucher code is already taken",
+    "percentRange": "Percent must be between 1 and 100",
+    "valueRange": "Value must be greater than 0 and within the supported limit",
+    "discountInUse": "The discount is still applied to {count} plan prices. Detach it or deactivate it first",
+    "priceNotFound": "Plan price not found",
+    "freePriceNotAllowed": "Free plan prices cannot be discounted",
+    "priceHasDiscount": "These plan prices already use another discount: {prices}. Confirm to replace it",
+    "targetsConflict": "The same price cannot be attached and detached at once",
+    "targetTypeMismatch": "A discount targeting {target} cannot be applied to plan prices",
+    "windowInvalid": "The end date must be after the start date",
+    "usageLimitBelowUsed": "Usage limit cannot be below current usage ({used})"
+  },
+  "merchant": {
+    "notFound": "Merchant not found",
+    "slugTaken": "Merchant slug is already taken",
+    "slugReserved": "This merchant slug is reserved",
+    "scopeRequired": "This admin has no merchant assigned; a SUPERADMIN must set it first",
+    "forbidden": "This merchant is outside your account scope",
+    "ownerNotFound": "The owner has no account yet. Ask them to sign up first",
+    "ownerInactive": "The owner account is not active",
+    "claimCodeInvalid": "The claim code is invalid, unpaid, or already used",
+    "claimOwnerMismatch": "The owner email does not match the email recorded on this order",
+    "outletLimitReached": "The outlet limit for the {plan} plan has been reached ({limit}). Upgrade your plan to add more outlets",
+    "logoInvalid": "The logo must be a file you uploaded yourself.",
+    "limitReached": "The merchant limit for the {plan} plan has been reached ({limit}). Upgrade your plan to add more",
+    "roleNotAllowed": "Your role is not allowed to do this",
+    "outletNotFound": "Outlet not found",
+    "lastOutlet": "A merchant must keep at least one active outlet",
+    "addressIncomplete": "This outlet has no address yet; provide street, village, and location",
+    "memberNotFound": "Member not found",
+    "memberExists": "This person is already a member with the same scope",
+    "memberEmailNotFound": "This email has no account yet. Ask them to sign up first",
+    "memberEmailInactive": "This person's account is not active",
+    "lastOwner": "A merchant must keep at least one business-wide owner",
+    "staffLimitReached": "The staff limit for the {plan} plan is reached ({limit}). Upgrade the plan to add staff",
+    "customerNotFound": "Customer not found at this merchant",
+    "freePlanUsed": "This account has used up its free merchants on the {plan} plan ({limit}). Choose a paid plan for your next merchant.",
+    "invitationExists": "This email already has a pending invitation with the same scope",
+    "invitationNotFound": "Invitation not found",
+    "invitationClosed": "This invitation is no longer valid",
+    "invitationEmailMismatch": "This invitation is for another email. Sign in with the invited email",
+    "invitationResendTooSoon": "Please wait a moment before resending the invitation"
+  },
+  "plan": {
+    "freeMissing": "The FREE plan has not been set up",
+    "notFound": "Plan not found",
+    "freeRequired": "The FREE plan cannot be deactivated because new merchants start on it",
+    "inUse": "The plan is still used by {count} merchants, so it cannot be deactivated yet",
+    "codeTaken": "Plan code is already taken",
+    "monthlyRequired": "A monthly price is required",
+    "limitUnknown": "Quota type {key} is unknown or inactive",
+    "limitValueInvalid": "The {key} quota must be a whole number from 0 to 1,000,000, or empty for unlimited",
+    "limitKeyTaken": "Quota key is already taken",
+    "limitBuiltin": "A built-in quota cannot be deleted or deactivated because the code reads it",
+    "limitNotFound": "Quota type not found",
+    "priceDuplicate": "A price interval cannot appear twice in one request",
+    "fallbackInvalid": "The fallback plan must be an active standard plan",
+    "fallbackRequired": "The fallback plan cannot be deactivated; make another plan the fallback first"
+  },
+  "geo": {
+    "provinceNotFound": "Province not found",
+    "cityNotFound": "City not found",
+    "districtNotFound": "District not found",
+    "subdistrictNotFound": "Village not found"
+  },
+  "address": {
+    "notFound": "Address not found",
+    "limitReached": "Maximum of 5 active addresses per account",
+    "domicileLimitReached": "Maximum of 1 domicile address per account",
+    "shippingLimitReached": "Maximum of 5 shipping addresses per account",
+    "coordinatesPair": "Latitude and longitude must be sent together"
+  },
+  "checkout": {
+    "planNotFound": "Plan or period is not available",
+    "voucherNotFound": "Voucher code not found",
+    "voucherNotActive": "This voucher does not apply to plan purchases or is not active",
+    "voucherMinSubtotal": "This voucher requires a minimum bill of Rp{min}",
+    "voucherNothingToDiscount": "This voucher cannot be used because the order total is already Rp 0",
+    "voucherNoStack": "This voucher cannot be combined with the running discount",
+    "voucherExhausted": "This voucher has run out",
+    "voucherUserLimit": "You have reached the usage limit for this voucher",
+    "voucherAlreadySet": "This order already has a voucher. Remove it first to replace it",
+    "orderNotFound": "Order not found",
+    "orderNotOpen": "This order can no longer be paid (paid, expired, or canceled)",
+    "paymentNotFound": "Payment not found",
+    "claimForbidden": "This order does not belong to your account",
+    "claimUnavailable": "This order is not paid yet or was already used to create a merchant",
+    "freeNoVoucher": "The FREE plan does not take a voucher",
+    "renewalNotYet": "Renewal can only be requested in the last {days} days of the period",
+    "renewalUnavailable": "This subscription cannot be renewed right now",
+    "upgradeUnavailable": "The plan can only be upgraded while a paid subscription is running",
+    "upgradeNotHigher": "Choose a plan higher than your current plan",
+    "freePlanUsed": "This account has used up its free merchants on this plan. Choose a paid plan for your next merchant."
+  },
+  "order": {
+    "notFound": "Order not found",
+    "notCancelable": "Only orders waiting for payment (PENDING) can be canceled",
+    "invoiceNotFound": "Invoice not found",
+    "invoiceNotReissuable": "The invoice cannot be reissued: only ISSUED invoices on PENDING orders. A paid invoice is final"
+  },
+  "event": {
+    "notFound": "Event not found",
+    "variantNotFound": "Selected event ticket option is not available",
+    "registrationClosed": "Registration for this event is closed",
+    "alreadyRegistered": "You are already registered for this event",
+    "quotaFull": "Tickets for this option are sold out",
+    "invalidSchedule": "Event end time must be after start time",
+    "slugTaken": "Event slug is already taken",
+    "deleted": "Event deleted"
+  },
+  "merchandise": {
+    "notFound": "Merchandise not found",
+    "variantNotFound": "Selected merchandise option is not available",
+    "insufficientStock": "Insufficient stock for the selected option",
+    "slugTaken": "Merchandise slug is already taken",
+    "deleted": "Merchandise deleted"
+  }
+}

@@ -1,5 +1,10 @@
-# Object file
-*.o
+node_modules
+docker
+dist
+.env
+.env.*
+!.env.example
+.DS_Store
 
-# Ada Library Information
-*.ali
+# macOS
+.DS_Store
