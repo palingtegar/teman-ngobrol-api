@@ -25,6 +25,50 @@ export const AddressPurpose = {
 export type AddressPurpose = (typeof AddressPurpose)[keyof typeof AddressPurpose]
 
 
+export const ArticleType = {
+  ARTICLE: 'ARTICLE',
+  CAMPUS: 'CAMPUS'
+} as const
+
+export type ArticleType = (typeof ArticleType)[keyof typeof ArticleType]
+
+
+export const ArticleStatus = {
+  DRAFT: 'DRAFT',
+  NEED_REVIEW: 'NEED_REVIEW',
+  SCHEDULED: 'SCHEDULED',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ArticleStatus = (typeof ArticleStatus)[keyof typeof ArticleStatus]
+
+
+export const SchemaOrgAuthorType = {
+  PERSON: 'PERSON',
+  ORGANIZATION: 'ORGANIZATION'
+} as const
+
+export type SchemaOrgAuthorType = (typeof SchemaOrgAuthorType)[keyof typeof SchemaOrgAuthorType]
+
+
+export const TagFacet = {
+  GENERAL: 'GENERAL',
+  COUNTRY: 'COUNTRY',
+  PROGRAM: 'PROGRAM'
+} as const
+
+export type TagFacet = (typeof TagFacet)[keyof typeof TagFacet]
+
+
+export const ArticleLinkKind = {
+  RELATED: 'RELATED',
+  SEE_ALSO: 'SEE_ALSO'
+} as const
+
+export type ArticleLinkKind = (typeof ArticleLinkKind)[keyof typeof ArticleLinkKind]
+
+
 export const AuthProvider = {
   LOCAL: 'LOCAL',
   GOOGLE: 'GOOGLE'
@@ -126,6 +170,18 @@ export const VoucherRedemptionStatus = {
 } as const
 
 export type VoucherRedemptionStatus = (typeof VoucherRedemptionStatus)[keyof typeof VoucherRedemptionStatus]
+
+
+export const Continent = {
+  ASIA: 'ASIA',
+  EUROPE: 'EUROPE',
+  NORTH_AMERICA: 'NORTH_AMERICA',
+  SOUTH_AMERICA: 'SOUTH_AMERICA',
+  AFRICA: 'AFRICA',
+  OCEANIA: 'OCEANIA'
+} as const
+
+export type Continent = (typeof Continent)[keyof typeof Continent]
 
 
 export const ProductType = {

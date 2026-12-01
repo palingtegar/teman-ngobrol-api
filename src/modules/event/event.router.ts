@@ -8,6 +8,7 @@ import { validateIdParam } from "../../middleware/validate-id-param.middleware";
 import { validateQuery } from "../../middleware/validate-query.middleware";
 import { validateBody } from "../../middleware/validation.middleware";
 import { CreateEventDTO } from "./dto/create-event.dto";
+import { GetEventCalendarDTO } from "./dto/get-event-calendar.dto";
 import { GetAdminEventsDTO, GetEventsDTO } from "./dto/get-events.dto";
 import { GetMyTicketsDTO } from "./dto/get-my-tickets.dto";
 import { RegisterEventDTO } from "./dto/register-event.dto";
@@ -18,7 +19,7 @@ import { EventController } from "./event.controller";
  * Katalog Event & pendaftaran tiket, dipasang di `/events`.
  * - Publik: daftar, kategori, & detail event `PUBLISHED` (tanpa `meetingUrl`).
  * - Login: daftar E-Ticket milik sendiri (`/mine/tickets`) & daftar event (`/:slug/register`).
- * - Admin/Superadmin: kelola semua event (`/admin`, `/admin/stats`, `/admin/:id`, POST/PATCH/DELETE).
+ * - Admin/Superadmin: kelola semua event (`/admin`, `/admin/stats`, `/admin/calendar`, `/admin/:id`, POST/PATCH/DELETE).
  */
 @autoInjectable()
 export class EventRouter {
@@ -72,6 +73,13 @@ export class EventRouter {
       auth,
       staff,
       this.eventController.getAdminEventStats,
+    );
+    this.router.get(
+      "/admin/calendar",
+      auth,
+      staff,
+      validateQuery(GetEventCalendarDTO),
+      this.eventController.getAdminEventCalendar,
     );
     this.router.get(
       "/admin/:id",

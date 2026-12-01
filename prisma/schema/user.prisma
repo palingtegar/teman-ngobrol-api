@@ -54,6 +54,8 @@ model User {
   // Promotion & Billing
   discountsCreated    Discount[]          @relation("DiscountCreator")
   vouchersCreated     Voucher[]           @relation("VoucherCreator")
+  articlesAuthored    Article[]           @relation("ArticleAuthor")
+  articlesReviewed    Article[]           @relation("ArticleReviewer")
   ordersCreated       Order[]             @relation("OrderCreator")
   invoicesIssued      Invoice[]           @relation("InvoiceIssuer")
   orderEvents         OrderEvent[]        @relation("OrderEventActor")

@@ -18,7 +18,7 @@
   - `product.prisma` — Unified `Product` (`TICKET | DIGITAL_PRODUCT | MERCH`), `ProductVariant` (dengan `discountId` untuk diskon 100% event gratis), `EventDetail`, `EventSpeaker`, `ProductAsset`, `Entitlement`.
   - `promotion.prisma` — `Discount` & `Voucher` menargetkan `TICKET | DIGITAL_PRODUCT | MERCH`.
   - `billing.prisma` — `Order` (`shippingAmount`, `shippingAddressSnapshot`), `OrderItem` (`productId`, `variantId`, `entitlements`), `Payment` (termasuk `PaymentMethod.DISCOUNT_FULL`), `Invoice`.
-  - `article.prisma` — Diparkir (commented out) untuk Phase 2.
+  - `article.prisma` — Aktif: type ARTICLE (blog) & CAMPUS (isi halaman kampus via `Campus.articleId`), `ArticleCampus` untuk artikel terkait; isi = dokumen Tiptap (`bodyJson`) yang dirender API ke HTML (`src/modules/article/article-body.ts`).
 - **Migrasi & Seed**:
   - Migrasi awal `20261129091109_init` terpasang (31 domain tables).
   - Wilayah Indonesia ter-seed (`npm run seed:wilayah`: 38 provinsi, 514 kota/kab, 7.285 kecamatan, 83.762 kelurahan).

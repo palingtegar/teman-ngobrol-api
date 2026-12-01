@@ -322,7 +322,8 @@
     "quotaFull": "Kuota tiket untuk pilihan ini sudah penuh",
     "invalidSchedule": "Waktu selesai event harus setelah waktu mulai",
     "slugTaken": "Slug event sudah dipakai",
-    "deleted": "Event berhasil dihapus"
+    "deleted": "Event berhasil dihapus",
+    "calendarRange": "Rentang kalender harus 1 sampai {max} hari"
   },
   "merchandise": {
     "notFound": "Merchandise tidak ditemukan",
@@ -333,5 +334,31 @@
   },
   "product": {
     "stockBelowSold": "Stok varian {name} tidak boleh kurang dari jumlah terjual ({sold})"
+  },
+  "category": {
+    "notFound": "Kategori tidak ditemukan",
+    "slugTaken": "Slug kategori sudah dipakai",
+    "invalidParent": "Induk harus kategori level atas yang masih ada",
+    "typeMismatch": "Jenis produk subkategori harus sama dengan induknya",
+    "hasChildren": "Kategori masih punya subkategori; pindahkan atau hapus dulu subkategorinya",
+    "deleted": "Kategori berhasil dihapus"
+  },
+  "campus": {
+    "notFound": "Kampus tidak ditemukan",
+    "slugTaken": "Slug kampus sudah dipakai",
+    "articleTaken": "Artikel ini sudah ditautkan ke kampus lain",
+    "articleNotFound": "Artikel tidak ditemukan",
+    "articleTypeMismatch": "Hanya artikel jenis profil kampus yang bisa ditautkan",
+    "deleted": "Kampus berhasil dihapus"
+  },
+  "article": {
+    "notFound": "Artikel tidak ditemukan",
+    "slugTaken": "Slug artikel sudah dipakai",
+    "invalidBody": "Isi artikel tidak valid",
+    "typeFieldMismatch": "Kampus halaman hanya untuk artikel jenis kampus; kampus terkait hanya untuk artikel biasa",
+    "campusNotFound": "Kampus tidak ditemukan",
+    "campusTaken": "Kampus ini sudah punya artikel profil",
+    "scheduleRequired": "Waktu terbit wajib diisi untuk artikel terjadwal",
+    "deleted": "Artikel berhasil dihapus"
   }
 }

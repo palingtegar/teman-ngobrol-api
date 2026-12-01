@@ -336,6 +336,8 @@ export type UserWhereInput = {
   entitlements?: Prisma.EntitlementListRelationFilter
   discountsCreated?: Prisma.DiscountListRelationFilter
   vouchersCreated?: Prisma.VoucherListRelationFilter
+  articlesAuthored?: Prisma.ArticleListRelationFilter
+  articlesReviewed?: Prisma.ArticleListRelationFilter
   ordersCreated?: Prisma.OrderListRelationFilter
   invoicesIssued?: Prisma.InvoiceListRelationFilter
   orderEvents?: Prisma.OrderEventListRelationFilter
@@ -375,6 +377,8 @@ export type UserOrderByWithRelationInput = {
   entitlements?: Prisma.EntitlementOrderByRelationAggregateInput
   discountsCreated?: Prisma.DiscountOrderByRelationAggregateInput
   vouchersCreated?: Prisma.VoucherOrderByRelationAggregateInput
+  articlesAuthored?: Prisma.ArticleOrderByRelationAggregateInput
+  articlesReviewed?: Prisma.ArticleOrderByRelationAggregateInput
   ordersCreated?: Prisma.OrderOrderByRelationAggregateInput
   invoicesIssued?: Prisma.InvoiceOrderByRelationAggregateInput
   orderEvents?: Prisma.OrderEventOrderByRelationAggregateInput
@@ -417,6 +421,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   entitlements?: Prisma.EntitlementListRelationFilter
   discountsCreated?: Prisma.DiscountListRelationFilter
   vouchersCreated?: Prisma.VoucherListRelationFilter
+  articlesAuthored?: Prisma.ArticleListRelationFilter
+  articlesReviewed?: Prisma.ArticleListRelationFilter
   ordersCreated?: Prisma.OrderListRelationFilter
   invoicesIssued?: Prisma.InvoiceListRelationFilter
   orderEvents?: Prisma.OrderEventListRelationFilter
@@ -505,6 +511,8 @@ export type UserCreateInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -544,6 +552,8 @@ export type UserUncheckedCreateInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -582,6 +592,8 @@ export type UserUpdateInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -621,6 +633,8 @@ export type UserUncheckedUpdateInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -786,6 +800,38 @@ export type UserUpdateOneRequiredWithoutAddressesNestedInput = {
   upsert?: Prisma.UserUpsertWithoutAddressesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAddressesInput, Prisma.UserUpdateWithoutAddressesInput>, Prisma.UserUncheckedUpdateWithoutAddressesInput>
+}
+
+export type UserCreateNestedOneWithoutArticlesAuthoredInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutArticlesAuthoredInput, Prisma.UserUncheckedCreateWithoutArticlesAuthoredInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutArticlesAuthoredInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutArticlesReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutArticlesReviewedInput, Prisma.UserUncheckedCreateWithoutArticlesReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutArticlesReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutArticlesAuthoredNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutArticlesAuthoredInput, Prisma.UserUncheckedCreateWithoutArticlesAuthoredInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutArticlesAuthoredInput
+  upsert?: Prisma.UserUpsertWithoutArticlesAuthoredInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutArticlesAuthoredInput, Prisma.UserUpdateWithoutArticlesAuthoredInput>, Prisma.UserUncheckedUpdateWithoutArticlesAuthoredInput>
+}
+
+export type UserUpdateOneWithoutArticlesReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutArticlesReviewedInput, Prisma.UserUncheckedCreateWithoutArticlesReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutArticlesReviewedInput
+  upsert?: Prisma.UserUpsertWithoutArticlesReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutArticlesReviewedInput, Prisma.UserUpdateWithoutArticlesReviewedInput>, Prisma.UserUncheckedUpdateWithoutArticlesReviewedInput>
 }
 
 export type UserCreateNestedOneWithoutAuthProvidersInput = {
@@ -1089,6 +1135,8 @@ export type UserCreateWithoutAddressesInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -1127,6 +1175,8 @@ export type UserUncheckedCreateWithoutAddressesInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -1180,6 +1230,8 @@ export type UserUpdateWithoutAddressesInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -1218,6 +1270,356 @@ export type UserUncheckedUpdateWithoutAddressesInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
+  ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
+  paymentsPaid?: Prisma.PaymentUncheckedUpdateManyWithoutPaidByNestedInput
+  paymentsConfirmed?: Prisma.PaymentUncheckedUpdateManyWithoutConfirmedByNestedInput
+  voucherRedemptions?: Prisma.VoucherRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutArticlesAuthoredInput = {
+  publicId?: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  pinPolicy?: $Enums.PinPolicy
+  pinFailedAttempts?: number
+  pinLockedUntil?: Date | string | null
+  fullName?: string | null
+  displayName?: string | null
+  phone?: string | null
+  avatarUrl?: string | null
+  locale?: string
+  role?: $Enums.Role
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authProviders?: Prisma.UserAuthProviderCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  otps?: Prisma.OtpCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  trustedDevices?: Prisma.TrustedDeviceCreateNestedManyWithoutUserInput
+  files?: Prisma.UserFileCreateNestedManyWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  productsCreated?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  speakerAt?: Prisma.EventSpeakerCreateNestedManyWithoutUserInput
+  entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
+  discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
+  vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
+  ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
+  paymentsPaid?: Prisma.PaymentCreateNestedManyWithoutPaidByInput
+  paymentsConfirmed?: Prisma.PaymentCreateNestedManyWithoutConfirmedByInput
+  voucherRedemptions?: Prisma.VoucherRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutArticlesAuthoredInput = {
+  id?: number
+  publicId?: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  pinPolicy?: $Enums.PinPolicy
+  pinFailedAttempts?: number
+  pinLockedUntil?: Date | string | null
+  fullName?: string | null
+  displayName?: string | null
+  phone?: string | null
+  avatarUrl?: string | null
+  locale?: string
+  role?: $Enums.Role
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authProviders?: Prisma.UserAuthProviderUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  otps?: Prisma.OtpUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  trustedDevices?: Prisma.TrustedDeviceUncheckedCreateNestedManyWithoutUserInput
+  files?: Prisma.UserFileUncheckedCreateNestedManyWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  productsCreated?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  speakerAt?: Prisma.EventSpeakerUncheckedCreateNestedManyWithoutUserInput
+  entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
+  discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
+  vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
+  ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
+  paymentsPaid?: Prisma.PaymentUncheckedCreateNestedManyWithoutPaidByInput
+  paymentsConfirmed?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfirmedByInput
+  voucherRedemptions?: Prisma.VoucherRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutArticlesAuthoredInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutArticlesAuthoredInput, Prisma.UserUncheckedCreateWithoutArticlesAuthoredInput>
+}
+
+export type UserCreateWithoutArticlesReviewedInput = {
+  publicId?: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  pinPolicy?: $Enums.PinPolicy
+  pinFailedAttempts?: number
+  pinLockedUntil?: Date | string | null
+  fullName?: string | null
+  displayName?: string | null
+  phone?: string | null
+  avatarUrl?: string | null
+  locale?: string
+  role?: $Enums.Role
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authProviders?: Prisma.UserAuthProviderCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  otps?: Prisma.OtpCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptCreateNestedManyWithoutUserInput
+  trustedDevices?: Prisma.TrustedDeviceCreateNestedManyWithoutUserInput
+  files?: Prisma.UserFileCreateNestedManyWithoutUserInput
+  addresses?: Prisma.UserAddressCreateNestedManyWithoutUserInput
+  productsCreated?: Prisma.ProductCreateNestedManyWithoutCreatedByInput
+  speakerAt?: Prisma.EventSpeakerCreateNestedManyWithoutUserInput
+  entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
+  discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
+  vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
+  orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
+  paymentsPaid?: Prisma.PaymentCreateNestedManyWithoutPaidByInput
+  paymentsConfirmed?: Prisma.PaymentCreateNestedManyWithoutConfirmedByInput
+  voucherRedemptions?: Prisma.VoucherRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutArticlesReviewedInput = {
+  id?: number
+  publicId?: string
+  email: string
+  passwordHash?: string | null
+  pinHash?: string | null
+  pinPolicy?: $Enums.PinPolicy
+  pinFailedAttempts?: number
+  pinLockedUntil?: Date | string | null
+  fullName?: string | null
+  displayName?: string | null
+  phone?: string | null
+  avatarUrl?: string | null
+  locale?: string
+  role?: $Enums.Role
+  status?: $Enums.UserStatus
+  deletedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authProviders?: Prisma.UserAuthProviderUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  otps?: Prisma.OtpUncheckedCreateNestedManyWithoutUserInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedCreateNestedManyWithoutUserInput
+  trustedDevices?: Prisma.TrustedDeviceUncheckedCreateNestedManyWithoutUserInput
+  files?: Prisma.UserFileUncheckedCreateNestedManyWithoutUserInput
+  addresses?: Prisma.UserAddressUncheckedCreateNestedManyWithoutUserInput
+  productsCreated?: Prisma.ProductUncheckedCreateNestedManyWithoutCreatedByInput
+  speakerAt?: Prisma.EventSpeakerUncheckedCreateNestedManyWithoutUserInput
+  entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
+  discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
+  vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
+  invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
+  orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
+  paymentsPaid?: Prisma.PaymentUncheckedCreateNestedManyWithoutPaidByInput
+  paymentsConfirmed?: Prisma.PaymentUncheckedCreateNestedManyWithoutConfirmedByInput
+  voucherRedemptions?: Prisma.VoucherRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutArticlesReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutArticlesReviewedInput, Prisma.UserUncheckedCreateWithoutArticlesReviewedInput>
+}
+
+export type UserUpsertWithoutArticlesAuthoredInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutArticlesAuthoredInput, Prisma.UserUncheckedUpdateWithoutArticlesAuthoredInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutArticlesAuthoredInput, Prisma.UserUncheckedCreateWithoutArticlesAuthoredInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutArticlesAuthoredInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutArticlesAuthoredInput, Prisma.UserUncheckedUpdateWithoutArticlesAuthoredInput>
+}
+
+export type UserUpdateWithoutArticlesAuthoredInput = {
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinPolicy?: Prisma.EnumPinPolicyFieldUpdateOperationsInput | $Enums.PinPolicy
+  pinFailedAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  pinLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authProviders?: Prisma.UserAuthProviderUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  otps?: Prisma.OtpUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  trustedDevices?: Prisma.TrustedDeviceUpdateManyWithoutUserNestedInput
+  files?: Prisma.UserFileUpdateManyWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  productsCreated?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  speakerAt?: Prisma.EventSpeakerUpdateManyWithoutUserNestedInput
+  entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
+  discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
+  vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
+  ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
+  paymentsPaid?: Prisma.PaymentUpdateManyWithoutPaidByNestedInput
+  paymentsConfirmed?: Prisma.PaymentUpdateManyWithoutConfirmedByNestedInput
+  voucherRedemptions?: Prisma.VoucherRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutArticlesAuthoredInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinPolicy?: Prisma.EnumPinPolicyFieldUpdateOperationsInput | $Enums.PinPolicy
+  pinFailedAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  pinLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authProviders?: Prisma.UserAuthProviderUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  otps?: Prisma.OtpUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  trustedDevices?: Prisma.TrustedDeviceUncheckedUpdateManyWithoutUserNestedInput
+  files?: Prisma.UserFileUncheckedUpdateManyWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  productsCreated?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  speakerAt?: Prisma.EventSpeakerUncheckedUpdateManyWithoutUserNestedInput
+  entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
+  discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
+  vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
+  ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
+  orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
+  paymentsPaid?: Prisma.PaymentUncheckedUpdateManyWithoutPaidByNestedInput
+  paymentsConfirmed?: Prisma.PaymentUncheckedUpdateManyWithoutConfirmedByNestedInput
+  voucherRedemptions?: Prisma.VoucherRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutArticlesReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutArticlesReviewedInput, Prisma.UserUncheckedUpdateWithoutArticlesReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutArticlesReviewedInput, Prisma.UserUncheckedCreateWithoutArticlesReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutArticlesReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutArticlesReviewedInput, Prisma.UserUncheckedUpdateWithoutArticlesReviewedInput>
+}
+
+export type UserUpdateWithoutArticlesReviewedInput = {
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinPolicy?: Prisma.EnumPinPolicyFieldUpdateOperationsInput | $Enums.PinPolicy
+  pinFailedAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  pinLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authProviders?: Prisma.UserAuthProviderUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  otps?: Prisma.OtpUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUpdateManyWithoutUserNestedInput
+  trustedDevices?: Prisma.TrustedDeviceUpdateManyWithoutUserNestedInput
+  files?: Prisma.UserFileUpdateManyWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUpdateManyWithoutUserNestedInput
+  productsCreated?: Prisma.ProductUpdateManyWithoutCreatedByNestedInput
+  speakerAt?: Prisma.EventSpeakerUpdateManyWithoutUserNestedInput
+  entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
+  discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
+  vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
+  invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
+  orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
+  paymentsPaid?: Prisma.PaymentUpdateManyWithoutPaidByNestedInput
+  paymentsConfirmed?: Prisma.PaymentUpdateManyWithoutConfirmedByNestedInput
+  voucherRedemptions?: Prisma.VoucherRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutArticlesReviewedInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  publicId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pinPolicy?: Prisma.EnumPinPolicyFieldUpdateOperationsInput | $Enums.PinPolicy
+  pinFailedAttempts?: Prisma.IntFieldUpdateOperationsInput | number
+  pinLockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locale?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authProviders?: Prisma.UserAuthProviderUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  otps?: Prisma.OtpUncheckedUpdateManyWithoutUserNestedInput
+  loginAttempts?: Prisma.LoginAttemptUncheckedUpdateManyWithoutUserNestedInput
+  trustedDevices?: Prisma.TrustedDeviceUncheckedUpdateManyWithoutUserNestedInput
+  files?: Prisma.UserFileUncheckedUpdateManyWithoutUserNestedInput
+  addresses?: Prisma.UserAddressUncheckedUpdateManyWithoutUserNestedInput
+  productsCreated?: Prisma.ProductUncheckedUpdateManyWithoutCreatedByNestedInput
+  speakerAt?: Prisma.EventSpeakerUncheckedUpdateManyWithoutUserNestedInput
+  entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
+  discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
+  vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -1255,6 +1657,8 @@ export type UserCreateWithoutAuthProvidersInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -1293,6 +1697,8 @@ export type UserUncheckedCreateWithoutAuthProvidersInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -1346,6 +1752,8 @@ export type UserUpdateWithoutAuthProvidersInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -1384,6 +1792,8 @@ export type UserUncheckedUpdateWithoutAuthProvidersInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -1421,6 +1831,8 @@ export type UserCreateWithoutOtpsInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -1459,6 +1871,8 @@ export type UserUncheckedCreateWithoutOtpsInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -1512,6 +1926,8 @@ export type UserUpdateWithoutOtpsInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -1550,6 +1966,8 @@ export type UserUncheckedUpdateWithoutOtpsInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -1587,6 +2005,8 @@ export type UserCreateWithoutSessionsInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -1625,6 +2045,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -1678,6 +2100,8 @@ export type UserUpdateWithoutSessionsInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -1716,6 +2140,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -1753,6 +2179,8 @@ export type UserCreateWithoutTrustedDevicesInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -1791,6 +2219,8 @@ export type UserUncheckedCreateWithoutTrustedDevicesInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -1844,6 +2274,8 @@ export type UserUpdateWithoutTrustedDevicesInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -1882,6 +2314,8 @@ export type UserUncheckedUpdateWithoutTrustedDevicesInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -1919,6 +2353,8 @@ export type UserCreateWithoutLoginAttemptsInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -1957,6 +2393,8 @@ export type UserUncheckedCreateWithoutLoginAttemptsInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -2010,6 +2448,8 @@ export type UserUpdateWithoutLoginAttemptsInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -2048,6 +2488,8 @@ export type UserUncheckedUpdateWithoutLoginAttemptsInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -2086,6 +2528,8 @@ export type UserCreateWithoutOrdersCreatedInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
   paymentsPaid?: Prisma.PaymentCreateNestedManyWithoutPaidByInput
@@ -2124,6 +2568,8 @@ export type UserUncheckedCreateWithoutOrdersCreatedInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
   paymentsPaid?: Prisma.PaymentUncheckedCreateNestedManyWithoutPaidByInput
@@ -2177,6 +2623,8 @@ export type UserUpdateWithoutOrdersCreatedInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
   paymentsPaid?: Prisma.PaymentUpdateManyWithoutPaidByNestedInput
@@ -2215,6 +2663,8 @@ export type UserUncheckedUpdateWithoutOrdersCreatedInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
   paymentsPaid?: Prisma.PaymentUncheckedUpdateManyWithoutPaidByNestedInput
@@ -2252,6 +2702,8 @@ export type UserCreateWithoutPaymentsPaidInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -2290,6 +2742,8 @@ export type UserUncheckedCreateWithoutPaymentsPaidInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -2332,6 +2786,8 @@ export type UserCreateWithoutPaymentsConfirmedInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -2370,6 +2826,8 @@ export type UserUncheckedCreateWithoutPaymentsConfirmedInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -2423,6 +2881,8 @@ export type UserUpdateWithoutPaymentsPaidInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -2461,6 +2921,8 @@ export type UserUncheckedUpdateWithoutPaymentsPaidInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -2509,6 +2971,8 @@ export type UserUpdateWithoutPaymentsConfirmedInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -2547,6 +3011,8 @@ export type UserUncheckedUpdateWithoutPaymentsConfirmedInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -2584,6 +3050,8 @@ export type UserCreateWithoutInvoicesIssuedInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
   paymentsPaid?: Prisma.PaymentCreateNestedManyWithoutPaidByInput
@@ -2622,6 +3090,8 @@ export type UserUncheckedCreateWithoutInvoicesIssuedInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
   paymentsPaid?: Prisma.PaymentUncheckedCreateNestedManyWithoutPaidByInput
@@ -2675,6 +3145,8 @@ export type UserUpdateWithoutInvoicesIssuedInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
   paymentsPaid?: Prisma.PaymentUpdateManyWithoutPaidByNestedInput
@@ -2713,6 +3185,8 @@ export type UserUncheckedUpdateWithoutInvoicesIssuedInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
   paymentsPaid?: Prisma.PaymentUncheckedUpdateManyWithoutPaidByNestedInput
@@ -2750,6 +3224,8 @@ export type UserCreateWithoutVoucherRedemptionsInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -2788,6 +3264,8 @@ export type UserUncheckedCreateWithoutVoucherRedemptionsInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -2841,6 +3319,8 @@ export type UserUpdateWithoutVoucherRedemptionsInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -2879,6 +3359,8 @@ export type UserUncheckedUpdateWithoutVoucherRedemptionsInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -2916,6 +3398,8 @@ export type UserCreateWithoutOrderEventsInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   paymentsPaid?: Prisma.PaymentCreateNestedManyWithoutPaidByInput
@@ -2954,6 +3438,8 @@ export type UserUncheckedCreateWithoutOrderEventsInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   paymentsPaid?: Prisma.PaymentUncheckedCreateNestedManyWithoutPaidByInput
@@ -3007,6 +3493,8 @@ export type UserUpdateWithoutOrderEventsInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   paymentsPaid?: Prisma.PaymentUpdateManyWithoutPaidByNestedInput
@@ -3045,6 +3533,8 @@ export type UserUncheckedUpdateWithoutOrderEventsInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   paymentsPaid?: Prisma.PaymentUncheckedUpdateManyWithoutPaidByNestedInput
@@ -3081,6 +3571,8 @@ export type UserCreateWithoutProductsCreatedInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -3119,6 +3611,8 @@ export type UserUncheckedCreateWithoutProductsCreatedInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -3172,6 +3666,8 @@ export type UserUpdateWithoutProductsCreatedInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -3210,6 +3706,8 @@ export type UserUncheckedUpdateWithoutProductsCreatedInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -3247,6 +3745,8 @@ export type UserCreateWithoutSpeakerAtInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -3285,6 +3785,8 @@ export type UserUncheckedCreateWithoutSpeakerAtInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -3338,6 +3840,8 @@ export type UserUpdateWithoutSpeakerAtInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -3376,6 +3880,8 @@ export type UserUncheckedUpdateWithoutSpeakerAtInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -3413,6 +3919,8 @@ export type UserCreateWithoutEntitlementsInput = {
   speakerAt?: Prisma.EventSpeakerCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -3451,6 +3959,8 @@ export type UserUncheckedCreateWithoutEntitlementsInput = {
   speakerAt?: Prisma.EventSpeakerUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -3504,6 +4014,8 @@ export type UserUpdateWithoutEntitlementsInput = {
   speakerAt?: Prisma.EventSpeakerUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -3542,6 +4054,8 @@ export type UserUncheckedUpdateWithoutEntitlementsInput = {
   speakerAt?: Prisma.EventSpeakerUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -3579,6 +4093,8 @@ export type UserCreateWithoutDiscountsCreatedInput = {
   speakerAt?: Prisma.EventSpeakerCreateNestedManyWithoutUserInput
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -3617,6 +4133,8 @@ export type UserUncheckedCreateWithoutDiscountsCreatedInput = {
   speakerAt?: Prisma.EventSpeakerUncheckedCreateNestedManyWithoutUserInput
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -3670,6 +4188,8 @@ export type UserUpdateWithoutDiscountsCreatedInput = {
   speakerAt?: Prisma.EventSpeakerUpdateManyWithoutUserNestedInput
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -3708,6 +4228,8 @@ export type UserUncheckedUpdateWithoutDiscountsCreatedInput = {
   speakerAt?: Prisma.EventSpeakerUncheckedUpdateManyWithoutUserNestedInput
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -3745,6 +4267,8 @@ export type UserCreateWithoutVouchersCreatedInput = {
   speakerAt?: Prisma.EventSpeakerCreateNestedManyWithoutUserInput
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -3783,6 +4307,8 @@ export type UserUncheckedCreateWithoutVouchersCreatedInput = {
   speakerAt?: Prisma.EventSpeakerUncheckedCreateNestedManyWithoutUserInput
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -3836,6 +4362,8 @@ export type UserUpdateWithoutVouchersCreatedInput = {
   speakerAt?: Prisma.EventSpeakerUpdateManyWithoutUserNestedInput
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -3874,6 +4402,8 @@ export type UserUncheckedUpdateWithoutVouchersCreatedInput = {
   speakerAt?: Prisma.EventSpeakerUncheckedUpdateManyWithoutUserNestedInput
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -3911,6 +4441,8 @@ export type UserCreateWithoutFilesInput = {
   entitlements?: Prisma.EntitlementCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventCreateNestedManyWithoutActorInput
@@ -3949,6 +4481,8 @@ export type UserUncheckedCreateWithoutFilesInput = {
   entitlements?: Prisma.EntitlementUncheckedCreateNestedManyWithoutUserInput
   discountsCreated?: Prisma.DiscountUncheckedCreateNestedManyWithoutCreatedByInput
   vouchersCreated?: Prisma.VoucherUncheckedCreateNestedManyWithoutCreatedByInput
+  articlesAuthored?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  articlesReviewed?: Prisma.ArticleUncheckedCreateNestedManyWithoutReviewedByInput
   ordersCreated?: Prisma.OrderUncheckedCreateNestedManyWithoutCreatedByInput
   invoicesIssued?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByInput
   orderEvents?: Prisma.OrderEventUncheckedCreateNestedManyWithoutActorInput
@@ -4002,6 +4536,8 @@ export type UserUpdateWithoutFilesInput = {
   entitlements?: Prisma.EntitlementUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUpdateManyWithoutActorNestedInput
@@ -4040,6 +4576,8 @@ export type UserUncheckedUpdateWithoutFilesInput = {
   entitlements?: Prisma.EntitlementUncheckedUpdateManyWithoutUserNestedInput
   discountsCreated?: Prisma.DiscountUncheckedUpdateManyWithoutCreatedByNestedInput
   vouchersCreated?: Prisma.VoucherUncheckedUpdateManyWithoutCreatedByNestedInput
+  articlesAuthored?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  articlesReviewed?: Prisma.ArticleUncheckedUpdateManyWithoutReviewedByNestedInput
   ordersCreated?: Prisma.OrderUncheckedUpdateManyWithoutCreatedByNestedInput
   invoicesIssued?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByNestedInput
   orderEvents?: Prisma.OrderEventUncheckedUpdateManyWithoutActorNestedInput
@@ -4066,6 +4604,8 @@ export type UserCountOutputType = {
   entitlements: number
   discountsCreated: number
   vouchersCreated: number
+  articlesAuthored: number
+  articlesReviewed: number
   ordersCreated: number
   invoicesIssued: number
   orderEvents: number
@@ -4087,6 +4627,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   entitlements?: boolean | UserCountOutputTypeCountEntitlementsArgs
   discountsCreated?: boolean | UserCountOutputTypeCountDiscountsCreatedArgs
   vouchersCreated?: boolean | UserCountOutputTypeCountVouchersCreatedArgs
+  articlesAuthored?: boolean | UserCountOutputTypeCountArticlesAuthoredArgs
+  articlesReviewed?: boolean | UserCountOutputTypeCountArticlesReviewedArgs
   ordersCreated?: boolean | UserCountOutputTypeCountOrdersCreatedArgs
   invoicesIssued?: boolean | UserCountOutputTypeCountInvoicesIssuedArgs
   orderEvents?: boolean | UserCountOutputTypeCountOrderEventsArgs
@@ -4192,6 +4734,20 @@ export type UserCountOutputTypeCountVouchersCreatedArgs<ExtArgs extends runtime.
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountArticlesAuthoredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ArticleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountArticlesReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ArticleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountOrdersCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrderWhereInput
 }
@@ -4263,6 +4819,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   entitlements?: boolean | Prisma.User$entitlementsArgs<ExtArgs>
   discountsCreated?: boolean | Prisma.User$discountsCreatedArgs<ExtArgs>
   vouchersCreated?: boolean | Prisma.User$vouchersCreatedArgs<ExtArgs>
+  articlesAuthored?: boolean | Prisma.User$articlesAuthoredArgs<ExtArgs>
+  articlesReviewed?: boolean | Prisma.User$articlesReviewedArgs<ExtArgs>
   ordersCreated?: boolean | Prisma.User$ordersCreatedArgs<ExtArgs>
   invoicesIssued?: boolean | Prisma.User$invoicesIssuedArgs<ExtArgs>
   orderEvents?: boolean | Prisma.User$orderEventsArgs<ExtArgs>
@@ -4349,6 +4907,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   entitlements?: boolean | Prisma.User$entitlementsArgs<ExtArgs>
   discountsCreated?: boolean | Prisma.User$discountsCreatedArgs<ExtArgs>
   vouchersCreated?: boolean | Prisma.User$vouchersCreatedArgs<ExtArgs>
+  articlesAuthored?: boolean | Prisma.User$articlesAuthoredArgs<ExtArgs>
+  articlesReviewed?: boolean | Prisma.User$articlesReviewedArgs<ExtArgs>
   ordersCreated?: boolean | Prisma.User$ordersCreatedArgs<ExtArgs>
   invoicesIssued?: boolean | Prisma.User$invoicesIssuedArgs<ExtArgs>
   orderEvents?: boolean | Prisma.User$orderEventsArgs<ExtArgs>
@@ -4375,6 +4935,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     entitlements: Prisma.$EntitlementPayload<ExtArgs>[]
     discountsCreated: Prisma.$DiscountPayload<ExtArgs>[]
     vouchersCreated: Prisma.$VoucherPayload<ExtArgs>[]
+    articlesAuthored: Prisma.$ArticlePayload<ExtArgs>[]
+    articlesReviewed: Prisma.$ArticlePayload<ExtArgs>[]
     ordersCreated: Prisma.$OrderPayload<ExtArgs>[]
     invoicesIssued: Prisma.$InvoicePayload<ExtArgs>[]
     orderEvents: Prisma.$OrderEventPayload<ExtArgs>[]
@@ -4807,6 +5369,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   entitlements<T extends Prisma.User$entitlementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$entitlementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EntitlementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   discountsCreated<T extends Prisma.User$discountsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$discountsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vouchersCreated<T extends Prisma.User$vouchersCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$vouchersCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoucherPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  articlesAuthored<T extends Prisma.User$articlesAuthoredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$articlesAuthoredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  articlesReviewed<T extends Prisma.User$articlesReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$articlesReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ordersCreated<T extends Prisma.User$ordersCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ordersCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoicesIssued<T extends Prisma.User$invoicesIssuedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invoicesIssuedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orderEvents<T extends Prisma.User$orderEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$orderEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5538,6 +6102,54 @@ export type User$vouchersCreatedArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.VoucherScalarFieldEnum | Prisma.VoucherScalarFieldEnum[]
+}
+
+/**
+ * User.articlesAuthored
+ */
+export type User$articlesAuthoredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Article
+   */
+  select?: Prisma.ArticleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Article
+   */
+  omit?: Prisma.ArticleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ArticleInclude<ExtArgs> | null
+  where?: Prisma.ArticleWhereInput
+  orderBy?: Prisma.ArticleOrderByWithRelationInput | Prisma.ArticleOrderByWithRelationInput[]
+  cursor?: Prisma.ArticleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ArticleScalarFieldEnum | Prisma.ArticleScalarFieldEnum[]
+}
+
+/**
+ * User.articlesReviewed
+ */
+export type User$articlesReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Article
+   */
+  select?: Prisma.ArticleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Article
+   */
+  omit?: Prisma.ArticleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ArticleInclude<ExtArgs> | null
+  where?: Prisma.ArticleWhereInput
+  orderBy?: Prisma.ArticleOrderByWithRelationInput | Prisma.ArticleOrderByWithRelationInput[]
+  cursor?: Prisma.ArticleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ArticleScalarFieldEnum | Prisma.ArticleScalarFieldEnum[]
 }
 
 /**

@@ -25,6 +25,10 @@ import {
 import { discountAmount } from "../promotion/promotion-rules";
 import { promotionState } from "../promotion/promotion-state";
 import { CreateEventDTO, EventAddressInputDTO } from "./dto/create-event.dto";
+import {
+  EVENT_CALENDAR_MAX_DAYS,
+  GetEventCalendarDTO,
+} from "./dto/get-event-calendar.dto";
 import { GetAdminEventsDTO, GetEventsDTO } from "./dto/get-events.dto";
 import { GetMyTicketsDTO } from "./dto/get-my-tickets.dto";
 import { RegisterEventDTO } from "./dto/register-event.dto";
@@ -455,10 +459,7 @@ export class EventService {
         eventDetail: { is: { endAt: { gt: now } } },
       },
       include: eventInclude,
-      orderBy: [
-        { isFeatured: "desc" },
-        { eventDetail: { startAt: "asc" } },
-      ],
+      orderBy: [{ isFeatured: "desc" }, { eventDetail: { startAt: "asc" } }],
     });
     return featured ? toEventView(featured, { now }) : null;
   };
@@ -901,6 +902,63 @@ export class EventService {
       archived: countOf(ProductStatus.ARCHIVED),
       featured,
       upcoming,
+    };
+  };
+
+  /** Kalender admin: event yang jadwalnya beririsan dengan [from, to), urut jam mulai. */
+  getAdminEventCalendar = async (dto: GetEventCalendarDTO) => {
+    const { from, to, productStatus } = dto;
+    const days = (to.getTime() - from.getTime()) / (24 * 60 * 60 * 1000);
+    if (days <= 0 || days > EVENT_CALENDAR_MAX_DAYS)
+      throw new ApiError("event.calendarRange", 400, {
+        max: EVENT_CALENDAR_MAX_DAYS,
+      });
+
+    const where: Prisma.ProductWhereInput = {
+      type: ProductType.TICKET,
+      deletedAt: null,
+      ...(productStatus && { status: productStatus }),
+      eventDetail: { is: { startAt: { lt: to }, endAt: { gt: from } } },
+    };
+
+    const orderBy: Prisma.ProductOrderByWithRelationInput[] = [
+      { eventDetail: { startAt: "asc" } },
+      { id: "asc" },
+    ];
+
+    const events = await this.prisma.product.findMany({
+      where,
+      orderBy,
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        status: true,
+        isFeatured: true,
+        eventDetail: {
+          select: { format: true, startAt: true, endAt: true, timezone: true },
+        },
+        categories: {
+          where: { isPrimary: true },
+          take: 1,
+          select: { category: { select: { name: true } } },
+        },
+      },
+    });
+
+    return {
+      data: events.map((event) => ({
+        id: event.id,
+        slug: event.slug,
+        title: event.title,
+        status: event.status,
+        isFeatured: event.isFeatured,
+        format: event.eventDetail?.format ?? "ONLINE",
+        startAt: event.eventDetail?.startAt ?? null,
+        endAt: event.eventDetail?.endAt ?? null,
+        timezone: event.eventDetail?.timezone ?? "Asia/Jakarta",
+        category: event.categories[0]?.category.name ?? null,
+      })),
     };
   };
 

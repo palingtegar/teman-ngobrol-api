@@ -50,7 +50,7 @@ src/
     prisma/             PrismaService (DI) + utils (prismaExclude)
 prisma/
   schema/               folder schema (Prisma 7): schema.prisma, user.prisma, auth.prisma, upload.prisma,
-                        address.prisma, product.prisma, promotion.prisma, billing.prisma, article.prisma (Phase 2)
+                        address.prisma, product.prisma, promotion.prisma, billing.prisma, article.prisma, campus.prisma
   migrations/           migrasi tambahan berurutan (awal: 20261129091109_init)
   seed.ts               SUPERADMIN pertama: SEED_ADMIN_EMAIL=... npx prisma db seed
   seed.wilayah.ts       seed data wilayah Kemendagri (npm run seed:wilayah)

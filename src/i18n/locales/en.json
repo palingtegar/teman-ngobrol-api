@@ -322,7 +322,8 @@
     "quotaFull": "Tickets for this option are sold out",
     "invalidSchedule": "Event end time must be after start time",
     "slugTaken": "Event slug is already taken",
-    "deleted": "Event deleted"
+    "deleted": "Event deleted",
+    "calendarRange": "Calendar range must be 1 to {max} days"
   },
   "merchandise": {
     "notFound": "Merchandise not found",
@@ -333,5 +334,31 @@
   },
   "product": {
     "stockBelowSold": "Stock for variant {name} cannot be lower than units sold ({sold})"
+  },
+  "category": {
+    "notFound": "Category not found",
+    "slugTaken": "Category slug is already taken",
+    "invalidParent": "Parent must be an existing top-level category",
+    "typeMismatch": "Subcategory product type must match its parent",
+    "hasChildren": "This category still has subcategories; move or delete them first",
+    "deleted": "Category deleted"
+  },
+  "campus": {
+    "notFound": "Campus not found",
+    "slugTaken": "Campus slug is already taken",
+    "articleTaken": "This article is already linked to another campus",
+    "articleNotFound": "Article not found",
+    "articleTypeMismatch": "Only campus profile articles can be linked",
+    "deleted": "Campus deleted successfully"
+  },
+  "article": {
+    "notFound": "Article not found",
+    "slugTaken": "Article slug is already taken",
+    "invalidBody": "Article body is invalid",
+    "typeFieldMismatch": "Campus page only applies to campus articles; related campuses only to regular articles",
+    "campusNotFound": "Campus not found",
+    "campusTaken": "This campus already has a profile article",
+    "scheduleRequired": "Publish time is required for scheduled articles",
+    "deleted": "Article deleted successfully"
   }
 }

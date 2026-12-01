@@ -1,0 +1,52 @@
+// ─── Campus ──────────────────────────────────────────────────────────────────
+
+// Benua tempat kampus berada. Daftar tetap, tidak dikelola dari dashboard;
+// urutan tampil showcase ditentukan di service (CAMPUS_CONTINENT_ORDER).
+enum Continent {
+  ASIA
+  EUROPE
+  NORTH_AMERICA
+  SOUTH_AMERICA
+  AFRICA
+  OCEANIA
+}
+
+// Master data kampus untuk showcase logo per benua dan halaman /campus/:slug.
+// Data kampus (logo, negara, benua) terpisah dari konten: artikel dedicated
+// ditautkan lewat `articleId` (opsional) ke Article type CAMPUS
+// (ditegakkan di service). Artikel lain yang membahas kampus ini lewat
+// ArticleCampus.
+// Hapus lunak lewat `deletedAt`; slug kampus yang dihapus tetap terpakai.
+model Campus {
+  id          Int       @id @default(autoincrement())
+  publicId    String    @unique @default(uuid()) @map("public_id")
+  slug        String    @unique @db.VarChar(150)
+  name        String    @db.VarChar(255)
+  // Nama ringkas untuk label di bawah logo (mis. "MIT", "NUS Singapore").
+  shortName   String?   @map("short_name") @db.VarChar(80)
+  logoUrl     String    @map("logo_url") @db.VarChar(500)
+  // Logo horizontal/wordmark: tampil lebih lebar dan lebih pendek.
+  logoWide    Boolean   @default(false) @map("logo_wide")
+  // ISO 3166-1 alpha-2, huruf besar (mis. "US", "GB", "ID").
+  countryCode String    @map("country_code") @db.VarChar(2)
+  continent   Continent
+  city        String?   @db.VarChar(120)
+  websiteUrl  String?   @map("website_url") @db.VarChar(500)
+  description String?   @db.VarChar(500)
+  order       Int       @default(0)
+  isActive    Boolean   @default(true) @map("is_active")
+
+  // Artikel profil kampus (type CAMPUS); null = belum ada.
+  articleId Int? @unique @map("article_id")
+
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  article         Article?        @relation(fields: [articleId], references: [id], onDelete: SetNull)
+  relatedArticles ArticleCampus[]
+
+  @@index([continent, isActive, deletedAt, order])
+  @@index([countryCode])
+  @@map("campuses")
+}

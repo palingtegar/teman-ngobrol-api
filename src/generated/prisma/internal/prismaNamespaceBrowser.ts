@@ -58,6 +58,15 @@ export const ModelName = {
   Address: 'Address',
   UserAddress: 'UserAddress',
   EventAddress: 'EventAddress',
+  ArticleCategory: 'ArticleCategory',
+  Article: 'Article',
+  Tag: 'Tag',
+  ArticleTag: 'ArticleTag',
+  ArticleCampus: 'ArticleCampus',
+  ArticleLink: 'ArticleLink',
+  ArticleSeries: 'ArticleSeries',
+  ArticleSeriesItem: 'ArticleSeriesItem',
+  ArticleImage: 'ArticleImage',
   UserAuthProvider: 'UserAuthProvider',
   Otp: 'Otp',
   Session: 'Session',
@@ -71,6 +80,7 @@ export const ModelName = {
   PaymentWebhookEvent: 'PaymentWebhookEvent',
   OrderEvent: 'OrderEvent',
   NumberSequence: 'NumberSequence',
+  Campus: 'Campus',
   Product: 'Product',
   Category: 'Category',
   ProductCategory: 'ProductCategory',
@@ -190,6 +200,144 @@ export const EventAddressScalarFieldEnum = {
 } as const
 
 export type EventAddressScalarFieldEnum = (typeof EventAddressScalarFieldEnum)[keyof typeof EventAddressScalarFieldEnum]
+
+
+export const ArticleCategoryScalarFieldEnum = {
+  id: 'id',
+  publicId: 'publicId',
+  slug: 'slug',
+  name: 'name',
+  description: 'description',
+  color: 'color',
+  icon: 'icon',
+  parentId: 'parentId',
+  order: 'order',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ArticleCategoryScalarFieldEnum = (typeof ArticleCategoryScalarFieldEnum)[keyof typeof ArticleCategoryScalarFieldEnum]
+
+
+export const ArticleScalarFieldEnum = {
+  id: 'id',
+  publicId: 'publicId',
+  type: 'type',
+  status: 'status',
+  locale: 'locale',
+  translationGroupId: 'translationGroupId',
+  categoryId: 'categoryId',
+  slug: 'slug',
+  title: 'title',
+  subtitle: 'subtitle',
+  excerpt: 'excerpt',
+  bodyJson: 'bodyJson',
+  body: 'body',
+  readTimeMin: 'readTimeMin',
+  authorId: 'authorId',
+  schemaOrgAuthorType: 'schemaOrgAuthorType',
+  isAiGenerated: 'isAiGenerated',
+  aiModel: 'aiModel',
+  reviewedById: 'reviewedById',
+  lastReviewedAt: 'lastReviewedAt',
+  publishedAt: 'publishedAt',
+  publishScheduledAt: 'publishScheduledAt',
+  previewToken: 'previewToken',
+  previewTokenExpiresAt: 'previewTokenExpiresAt',
+  primaryImageUrl: 'primaryImageUrl',
+  primaryImageAlt: 'primaryImageAlt',
+  metaTitle: 'metaTitle',
+  metaDescription: 'metaDescription',
+  canonicalUrl: 'canonicalUrl',
+  mainTopic: 'mainTopic',
+  sameAs: 'sameAs',
+  about: 'about',
+  references: 'references',
+  isFeatured: 'isFeatured',
+  featuredAt: 'featuredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ArticleScalarFieldEnum = (typeof ArticleScalarFieldEnum)[keyof typeof ArticleScalarFieldEnum]
+
+
+export const TagScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  label: 'label',
+  facet: 'facet',
+  deletedAt: 'deletedAt'
+} as const
+
+export type TagScalarFieldEnum = (typeof TagScalarFieldEnum)[keyof typeof TagScalarFieldEnum]
+
+
+export const ArticleTagScalarFieldEnum = {
+  articleId: 'articleId',
+  tagId: 'tagId'
+} as const
+
+export type ArticleTagScalarFieldEnum = (typeof ArticleTagScalarFieldEnum)[keyof typeof ArticleTagScalarFieldEnum]
+
+
+export const ArticleCampusScalarFieldEnum = {
+  articleId: 'articleId',
+  campusId: 'campusId',
+  order: 'order'
+} as const
+
+export type ArticleCampusScalarFieldEnum = (typeof ArticleCampusScalarFieldEnum)[keyof typeof ArticleCampusScalarFieldEnum]
+
+
+export const ArticleLinkScalarFieldEnum = {
+  fromId: 'fromId',
+  toId: 'toId',
+  kind: 'kind',
+  order: 'order'
+} as const
+
+export type ArticleLinkScalarFieldEnum = (typeof ArticleLinkScalarFieldEnum)[keyof typeof ArticleLinkScalarFieldEnum]
+
+
+export const ArticleSeriesScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ArticleSeriesScalarFieldEnum = (typeof ArticleSeriesScalarFieldEnum)[keyof typeof ArticleSeriesScalarFieldEnum]
+
+
+export const ArticleSeriesItemScalarFieldEnum = {
+  seriesId: 'seriesId',
+  articleId: 'articleId',
+  order: 'order'
+} as const
+
+export type ArticleSeriesItemScalarFieldEnum = (typeof ArticleSeriesItemScalarFieldEnum)[keyof typeof ArticleSeriesItemScalarFieldEnum]
+
+
+export const ArticleImageScalarFieldEnum = {
+  id: 'id',
+  articleId: 'articleId',
+  url: 'url',
+  altText: 'altText',
+  caption: 'caption',
+  credit: 'credit',
+  isPrimary: 'isPrimary',
+  displayOrder: 'displayOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ArticleImageScalarFieldEnum = (typeof ArticleImageScalarFieldEnum)[keyof typeof ArticleImageScalarFieldEnum]
 
 
 export const UserAuthProviderScalarFieldEnum = {
@@ -427,6 +575,30 @@ export const NumberSequenceScalarFieldEnum = {
 } as const
 
 export type NumberSequenceScalarFieldEnum = (typeof NumberSequenceScalarFieldEnum)[keyof typeof NumberSequenceScalarFieldEnum]
+
+
+export const CampusScalarFieldEnum = {
+  id: 'id',
+  publicId: 'publicId',
+  slug: 'slug',
+  name: 'name',
+  shortName: 'shortName',
+  logoUrl: 'logoUrl',
+  logoWide: 'logoWide',
+  countryCode: 'countryCode',
+  continent: 'continent',
+  city: 'city',
+  websiteUrl: 'websiteUrl',
+  description: 'description',
+  order: 'order',
+  isActive: 'isActive',
+  articleId: 'articleId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type CampusScalarFieldEnum = (typeof CampusScalarFieldEnum)[keyof typeof CampusScalarFieldEnum]
 
 
 export const ProductScalarFieldEnum = {

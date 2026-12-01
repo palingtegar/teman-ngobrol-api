@@ -22,7 +22,7 @@ Struktur board Miro disusun ke samping (kolom per modul) agar setiap modul bebas
 | 3 | Product, Event & Entitlement | `product.prisma` | Schema siap (`TICKET`, `DIGITAL_PRODUCT`, `MERCH`); modul API menyusul |
 | 4 | Promotion (Discount & Voucher) | `promotion.prisma` | Aktif (target `TICKET`, `DIGITAL_PRODUCT`, `MERCH`; event gratis = diskon 100%) |
 | 5 | Billing (Order, Payment & Invoice) | `billing.prisma` | Aktif (`Order`, `OrderItem`, `Payment`, `Invoice`, `OrderEvent`, `NumberSequence`) |
-| Phase 2 | Portal Konten & Artikel | `article.prisma` *(di-comment)* | Cadangan Phase 2 (Info Beasiswa, SMA Unggulan, English Monday) |
+| Phase 2 | Portal Konten & Artikel | `article.prisma`, `campus.prisma` | Aktif: modul `article` (ARTICLE = blog `/articles`, CAMPUS = isi halaman `/campus/:slug`, editor Tiptap) & `campus` (showcase logo per benua) |
 
 ## Port & Database Lokal
 

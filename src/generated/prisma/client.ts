@@ -75,6 +75,51 @@ export type UserAddress = Prisma.UserAddressModel
  */
 export type EventAddress = Prisma.EventAddressModel
 /**
+ * Model ArticleCategory
+ * 
+ */
+export type ArticleCategory = Prisma.ArticleCategoryModel
+/**
+ * Model Article
+ * 
+ */
+export type Article = Prisma.ArticleModel
+/**
+ * Model Tag
+ * 
+ */
+export type Tag = Prisma.TagModel
+/**
+ * Model ArticleTag
+ * 
+ */
+export type ArticleTag = Prisma.ArticleTagModel
+/**
+ * Model ArticleCampus
+ * 
+ */
+export type ArticleCampus = Prisma.ArticleCampusModel
+/**
+ * Model ArticleLink
+ * 
+ */
+export type ArticleLink = Prisma.ArticleLinkModel
+/**
+ * Model ArticleSeries
+ * 
+ */
+export type ArticleSeries = Prisma.ArticleSeriesModel
+/**
+ * Model ArticleSeriesItem
+ * 
+ */
+export type ArticleSeriesItem = Prisma.ArticleSeriesItemModel
+/**
+ * Model ArticleImage
+ * 
+ */
+export type ArticleImage = Prisma.ArticleImageModel
+/**
  * Model UserAuthProvider
  * 
  */
@@ -141,6 +186,11 @@ export type OrderEvent = Prisma.OrderEventModel
  * INSERT ... ON CONFLICT DO UPDATE RETURNING di transaksi pembuat.
  */
 export type NumberSequence = Prisma.NumberSequenceModel
+/**
+ * Model Campus
+ * 
+ */
+export type Campus = Prisma.CampusModel
 /**
  * Model Product
  * 

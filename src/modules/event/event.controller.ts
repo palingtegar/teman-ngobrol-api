@@ -3,6 +3,7 @@ import { injectable } from "tsyringe";
 import { asyncHandler } from "../../utils/async-handler";
 import { requireAuthUser } from "../../utils/auth-request";
 import { CreateEventDTO } from "./dto/create-event.dto";
+import { GetEventCalendarDTO } from "./dto/get-event-calendar.dto";
 import { GetAdminEventsDTO, GetEventsDTO } from "./dto/get-events.dto";
 import { GetMyTicketsDTO } from "./dto/get-my-tickets.dto";
 import { RegisterEventDTO } from "./dto/register-event.dto";
@@ -74,6 +75,13 @@ export class EventController {
 
   getAdminEventStats = asyncHandler(async (_req: Request, res: Response) => {
     const result = await this.eventService.getAdminEventStats();
+    res.status(200).send(result);
+  });
+
+  getAdminEventCalendar = asyncHandler(async (req: Request, res: Response) => {
+    const result = await this.eventService.getAdminEventCalendar(
+      req.validatedQuery as GetEventCalendarDTO,
+    );
     res.status(200).send(result);
   });
 
